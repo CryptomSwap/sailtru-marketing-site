@@ -55,6 +55,9 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
         { url: "/images/sailtrue-mark.png", type: "image/png" }
       ],
       apple: "/images/sailtrue-mark.png"
+    },
+    other: {
+      "facebook-domain-verification": "ffxi9cz7hrcr8v7iv7962npllol4co"
     }
   };
 }
