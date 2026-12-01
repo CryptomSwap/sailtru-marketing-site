@@ -6,6 +6,7 @@ import {
   ClosingSection,
   FaqSection,
   HarborFooter,
+  ManifestoBand,
   ProofSection,
   SampleReportSection
 } from "./harbor-sections";
@@ -42,6 +43,7 @@ export function HarborHome({ skipLabel, hero, scene3d = false }: { skipLabel: st
         <HarborHeader afterHero={hero ? HERO_SELECTOR : undefined} />
         <main id="main-content" className="harbor-main">
           <HarborStory belowHero={Boolean(hero)} scene3d={scene3d} hero={hero} />
+          <ManifestoBand />
           <SampleReportSection />
           <BuildSection />
           <ProofSection />

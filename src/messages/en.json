@@ -1461,9 +1461,9 @@
       "afterStatus": "Look for a difference"
     },
     "sample": {
-      "eyebrow": "A clear view. A concrete plan.",
-      "title": "Know what’s getting in the way.",
-      "intro": "Explore a sample review of a service business: three opportunities to help customers find the right expertise, understand the offer, and get in touch.",
+      "eyebrow": "No more guesswork",
+      "title": "Spot what’s slowing you down.",
+      "intro": "While passive competitors leave their website and AI presence on autopilot, see what an active SailTru review uncovers—and what to ship first.",
       "coverage": [
         {
           "title": "Business & website",
@@ -1487,7 +1487,7 @@
       "sampleIntro": "A closer look at the moments between finding your business and choosing to get in touch.",
       "limits": "A public analysis can’t see inside your business. Internal workflows, sales data and operations need discovery and information you choose to share.",
       "request": "Ask for a report on your business",
-      "titleAccent": "See what to do next.",
+      "titleAccent": "Move before your rivals do.",
       "scopeTitle": "The full picture, across four areas.",
       "documentType": "The opportunity review",
       "preparedFor": "Example Studio · Interior design",
@@ -1549,9 +1549,9 @@
       ]
     },
     "build": {
-      "eyebrow": "What we build",
-      "title": "From a clear priority",
-      "intro": "A better website. A connected workflow. An AI system built for your team. Start with the problem you need to solve.",
+      "eyebrow": "Built to outpace",
+      "title": "Reports don’t win markets.",
+      "intro": "High-converting websites, wired-up CRMs, relentless automations, and custom AI agents built for teams that refuse to stand still.",
       "items": [
         {
           "title": "Websites and pages",
@@ -1576,7 +1576,7 @@
       ],
       "discovery": "Internal workflow projects start with discovery: we learn how the process runs today and what information the system needs. A website scan can’t reveal this.",
       "cta": "Discuss your project",
-      "titleAccent": "to something that works.",
+      "titleAccent": "Shipped systems do.",
       "visuals": [
         [
           "Your website",
@@ -1640,8 +1640,8 @@
       ]
     },
     "closing": {
-      "title": "Your next move starts here.",
-      "body": "Get clarity with a report, or bring us the project you’re ready to build.",
+      "title": "Stop waiting for the wind. Set the course.",
+      "body": "Start with a sharp review of where you’re losing ground—or bring us the system you’re ready to ship.",
       "direct": "Or reach us directly",
       "calendly": "Book a call",
       "whatsapp": "WhatsApp"

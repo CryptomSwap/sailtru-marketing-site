@@ -11,6 +11,98 @@ const CONTACT_EMAIL = "team@sailtru.com";
 
 type Titled = { title: string; body: string };
 
+export function ManifestoBand() {
+  const locale = useLocale();
+  const he = locale === "he";
+  const tr = (en: string, iw: string) => (he ? iw : en);
+
+  const pillars = he
+    ? [
+        { num: "01", head: "די לנחש מה שבור.", body: "מאתרים את הדליפה המדויקת ומתקנים אותה לפני שהמתחרים שמים לב." },
+        { num: "02", head: "קחו בעלות על הנראות ב־AI.", body: "אל תיתנו לעמודים מיושנים להחליט איך ChatGPT, Perplexity ו־Google מתארים אתכם." },
+        { num: "03", head: "בונים, לא נתקעים במצגות.", body: "דוח PDF לא מזיז מחט — עמודים חדים, אוטומציות ומערכות AI חיות כן." },
+      ]
+    : [
+        { num: "01", head: "Stop guessing what’s broken.", body: "Find the exact leak in your customer journey and fix it before rivals even look." },
+        { num: "02", head: "Own how AI describes you.", body: "Don’t let outdated pages decide whether ChatGPT, Perplexity, and Google recommend you." },
+        { num: "03", head: "Ship, don’t stall.", body: "A static slide deck changes nothing—live pages, automations, and AI systems compound." },
+      ];
+
+  const ticker = he
+    ? [
+        "תהיו אקטיביים",
+        "תשאירו את הפסיביים מאחור",
+        "אל תחכו לרוח",
+        "הופכים תובנות למערכות שעובדות",
+        "שולטים בנראות ב־AI",
+      ]
+    : [
+        "Be active",
+        "Leave the passives behind",
+        "Stop waiting for the wind",
+        "Turn signals into shipped systems",
+        "Own your AI visibility",
+      ];
+
+  return (
+    <section className="hb-manifesto" aria-labelledby="hb-manifesto-title">
+      <div className="hb-shell">
+        <div className="hb-manifesto__top">
+          <p className="hb-manifesto__eyebrow">{tr("The SailTru mindset", "הגישה של SailTru")}</p>
+          <span className="hb-manifesto__mark" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark */}
+            <img src="/images/sailtrue-mark.svg" alt="" width={16} height={16} />
+            SailTru
+          </span>
+        </div>
+
+        <h2 id="hb-manifesto-title" className="hb-manifesto__title">
+          {tr("Be active, and leave", "תהיו אקטיביים, ותשאירו")}{" "}
+          <em>{tr("the passives behind.", "את הפסיביים מאחור.")}</em>
+        </h2>
+
+        <div className="hb-manifesto__grid">
+          <p className="hb-manifesto__lede">
+            {tr(
+              "Most businesses sit dead in the water—hoping their website converts, hoping AI assistants recommend them, hoping leads follow up. Waiting isn’t a strategy.",
+              "רוב העסקים עומדים במקום — מקווים שהאתר ימיר, מקווים שעוזרי ה־AI ימליצו עליהם, מקווים שלקוחות יחזרו מעצמם. לחכות זו לא אסטרטגיה."
+            )}
+          </p>
+
+          <ol className="hb-manifesto__pillars">
+            {pillars.map((p) => (
+              <li key={p.num}>
+                <span className="hb-manifesto__num" dir="ltr" aria-hidden="true">
+                  {p.num}
+                </span>
+                <div>
+                  <strong>{p.head}</strong>
+                  <p>{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <div className="hb-ticker" aria-hidden="true">
+        <div className="hb-ticker__track">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="hb-ticker__group">
+              {ticker.map((line) => (
+                <span key={`${dup}-${line}`} className="hb-ticker__item" dir={he ? "rtl" : "ltr"}>
+                  {line}
+                  <i />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function SampleReportSection() {
   const t = useTranslations("harbor.sample");
   const coverage = t.raw("coverage") as Titled[];

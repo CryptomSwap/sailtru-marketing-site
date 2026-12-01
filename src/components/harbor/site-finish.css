@@ -124,6 +124,205 @@
 }
 
 /* ==========================================================================
+   Manifesto Band — "Be active, and leave the passives behind."
+   Full-bleed architectural conviction spread + kinetic motto ticker.
+   ========================================================================== */
+.hb-manifesto {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(76px, 9.5vw, 132px);
+  background:
+    radial-gradient(ellipse 62% 72% at 84% 16%, rgba(45, 92, 255, 0.36), transparent 62%),
+    radial-gradient(ellipse 46% 58% at 14% 78%, rgba(126, 231, 255, 0.12), transparent 60%),
+    linear-gradient(155deg, #101624 0%, #0a0e18 100%);
+  color: #ffffff;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.hb-manifesto__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hb-manifesto__eyebrow {
+  margin: 0;
+  font: 700 11.5px / 1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8fb4ff;
+}
+
+.hb-manifesto__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.hb-manifesto__mark img {
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.hb-manifesto__title {
+  margin: 0 0 clamp(40px, 5vw, 64px);
+  max-width: 980px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 6.4vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -0.032em;
+  color: #fffdf8;
+}
+
+.hb-manifesto__title em {
+  font-style: italic;
+  color: #7ee7ff;
+}
+
+[dir="rtl"] .hb-manifesto__title em {
+  font-style: normal;
+}
+
+.hb-manifesto__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 36px 72px;
+  padding-top: 32px;
+  padding-bottom: clamp(56px, 7vw, 92px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  align-items: start;
+}
+
+.hb-manifesto__lede {
+  margin: 0;
+  max-width: 440px;
+  font-size: clamp(17px, 1.5vw, 20.5px);
+  line-height: 1.58;
+  color: rgba(235, 242, 255, 0.86);
+}
+
+.hb-manifesto__pillars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hb-manifesto__pillars li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hb-manifesto__pillars li:first-child {
+  padding-top: 0;
+}
+
+.hb-manifesto__pillars li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hb-manifesto__num {
+  font: 600 12.5px / 1.4 var(--font-mono), ui-monospace, monospace;
+  color: #7ee7ff;
+}
+
+.hb-manifesto__pillars strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.hb-manifesto__pillars p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(226, 236, 255, 0.7);
+}
+
+/* Kinetic Motto Ticker along the bottom edge */
+.hb-ticker {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(36, 72, 224, 0.2);
+  padding-block: 14px;
+  direction: ltr;
+}
+
+.hb-ticker__track {
+  display: flex;
+  width: max-content;
+  animation: hb-marquee 34s linear infinite;
+}
+
+.hb-ticker__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hb-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-inline-end: 28px;
+  font: 600 12px / 1 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.84);
+  white-space: nowrap;
+}
+
+[dir="rtl"] .hb-ticker__item {
+  font-family: var(--sans);
+  letter-spacing: 0.02em;
+  font-size: 13px;
+}
+
+.hb-ticker__item i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: #7ee7ff;
+}
+
+@keyframes hb-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-ticker__track {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hb-manifesto__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ==========================================================================
    What We Build (#build-examples) — Open Interactive Architectural Showcase
    ========================================================================== */
 .hb-build {
