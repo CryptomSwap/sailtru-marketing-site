@@ -222,178 +222,496 @@
   }
 }
 
-/* ——— Step 2 & Step 4: Browser & Architectural Service Page ——— */
+/* Keep demonstration cards cleanly above projected 3D harbor scene tags */
+.hs-slot {
+  z-index: 6;
+}
+
+@media (min-width: 1180px) {
+  .hs-slot--2,
+  .hs-slot--4 {
+    --slot-w: 468px;
+  }
+}
+
+/* ——— Step 2 & Step 4: Realistic Live Website & SailTru Audit Inspector ——— */
 .hx-browser {
   border: 1.5px solid var(--ink);
-  border-radius: 10px;
+  border-radius: 11px;
   background: #ffffff;
   overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
 }
 
 .hx-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 7px 10px;
-  background: #f3eee3;
-  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
+  background: linear-gradient(180deg, #f8f9fc, #eef1f6);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+.hx-browser__dots {
+  display: inline-flex;
+  gap: 5px;
+  flex: none;
 }
 
 .hx-browser__dots i {
   width: 7px;
   height: 7px;
-  border: 1px solid rgba(34, 37, 43, 0.32);
-  background: #fffdf8;
+  border-radius: 50%;
+  border: 0;
 }
 
+.hx-browser__dots i:nth-child(1) { background: #ff7b72; }
+.hx-browser__dots i:nth-child(2) { background: #ffc048; }
+.hx-browser__dots i:nth-child(3) { background: #62c554; }
+
 .hx-browser__url {
+  flex: 1;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
-  border: 1px solid rgba(34, 37, 43, 0.12);
+  padding: 3px 9px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
   border-radius: 6px;
-  background: #fffdf8;
-  font-size: 10px;
-  color: var(--ink-2);
+  background: #ffffff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 9.8px;
+  color: #475569;
+}
+
+.hx-browser__url > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .hx-browser__lock {
   flex: none;
-  color: var(--ink-3);
+  color: #64748b;
 }
 
-.hx-office-visual {
-  position: relative;
-  height: 92px;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
-  background: #f3eee3;
+.hx-browser__audit-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef2ff;
+  border: 1px solid rgba(36, 72, 224, 0.28);
+  color: var(--cobalt-deep);
+  font: 700 9.5px / 1.2 var(--sans);
+  white-space: nowrap;
 }
 
-.hx-office-svg {
+.hx-browser__audit-pill i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+/* SailTru Live Inspector Telemetry Strip */
+.hx-audit-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.25);
+  font-size: 9.5px;
+}
+
+.hx-audit-strip__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+.hx-audit-strip__brand img {
   display: block;
-  width: 100%;
-  height: 100%;
+  filter: brightness(0) invert(1);
+}
+
+.hx-audit-strip__metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hx-audit-chip {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  font: 600 9px / 1.2 var(--font-mono), ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.hx-audit-chip.is-warn {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+  font-family: var(--sans);
+}
+
+.hx-audit-chip.is-ok {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #a7f3d0;
+  font-family: var(--sans);
+}
+
+/* Realistic Client Studio Website Header */
+.hx-page {
+  background: #ffffff;
 }
 
 .hx-page__nav {
-  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  background: #fffdf8;
-  border-bottom: 1px solid rgba(34, 37, 43, 0.1);
+  padding: 9px 13px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 }
 
 .hx-page__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--serif);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: var(--ink);
+  letter-spacing: -0.015em;
+  color: #111827;
+}
+
+.hx-page__monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 3px;
+  background: #181a1f;
+  color: #f8f5ee;
+  font: 600 8.5px / 1 var(--sans);
+  letter-spacing: 0.04em;
 }
 
 .hx-page__links {
-  font-size: 10px;
-  gap: 10px;
-  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #64748b;
 }
 
+.hx-page__links .is-current {
+  color: #111827;
+  font-weight: 600;
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid #111827;
+}
+
+/* Photorealistic Studio Hero Photo */
+.hx-office-visual {
+  position: relative;
+  height: 108px;
+  overflow: hidden;
+  background: #e9e3d7;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.hx-office-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+
+.hx-office-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.04) 40%, rgba(15, 23, 42, 0.56) 100%);
+}
+
+.hx-office-caption {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.92);
+  font: 600 8px / 1 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Realistic Two-Column Service Page Body */
 .hx-page__body {
-  padding: 14px 12px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  padding: 13px 13px 12px;
   gap: 12px;
+  background: #ffffff;
+}
+
+.hx-page__main {
+  position: relative;
+  padding: 0;
+}
+
+.hx-page__main.is-inspected {
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1px dashed rgba(5, 150, 105, 0.38);
+  background: rgba(236, 253, 245, 0.28);
+}
+
+.hx-page__eyebrow {
+  display: block;
+  margin-bottom: 3px;
+  color: #8a7f70;
+  font: 600 8px / 1.2 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .hx-page__title {
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.12;
-  margin-bottom: 6px;
-  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin: 0 0 5px;
+  color: #111827;
 }
 
 .hx-page__lead {
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
+  margin: 0;
+  font-size: 10.8px;
+  line-height: 1.5;
+  color: #4b5563;
 }
 
 .hx-page__list {
-  font-size: 11px;
-  line-height: 1.55;
+  margin: 7px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  font-size: 10.2px;
+  line-height: 1.42;
+  color: #374151;
+}
+
+.hx-page__list li {
+  position: relative;
+  padding-inline-start: 10px;
+}
+
+.hx-page__list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 6px;
+  width: 4px;
+  height: 1.5px;
+  background: #9ca3af;
+}
+
+.hx-pin.hx-pin--ok,
+[dir="rtl"] .hx-pin.hx-pin--ok {
   margin-top: 8px;
-  color: var(--ink-2);
-}
-
-.hx-page__main.is-lit {
-  outline-color: transparent;
-}
-
-.hx-page__gap {
-  background: repeating-linear-gradient(
-    -45deg,
-    #f9f7f2 0 6px,
-    #f2eee4 6px 12px
-  );
-  border: 1.5px dashed rgba(36, 72, 224, 0.55);
-  border-radius: 8px;
-  color: var(--cobalt-deep);
-  font-size: 11.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 9.5px;
   font-weight: 600;
+  box-shadow: none;
 }
 
-.hx-page__panel {
-  background: #f4f6ff;
-  border: 1.5px solid var(--cobalt);
-  border-radius: 9px;
-  padding: 10px;
+/* SailTru UX Audit Inspector Selection Box (Missing CTA Slot) */
+.hx-page__gap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
+  padding: 24px 10px 12px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(36, 72, 224, 0.07), rgba(36, 72, 224, 0.025) 75%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(36, 72, 224, 0.025) 0 6px,
+      transparent 6px 12px
+    );
+  border: 1.5px dashed rgba(36, 72, 224, 0.62);
+  border-radius: 7px;
+  color: var(--cobalt-deep);
+}
+
+.hx-inspector-tag {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  padding: 2px 7px;
+  border-radius: 6px 0 6px 0;
+  background: #0f172a;
+  color: #93c5fd;
+  font: 600 8.5px / 1.3 var(--font-mono), ui-monospace, monospace;
+}
+
+.hx-gap__pill {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--cobalt);
+  color: #ffffff;
+  font: 700 9px / 1.2 var(--font-mono), ui-monospace, monospace;
+}
+
+.hx-gap__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1e3a8a;
+}
+
+/* Shipped Step 4 Live Enquiry Card inside Studio Website */
+.hx-page__panel {
+  background: #f8faff;
+  border: 1px solid rgba(36, 72, 224, 0.28);
+  border-top: 2.5px solid var(--cobalt);
+  border-radius: 8px;
+  padding: 10px;
+  gap: 5px;
+  box-shadow: 0 4px 14px rgba(36, 72, 224, 0.08);
 }
 
 .hx-page__panel-title {
-  font-size: 12.5px;
-  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .hx-page__panel-body {
-  font-size: 10.5px;
+  font-size: 9.8px;
   line-height: 1.4;
+  color: #475569;
 }
 
 .hx-page__field {
-  padding: 6px 8px;
-  border: 1px solid rgba(34, 37, 43, 0.16);
+  padding: 5px 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
   border-radius: 5px;
   background: #ffffff;
-  font-size: 10.5px;
+  font-size: 9.8px;
+  color: #64748b;
 }
 
 .hx-page__submit {
   margin-top: 2px;
   border-radius: 6px;
-  padding: 7px 10px;
+  padding: 6px 10px;
   background: var(--cobalt);
-  font-size: 11px;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(36, 72, 224, 0.28);
 }
 
+/* Dark Architectural Website Footer with Inspector Highlight */
 .hx-page__footer {
-  font-size: 10px;
-  padding: 9px 12px;
-  background: #f6f2e8;
-  border-top: 1px solid rgba(34, 37, 43, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  padding: 8px 13px;
+  background: #171a21;
+  color: rgba(255, 255, 255, 0.56);
+  border-top: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.hx-page__footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hx-page__contact {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1.5px solid #60a5fa;
+  outline: 0;
+  background: rgba(36, 72, 224, 0.42);
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+.hx-pin.hx-pin--footer,
+[dir="rtl"] .hx-pin.hx-pin--footer {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 600;
+  border: 0;
+  box-shadow: none;
+}
+
+.hx-toggle {
+  background: #f5f2eb;
+}
+
+.hx-toggle span {
+  color: #475569;
+}
+
+.hx-toggle .is-on {
+  color: #ffffff !important;
 }
 
 .hx-site__finding {
-  margin-top: 12px;
+  margin-top: 11px;
   padding: 10px 12px;
   border-radius: 9px;
   background: #f4f6ff;
-  border: 1px solid rgba(36, 72, 224, 0.25);
+  border: 1px solid rgba(36, 72, 224, 0.26);
 }
 
 .hx-build__shipped {
-  margin-top: 12px;
+  margin-top: 11px;
   padding: 9px 12px;
   border-radius: 9px;
   background: #f4f6ff;
-  border: 1px solid rgba(36, 72, 224, 0.25);
-  font-size: 12.5px;
+  border: 1px solid rgba(36, 72, 224, 0.26);
+  font-size: 12px;
 }
 
 /* ——— Step 3: Opportunity Report Card ——— */

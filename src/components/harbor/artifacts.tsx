@@ -68,66 +68,24 @@ function TargetIcon() {
   );
 }
 
-/** Warm paper-and-ink architectural elevation illustration matching the 3D harbor aesthetic. */
-function OfficeIllustration() {
+/** Photorealistic architectural interior hero for Example Studio's observed service page. */
+function OfficeHeroPhoto({ he }: { he: boolean }) {
   return (
-    <div className="hx-office-visual" aria-hidden>
-      <svg viewBox="0 0 420 96" preserveAspectRatio="xMidYMid slice" className="hx-office-svg">
-        <defs>
-          <linearGradient id="hx-sky-wash" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#dfeae7" />
-            <stop offset="100%" stopColor="#f3efe5" />
-          </linearGradient>
-          <linearGradient id="hx-wall-wash" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f6f1e6" />
-            <stop offset="100%" stopColor="#e8e0cf" />
-          </linearGradient>
-        </defs>
-        {/* Warm plaster back wall & timber floor */}
-        <rect width="420" height="72" fill="url(#hx-wall-wash)" />
-        <rect y="72" width="420" height="24" fill="#dfd5c1" />
-        <line x1="0" y1="72" x2="420" y2="72" stroke="#22252b" strokeWidth="1.2" strokeOpacity="0.45" />
-
-        {/* Three tall architectural gallery windows */}
-        {[28, 118, 208].map((wx) => (
-          <g key={wx}>
-            <rect x={wx} y="10" width="74" height="58" rx="1.5" fill="url(#hx-sky-wash)" stroke="#22252b" strokeWidth="1.4" />
-            <line x1={wx + 37} y1="10" x2={wx + 37} y2="68" stroke="#22252b" strokeWidth="1" strokeOpacity="0.55" />
-            <line x1={wx} y1="44" x2={wx + 74} y2="44" stroke="#22252b" strokeWidth="1" strokeOpacity="0.45" />
-            {/* Soft diagonal daylight reflection */}
-            <path d={`M${wx + 8} 67 L${wx + 24} 12 L${wx + 34} 12 L${wx + 18} 67 Z`} fill="#ffffff" fillOpacity="0.34" />
-          </g>
-        ))}
-
-        {/* Two minimalist pendant lamps */}
-        {[120, 212].map((lx) => (
-          <g key={lx}>
-            <line x1={lx} y1="0" x2={lx} y2="23" stroke="#22252b" strokeWidth="1.2" />
-            <path d={`M${lx - 13} 30 C${lx - 13} 23, ${lx + 13} 23, ${lx + 13} 30 Z`} fill="#22252b" />
-            <ellipse cx={lx} cy="30" rx="8" ry="2.2" fill="#ffe2a0" />
-          </g>
-        ))}
-
-        {/* Sunlit oak studio table & chair silhouettes */}
-        <path d="M88 64 L244 64 L254 71 L78 71 Z" fill="#c7b293" stroke="#22252b" strokeWidth="1.35" strokeLinejoin="round" />
-        <line x1="94" y1="71" x2="90" y2="91" stroke="#22252b" strokeWidth="1.6" strokeLinecap="round" />
-        <line x1="238" y1="71" x2="242" y2="91" stroke="#22252b" strokeWidth="1.6" strokeLinecap="round" />
-        {/* Laptop & architectural roll on desk */}
-        <path d="M138 64 L144 55 L164 55 L160 64 Z" fill="#fffdf8" stroke="#22252b" strokeWidth="1.2" strokeLinejoin="round" />
-        <rect x="178" y="60.5" width="28" height="3.5" rx="1.5" fill="#fffdf8" stroke="#22252b" strokeWidth="1.1" />
-
-        {/* Architectural framed artwork on right wall */}
-        <rect x="304" y="16" width="38" height="44" rx="1.5" fill="#fffdf8" stroke="#22252b" strokeWidth="1.3" />
-        <circle cx="323" cy="34" r="9" fill="#e4e9fc" stroke="#2448e0" strokeWidth="1.1" />
-        <path d="M311 52 Q323 40 335 52" fill="none" stroke="#22252b" strokeWidth="1.1" />
-
-        {/* Potted studio ficus on right */}
-        <path d="M366 86 L370 67 L388 67 L392 86 Z" fill="#b99c7b" stroke="#22252b" strokeWidth="1.35" strokeLinejoin="round" />
-        <path d="M379 67 L379 44" stroke="#22252b" strokeWidth="1.4" strokeLinecap="round" />
-        <ellipse cx="371" cy="48" rx="9" ry="5.5" transform="rotate(-24 371 48)" fill="#8ba18d" stroke="#22252b" strokeWidth="1.2" />
-        <ellipse cx="387" cy="45" rx="9.5" ry="5.5" transform="rotate(20 387 45)" fill="#768e79" stroke="#22252b" strokeWidth="1.2" />
-        <ellipse cx="379" cy="36" rx="7.5" ry="6" fill="#99ae9a" stroke="#22252b" strokeWidth="1.2" />
-      </svg>
+    <div className="hx-office-visual" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- static optimized architectural photo */}
+      <img
+        src="/images/example-studio-office.jpg"
+        alt=""
+        width={960}
+        height={536}
+        className="hx-office-photo"
+        loading="lazy"
+      />
+      <div className="hx-office-scrim" />
+      <div className="hx-office-caption">
+        <span>{he ? "שירותים / משרדים" : "SERVICES / WORKPLACE"}</span>
+        <span>{he ? "תכנון מלא" : "COPENHAGEN · TEL AVIV"}</span>
+      </div>
     </div>
   );
 }
@@ -176,22 +134,60 @@ function Typed({ text, play, offset = 0 }: { text: string; play: boolean; offset
   );
 }
 
-function BrowserBar({ url }: { url: string }) {
+function BrowserBar({
+  url,
+  mode,
+  he,
+}: {
+  url: string;
+  mode?: "evidence" | "before" | "after";
+  he?: boolean;
+}) {
+  const tr = (en: string, iw: string) => (he ? iw : en);
   return (
-    <div className="hx-browser__bar">
-      <span className="hx-browser__dots" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="hx-browser__url" dir="ltr">
-        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="hx-browser__lock">
-          <rect x="2.2" y="5.4" width="7.6" height="5.2" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <path d="M4 5.4V3.8a2 2 0 0 1 4 0v1.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
-        <span>{url}</span>
-      </span>
-    </div>
+    <>
+      <div className="hx-browser__bar">
+        <span className="hx-browser__dots" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="hx-browser__url" dir="ltr">
+          <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="hx-browser__lock">
+            <rect x="2.2" y="5.4" width="7.6" height="5.2" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M4 5.4V3.8a2 2 0 0 1 4 0v1.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+          <span>{url}</span>
+        </span>
+        {mode === "evidence" ? (
+          <span className="hx-browser__audit-pill" aria-hidden="true">
+            <i />
+            {tr("Audit", "ניתוח")}
+          </span>
+        ) : null}
+      </div>
+      {mode ? (
+        <div className="hx-audit-strip" aria-hidden="true">
+          <span className="hx-audit-strip__brand">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SailTru mark */}
+            <img src="/images/sailtrue-mark.svg" alt="" width={11} height={11} />
+            {tr("SailTru Inspector", "בדיקת SailTru")}
+          </span>
+          <span className="hx-audit-strip__metrics">
+            <span className="hx-audit-chip" dir="ltr">1440px</span>
+            {mode === "after" ? (
+              <span className="hx-audit-chip is-ok">
+                {tr("Above-fold CTA: 1", "CTA מעל הקפל: 1")}
+              </span>
+            ) : (
+              <span className="hx-audit-chip is-warn">
+                {tr("Above-fold CTA: 0", "CTA מעל הקפל: 0")}
+              </span>
+            )}
+          </span>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -275,6 +271,8 @@ function ServicePage({
 }) {
   const t = useTranslations("harbor.site");
   const tDock = useTranslations("harbor.dock");
+  const locale = useLocale();
+  const he = locale === "he";
   const nav = t.raw("nav") as string[];
   const bullets = t.raw("bullets") as string[];
   const footer = t.raw("footer") as string[];
@@ -283,16 +281,22 @@ function ServicePage({
   return (
     <div className={`hx-page hx-page--${mode}`}>
       <div className="hx-page__nav">
-        <span className="hx-page__brand">{t("brand")}</span>
+        <span className="hx-page__brand">
+          <span className="hx-page__monogram" aria-hidden="true">ES</span>
+          {t("brand")}
+        </span>
         <span className="hx-page__links">
-          {nav.map((n) => (
-            <span key={n}>{n}</span>
+          {nav.map((n, i) => (
+            <span key={n} className={i === 1 ? "is-current" : undefined}>{n}</span>
           ))}
         </span>
       </div>
-      <OfficeIllustration />
+      <OfficeHeroPhoto he={he} />
       <div className="hx-page__body">
-        <div className={`hx-page__main${mode === "evidence" && level === 0 ? " is-lit" : ""}`}>
+        <div className={`hx-page__main${mode === "evidence" ? " is-inspected" : ""}`}>
+          <span className="hx-page__eyebrow" aria-hidden="true">
+            {he ? "עיצוב חללי עבודה" : "COMMERCIAL INTERIORS"}
+          </span>
           <p className="hx-page__title">{t("title")}</p>
           <p className="hx-page__lead">{t("lead")}</p>
           <ul className="hx-page__list">
@@ -301,7 +305,7 @@ function ServicePage({
             ))}
           </ul>
           {mode === "evidence" ? (
-            <span className="hx-pin hx-pin--ink" data-on={level >= 0}>
+            <span className="hx-pin hx-pin--ok" data-on={level >= 0}>
               <Check />
               {t("serviceOk")}
             </span>
@@ -319,22 +323,32 @@ function ServicePage({
                   {f}
                 </span>
               ))}
-              <span className="hx-page__submit">{tDock("submit")}</span>
+              <span className="hx-page__submit">
+                {tDock("submit")} {he ? "←" : "→"}
+              </span>
             </div>
           ) : null}
           {mode !== "after" ? (
             <div className="hx-page__gap" data-on={mode === "before" || level >= 2}>
-              <span>{mode === "before" ? tDock("slot") : t("missing")}</span>
+              <span className="hx-inspector-tag" dir="ltr" aria-hidden="true">
+                aside.cta · empty
+              </span>
+              <span className="hx-gap__pill" dir="ltr" aria-hidden="true">F01</span>
+              <span className="hx-gap__label">
+                {mode === "before" ? tDock("slot") : t("missing")}
+              </span>
             </div>
           ) : null}
         </div>
       </div>
       <div className="hx-page__footer">
-        {footer.map((f, i) => (
-          <span key={f} className={i === footer.length - 1 && footerLit ? "hx-page__contact" : undefined}>
-            {f}
-          </span>
-        ))}
+        <span className="hx-page__footer-links">
+          {footer.map((f, i) => (
+            <span key={f} className={i === footer.length - 1 && footerLit ? "hx-page__contact" : undefined}>
+              {f}
+            </span>
+          ))}
+        </span>
         {mode === "evidence" ? (
           <span className="hx-pin hx-pin--accent hx-pin--footer" data-on={level >= 1}>
             {t("footerOnly")}
@@ -347,6 +361,8 @@ function ServicePage({
 
 export function EvidenceDemo({ sub, inline }: DemoProps) {
   const t = useTranslations("harbor.site");
+  const locale = useLocale();
+  const he = locale === "he";
   const f01 = useFinding(0);
   const level = inline ? 2 : sub;
   return (
@@ -356,7 +372,7 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
         <Badge />
       </header>
       <div className="hx-browser">
-        <BrowserBar url={t("url")} />
+        <BrowserBar url={t("url")} mode="evidence" he={he} />
         <ServicePage mode="evidence" level={level} />
       </div>
       <div className="hx-site__finding" data-on={level >= 2}>
@@ -739,6 +755,8 @@ export function SampleReport() {
 export function BuildDemo({ sub, inline }: DemoProps) {
   const t = useTranslations("harbor.dock");
   const tSite = useTranslations("harbor.site");
+  const locale = useLocale();
+  const he = locale === "he";
   const after = sub >= 1;
   if (inline) {
     return (
@@ -768,7 +786,7 @@ export function BuildDemo({ sub, inline }: DemoProps) {
         <Badge />
       </header>
       <div className="hx-browser">
-        <BrowserBar url={tSite("url")} />
+        <BrowserBar url={tSite("url")} mode={after ? "after" : "before"} he={he} />
         <ServicePage mode={after ? "after" : "before"} level={sub} />
       </div>
       <p className="hx-build__shipped" data-on={sub >= 2}>
