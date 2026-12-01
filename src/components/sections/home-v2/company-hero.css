@@ -95,15 +95,18 @@
 
 .company-copy {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   min-width: 0;
-  min-height: 24rem;
   z-index: 1;
 }
 
 .company-copy [role="tabpanel"] {
-  position: absolute;
-  inset: 0 auto auto 0;
+  grid-area: 1 / 1;
+  position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 .company-copy [role="tabpanel"]:not(:first-child) {
@@ -287,13 +290,17 @@
   .company-stage {
     min-height: min(43rem, 85svh);
     align-content: center;
-    align-items: center;
+    align-items: start;
     padding-block: 0 4.75rem;
   }
 
-  .company-entry,
+  .company-entry {
+    align-self: start;
+    padding-top: 0.75rem;
+  }
+
   .service-preview {
-    align-self: center;
+    align-self: start;
   }
 
   /* Cobalt scroll entrance: keep the masked hero cheap to repaint. */
