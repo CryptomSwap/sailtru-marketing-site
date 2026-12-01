@@ -1,6 +1,7 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactPageSection } from "@/components/sections/contact-page-section";
 import { routing } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
 
 type PageProps = {
@@ -13,9 +14,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
-  const { getTranslations } = await import("next-intl/server");
   const t = await getTranslations({ locale, namespace: "contactPage.metadata" });
-  return { title: t("title"), description: t("description") };
+  return buildPageMetadata({
+    locale,
+    routePath: "/contact",
+    title: t("title"),
+    description: t("description")
+  });
 }
 
 export default async function ContactPage({ params }: PageProps) {

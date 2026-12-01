@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { PageHero } from "@/components/sections/site-page/page-hero";
 import { FREEMIUM_COOKIE, readFreemiumSession } from "@/lib/freemium-session";
 import { routing, type Locale } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
 import "@/components/sections/home-v2/dashboard.css";
 
@@ -26,7 +27,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "freemium.dashboard" });
-  return { title: t("metadataTitle"), description: t("metadataDescription") };
+  return buildPageMetadata({
+    locale,
+    routePath: "/dashboard",
+    title: t("metadataTitle"),
+    description: t("metadataDescription"),
+    noIndex: true
+  });
 }
 
 export default async function DashboardPage({ params }: PageProps) {
