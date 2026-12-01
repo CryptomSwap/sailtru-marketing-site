@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { Providers, type ProviderId } from "./providers";
 
@@ -430,8 +430,10 @@ export function ReportDemo({ sub, inline }: DemoProps) {
   );
 }
 
-/** The complete sample report, with every finding readable. */
+/** The complete sample report, rendered as a realistic interactive SailTru Site Analysis workspace. */
 export function SampleReport() {
+  const he = useLocale() === "he";
+  const tr = (en: string, iw: string) => (he ? iw : en);
   const t = useTranslations("harbor.report");
   const s = useTranslations("harbor.sample");
   const fields = useTranslations("harbor.report.fields");
@@ -441,22 +443,291 @@ export function SampleReport() {
   const titles = s.raw("findingTitles") as string[];
   const previews = s.raw("previews") as { before: string; after: string; note: string }[];
   const preview = previews[selected];
+
+  const scorecard = he
+    ? [
+        { area: "חוויית אתר", status: "פער ב־CTA", tone: "warn", code: "F01" },
+        { area: "נראות ב־AI", status: "סיווג חלקי", tone: "warn", code: "F02" },
+        { area: "מתחרים", status: "תהליך חסר", tone: "muted", code: "F03" },
+        { area: "בהירות הצעה", status: "4 עמודים נסרקו", tone: "ok", code: "✓" },
+      ]
+    : [
+        { area: "Website UX", status: "Footer-only CTA", tone: "warn", code: "F01" },
+        { area: "AI Visibility", status: "Residential-only", tone: "warn", code: "F02" },
+        { area: "Competitors", status: "No process shown", tone: "muted", code: "F03" },
+        { area: "Offer Clarity", status: "4 pages audited", tone: "ok", code: "✓" },
+      ];
+
   return (
     <article className="report-workspace" aria-labelledby="sample-report-title">
-      <header className="rw-toolbar"><span className="rw-wordmark">SailTru<span>{s("workspaceLabel")}</span></span><span className="rw-sample"><span aria-hidden />{s("edition")}</span></header>
-      <div className="rw-overview"><div><p className="rw-caption">{s("preparedFor")}</p><h3 id="sample-report-title">{s("documentTitle")}</h3><p>{s("overview")}</p></div><div className="rw-count"><strong>3</strong><span>{s("countLabel")}</span></div></div>
-      <nav className="rw-opportunities" aria-label={t("priorities")}>
-        {findings.map((f, i) => <button key={f.id} type="button" aria-pressed={selected === i} aria-controls="rw-detail" className={selected === i ? "is-active" : undefined} onClick={() => setSelected(i)}><span className="rw-opportunity-meta"><span className="rw-number">0{i + 1}</span><span>{f.area}</span><span className="rw-arrow" aria-hidden>↗</span></span><strong>{titles[i]}</strong><span className="rw-selection">{i === 0 ? s("startHere") : s("readFinding")}</span></button>)}
-      </nav>
-      <section id="rw-detail" className="rw-detail" aria-labelledby="rw-detail-title" aria-live="polite">
-        <header className="rw-detail-header"><span className="rw-caption">{s("findingLabel")} 0{selected + 1}</span><h4 id="rw-detail-title">{titles[selected]}</h4></header>
-        <div className="rw-detail-grid">
-          <div className="rw-reasoning"><dl>{(["observed", "why"] as const).map((key) => <div key={key}><dt>{fields(key)}</dt><dd>{finding[key]}</dd></div>)}</dl><div className="rw-evidence"><span className="rw-evidence-icon" aria-hidden>↳</span><div><h5>{fields("evidence")}</h5><p>{finding.evidence}</p></div></div></div>
-          <div className="rw-recommendation"><div className="rw-comparison"><div><span className="rw-caption">{s("today")}</span><p>{preview.before}</p></div><div className="rw-after"><span className="rw-caption">{s("proposed")}</span><p>{preview.after}</p><span className="rw-proposal-note">{preview.note}</span></div></div><div className="rw-next-action"><h5><span aria-hidden>↗</span>{fields("action")}</h5><p>{finding.action}</p></div></div>
+      {/* Realistic SailTru app chrome */}
+      <div className="rw-chrome" aria-hidden="true">
+        <span className="rw-chrome__dots"><i /><i /><i /></span>
+        <span className="rw-chrome__url" dir="ltr">
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.2">
+            <rect x="2.2" y="5.4" width="7.6" height="5.2" rx="1.2" />
+            <path d="M4 5.4V3.8a2 2 0 0 1 4 0v1.6" />
+          </svg>
+          app.sailtru.com/report/example-studio
+        </span>
+        <span className="rw-chrome__tag">{tr("Live audit view", "תצוגת דוח חיה")}</span>
+      </div>
+
+      {/* App toolbar */}
+      <header className="rw-toolbar">
+        <div className="rw-brand-group">
+          <span className="rw-logo-tile" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static SVG brand mark */}
+            <img src="/images/sailtrue-mark.svg" alt="" width={18} height={18} />
+          </span>
+          <span className="rw-wordmark">
+            SailTru<span>{s("workspaceLabel")}</span>
+          </span>
         </div>
-        <div className="rw-validation"><span className="rw-validation-icon" aria-hidden>i</span><div><h5>{fields("uncertainty")}</h5><p>{finding.uncertainty}</p></div></div>
+        <div className="rw-toolbar__meta">
+          <span className="rw-target-pill" dir="ltr">examplestudio.com</span>
+          <span className="rw-sample">
+            <span aria-hidden="true" />
+            {s("edition")}
+          </span>
+        </div>
+      </header>
+
+      {/* Executive overview + 4-dimension audit scorecard */}
+      <div className="rw-overview">
+        <div className="rw-overview__copy">
+          <div className="rw-client-row">
+            <span className="rw-client-avatar" aria-hidden="true">ES</span>
+            <p className="rw-caption">{s("preparedFor")}</p>
+          </div>
+          <h3 id="sample-report-title">{s("documentTitle")}</h3>
+          <p className="rw-overview__body">{s("overview")}</p>
+          <div className="rw-audit-scope" aria-hidden="true">
+            <span>{tr("4 service pages captured", "4 עמודי שירות נסרקו")}</span>
+            <span>{tr("3 AI engines checked", "3 מנועי AI נבדקו")}</span>
+            <span>{tr("3 local rivals compared", "3 מתחרים הושוו")}</span>
+          </div>
+        </div>
+
+        <div className="rw-scorecard" aria-label={tr("Audit summary across four areas", "סיכום הבדיקה בארבעה תחומים")}>
+          <span className="rw-scorecard__label">{tr("Diagnostic summary", "סיכום אבחון")}</span>
+          <ul>
+            {scorecard.map((item) => (
+              <li key={item.area} data-tone={item.tone}>
+                <div>
+                  <b>{item.area}</b>
+                  <span>{item.status}</span>
+                </div>
+                <em dir="ltr">{item.code}</em>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Interactive 3-opportunity priority cards */}
+      <nav className="rw-opportunities" aria-label={t("priorities")}>
+        {findings.map((f, i) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={selected === i}
+            aria-controls="rw-detail"
+            className={selected === i ? "is-active" : undefined}
+            onClick={() => setSelected(i)}
+          >
+            <span className="rw-opportunity-meta">
+              <span className="rw-number" dir="ltr">{f.id}</span>
+              <span className="rw-area-tag">{f.area}</span>
+              <span className="rw-arrow" aria-hidden="true">↗</span>
+            </span>
+            <strong>{titles[i]}</strong>
+            <span className="rw-selection">
+              {i === 0 ? s("startHere") : s("readFinding")}
+            </span>
+          </button>
+        ))}
+      </nav>
+
+      {/* Detailed finding panel with realistic visual evidence & before/after diffs */}
+      <section id="rw-detail" className="rw-detail" aria-labelledby="rw-detail-title" aria-live="polite">
+        <header className="rw-detail-header">
+          <div className="rw-detail-badges">
+            <span className="rw-finding-pill" dir="ltr">{finding.id}</span>
+            <span className="rw-caption">{s("findingLabel")} 0{selected + 1} · {finding.area}</span>
+          </div>
+          <h4 id="rw-detail-title">{titles[selected]}</h4>
+        </header>
+
+        <div className="rw-detail-grid">
+          {/* Left column: Observed, Why it matters, and Captured Evidence Artifact */}
+          <div className="rw-reasoning">
+            <dl>
+              {(["observed", "why"] as const).map((key) => (
+                <div key={key}>
+                  <dt>{fields(key)}</dt>
+                  <dd>{finding[key]}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="rw-evidence-box">
+              <div className="rw-evidence-box__head">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M2.5 4.5h11M2.5 8h7.5M2.5 11.5h5.5" strokeLinecap="round" />
+                  <circle cx="12" cy="10.8" r="2.2" />
+                </svg>
+                <h5>{fields("evidence")}</h5>
+              </div>
+              <p className="rw-evidence-box__text">{finding.evidence}</p>
+
+              {selected === 0 && (
+                <div className="rw-captures" aria-hidden="true">
+                  {["/services/office-interiors", "/services/workspace-design", "/services/fit-out", "/services/lighting"].map((path) => (
+                    <span key={path} className="rw-url-chip" dir="ltr">
+                      <i />
+                      {path}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {selected === 1 && (
+                <div className="rw-ai-captures" aria-hidden="true">
+                  {[
+                    { id: "chatgpt" as const, name: "ChatGPT", note: tr("Called residential-only", "מתואר כעיצוב מגורים בלבד") },
+                    { id: "perplexity" as const, name: "Perplexity", note: tr("Cites 2 local rivals for offices", "מצטט 2 מתחרים למשרדים") },
+                    { id: "google" as const, name: "Google AI", note: tr("Office work not mentioned", "תחום המשרדים לא מוזכר") },
+                  ].map((engine) => (
+                    <div key={engine.id} className="rw-ai-row">
+                      <span className="rw-ai-row__who">
+                        <ProviderMark id={engine.id} size={15} />
+                        <b>{engine.name}</b>
+                      </span>
+                      <span>{engine.note}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {selected === 2 && (
+                <div className="rw-rival-matrix" aria-hidden="true">
+                  <div className="rw-rival-row">
+                    <b>Northfield Studio</b>
+                    <span className="is-yes">✓ {tr("3-stage process shown", "תהליך ב־3 שלבים")}</span>
+                  </div>
+                  <div className="rw-rival-row">
+                    <b>Harbor &amp; Pine</b>
+                    <span className="is-yes">✓ {tr("Timeline + first call explained", "לוח זמנים ושיחה ראשונה")}</span>
+                  </div>
+                  <div className="rw-rival-row is-you">
+                    <b>Example Studio</b>
+                    <span className="is-no">✕ {tr("No process or next step", "ללא פירוט תהליך")}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right column: Visual Before/After comparison + Recommended Action */}
+          <div className="rw-recommendation">
+            <div className="rw-comparison">
+              <div className="rw-comp-card rw-comp-card--before">
+                <div className="rw-comp-head">
+                  <span className="rw-caption">{s("today")}</span>
+                  <span className="rw-comp-tag rw-comp-tag--before">{tr("Current friction", "חיכוך קיים")}</span>
+                </div>
+                <p className="rw-comp-quote">{preview.before}</p>
+                {selected === 0 && (
+                  <div className="rw-mini-ui rw-mini-ui--before" aria-hidden="true">
+                    <div className="rw-mini-page">
+                      <div><i /><i className="short" /></div>
+                      <span className="rw-mini-empty">{tr("No CTA beside service", "אין קריאה לפעולה")}</span>
+                    </div>
+                    <div className="rw-mini-footer">
+                      <span>{tr("About · Journal ·", "אודות · יומן ·")}</span> <b>{tr("Contact", "צור קשר")}</b>
+                    </div>
+                  </div>
+                )}
+                {selected === 1 && (
+                  <div className="rw-mini-ui rw-mini-ui--before" aria-hidden="true">
+                    <div className="rw-mini-chat">
+                      <ProviderMark id="chatgpt" size={14} />
+                      <span>“Example Studio … <em>{tr("focuses on residential", "מתמקד בעיצוב מגורים")}</em>.”</span>
+                    </div>
+                  </div>
+                )}
+                {selected === 2 && (
+                  <div className="rw-mini-ui rw-mini-ui--before" aria-hidden="true">
+                    <div className="rw-mini-blank">
+                      <span>{tr("Service list only · No stages or timeline", "רשימת שירותים בלבד · ללא שלבים")}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="rw-comp-card rw-comp-card--after">
+                <div className="rw-comp-head">
+                  <span className="rw-caption">{s("proposed")}</span>
+                  <span className="rw-comp-tag rw-comp-tag--after">{tr("Recommended fix", "שיפור מוצע")}</span>
+                </div>
+                <p className="rw-comp-quote">{preview.after}</p>
+                {selected === 0 && (
+                  <div className="rw-mini-ui rw-mini-ui--after" aria-hidden="true">
+                    <div className="rw-mini-page">
+                      <div><i /><i className="short" /></div>
+                      <span className="rw-mini-cta">{tr("Ask about office design →", "דברו איתנו על עיצוב משרד ←")}</span>
+                    </div>
+                  </div>
+                )}
+                {selected === 1 && (
+                  <div className="rw-mini-ui rw-mini-ui--after" aria-hidden="true">
+                    <div className="rw-mini-chat is-good">
+                      <ProviderMark id="chatgpt" size={14} />
+                      <span>“Example Studio {tr("designs", "מתמחה ב")} <b>{tr("offices for growing teams", "משרדים לצוותים צומחים")}</b>.”</span>
+                    </div>
+                  </div>
+                )}
+                {selected === 2 && (
+                  <div className="rw-mini-ui rw-mini-ui--after" aria-hidden="true">
+                    <div className="rw-mini-steps">
+                      <span><b>01</b> {tr("Call", "שיחה")}</span>
+                      <em>{he ? "←" : "→"}</em>
+                      <span><b>02</b> {tr("Proposal", "הצעה")}</span>
+                      <em>{he ? "←" : "→"}</em>
+                      <span><b>03</b> {tr("Delivery", "מסירה")}</span>
+                    </div>
+                  </div>
+                )}
+                <span className="rw-proposal-note">{preview.note}</span>
+              </div>
+            </div>
+
+            <div className="rw-next-action">
+              <h5>
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                </svg>
+                {fields("action")}
+              </h5>
+              <p>{finding.action}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="rw-validation">
+          <span className="rw-validation-icon" aria-hidden="true">i</span>
+          <div>
+            <h5>{fields("uncertainty")}</h5>
+            <p>{finding.uncertainty}</p>
+          </div>
+        </div>
       </section>
-      <footer className="rw-footer"><span>{s("sampleFooter")}</span><span className="rw-footer-brand">SailTru</span></footer>
+
+      <footer className="rw-footer">
+        <span>{s("sampleFooter")}</span>
+        <span className="rw-footer-brand">SailTru</span>
+      </footer>
     </article>
   );
 }
