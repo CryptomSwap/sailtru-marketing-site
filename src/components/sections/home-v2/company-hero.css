@@ -259,9 +259,9 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  min-height: clamp(32.5rem, 62vh, 38.5rem);
+  min-height: clamp(32rem, 60vh, 36.5rem);
   overflow: hidden;
-  background: #ffffff;
+  background: #f4f6fa;
 }
 
 .preview-pane {

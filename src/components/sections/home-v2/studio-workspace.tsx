@@ -4,6 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { WorkspaceShell } from "./workspace-shell";
+import {
+  CheckIcon,
+  InstagramIcon,
+  LinkIcon,
+  LinkedInIcon,
+  PauseIcon,
+  PlayIcon,
+  SparkleIcon,
+} from "./workspace-icons";
 import "./sailtru-workspace.css";
 
 type StudioTab = "video" | "plan" | "brief";
@@ -42,28 +51,25 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
   const beats = he
     ? [
         {
-          time: "0–2 שנ׳",
+          time: "00:00–00:02",
           title: "פתיחת חזית בשעת דמדומים",
           channel: "פתיח",
-          status: "נבחר",
           reason: "שני מתחרים פותחים בתוכניות קומה טכניות. פתיחה באור החם מבדלת את Northline בשנייה הראשונה.",
           source: "מחקר מתחרים · 2 מתוך 3 ללא פתיח אדריכלי",
           next: "לשמור את הכותרת בתחתית כדי לא להסתיר את הזיגוג.",
         },
         {
-          time: "2–6 שנ׳",
+          time: "00:02–00:06",
           title: "זיגוג מערבי וחלל אירוח פתוח",
           channel: "הוכחה",
-          status: "מאומת",
           reason: "פוסטים עם אור טבעי ב־@northline קיבלו פי 2.4 שמירות לעומת הדמיות פנים רגילות.",
           source: "עמוד האינסטגרם @northline · 90 ימים אחרונים",
           next: "להוסיף מעבר איטי אל חלל הפנים המואר.",
         },
         {
-          time: "6–8 שנ׳",
+          time: "00:06–00:08",
           title: "הזמנה לסיור פרטי בסטודיו",
           channel: "הנעה",
-          status: "מוכן",
           reason: "עמוד ההשקה מציע סיור אישי — סיום תואם למסר העמוד מעלה שיעור פניות.",
           source: "סריקת האתר · northline.studio/spring",
           next: "לקשר ישירות לטופס תיאום הסיור.",
@@ -71,28 +77,25 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
       ]
     : [
         {
-          time: "0–2s",
+          time: "00:00–00:02",
           title: "Dusk exterior opening shot",
           channel: "Hook",
-          status: "Selected",
           reason: "Two local competitors open with flat floor plans. Leading with warm twilight architecture separates Northline in frame one.",
           source: "Competitor scan · 2 of 3 rivals open with CAD views",
           next: "Keep headline anchored low so the glazing stays clear.",
         },
         {
-          time: "2–6s",
+          time: "00:02–00:06",
           title: "West-facing glass & interior depth",
           channel: "Proof",
-          status: "Verified",
           reason: "Posts showcasing natural evening light on @northline earned 2.4x more saves than standard interior stills.",
           source: "Social profile @northline · Last 90 days",
           next: "Hold slow push-in on the lit living space.",
         },
         {
-          time: "6–8s",
+          time: "00:06–00:08",
           title: "Private studio tour invitation",
           channel: "CTA",
-          status: "Ready",
           reason: "Your spring landing page leads with private tours. Matching the ad close to the page promise lifts enquiries.",
           source: "Website scan · northline.studio/spring",
           next: "Link directly to the spring tour booking form.",
@@ -108,7 +111,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "חדר לפני ואחרי שעת דמדומים",
           goal: "לבנות זיהוי דרך השינוי באור הטבעי",
           caption: "איך זיגוג מערבי משנה את תחושת החלל בשעה האחרונה של היום. החליקו לסיור מלא בפרויקט Northline.",
-          channel: "Instagram",
+          channel: "Instagram" as const,
           image: "/videos/tours/studio-house.webp",
         },
         {
@@ -118,7 +121,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "למה החזית פונה מערבה",
           goal: "להסביר את ההחלטה האדריכלית מאחורי הפרויקט",
           caption: "החלטת התכנון שקבעה את אור הערב, אוורור הבית ואת המעבר בין פנים לחוץ.",
-          channel: "LinkedIn",
+          channel: "LinkedIn" as const,
           image: "/videos/tours/northline-poster.webp",
         },
         {
@@ -128,7 +131,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "הליכה בתוך Northline בשקיעה",
           goal: "להפוך תשומת לב לביקורי פרופיל ופניות",
           caption: "8 שניות של שקט ואור אחרון. תאמו סיור פרטי בקישור שבפרופיל.",
-          channel: "Instagram",
+          channel: "Instagram" as const,
           image: "/videos/tours/studio-house.webp",
         },
       ]
@@ -140,7 +143,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "A room before and after dusk",
           goal: "Build recognition through the transformation",
           caption: "How west-facing glazing reshapes the living space during the last hour of daylight. Swipe through Northline.",
-          channel: "Instagram",
+          channel: "Instagram" as const,
           image: "/videos/tours/studio-house.webp",
         },
         {
@@ -150,7 +153,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "Why the glazing faces west",
           goal: "Explain the design decision behind the project",
           caption: "The orientation decision that shaped natural cooling, evening light, and the threshold between inside and out.",
-          channel: "LinkedIn",
+          channel: "LinkedIn" as const,
           image: "/videos/tours/northline-poster.webp",
         },
         {
@@ -160,7 +163,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           title: "A walk through Northline at sunset",
           goal: "Turn attention into profile visits and enquiries",
           caption: "Eight seconds of quiet architectural light. Book a private spring studio tour via the link in bio.",
-          channel: "Instagram",
+          channel: "Instagram" as const,
           image: "/videos/tours/studio-house.webp",
         },
       ];
@@ -172,6 +175,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           meta: "northline.studio",
           summary: "זוהו שפה אדריכלית רגועה, דגש על אור טבעי והצעת סיור פרטי בעמוד ההשקה.",
           icon: "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-7.5 8h15M10 2.2c2.2 2.2 3.2 5 3.2 7.8s-1 5.6-3.2 7.8c-2.2-2.2-3.2-5-3.2-7.8S7.8 4.4 10 2.2Z",
+          swatches: ["#14181f", "#c8a878", "#f4efe6"],
         },
         {
           title: "העמודים החברתיים",
@@ -192,6 +196,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           meta: "northline.studio",
           summary: "Extracted calm architectural tone, natural-light positioning, and the private spring tour offer.",
           icon: "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-7.5 8h15M10 2.2c2.2 2.2 3.2 5 3.2 7.8s-1 5.6-3.2 7.8c-2.2-2.2-3.2-5-3.2-7.8S7.8 4.4 10 2.2Z",
+          swatches: ["#14181f", "#c8a878", "#f4efe6"],
         },
         {
           title: "Social profiles",
@@ -217,6 +222,11 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
       title={tr("Campaign agent", "סוכן קמפיינים")}
       ariaLabel={tr("Sample Sailtru Studio workspace", "סביבת סטודיו סיילטרו לדוגמה")}
       statusLabel={tr("Agent active", "הסוכן פעיל")}
+      headerActions={
+        <span className="sw-chip-btn sw-chip-btn--static">
+          Northline · {tr("Spring launch", "השקת אביב")}
+        </span>
+      }
     >
       <div className="sw-tools">
         <nav aria-label={tr("Studio outputs", "תוצרי סטודיו")}>
@@ -230,25 +240,25 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
             {tr("Brand brief", "בריף מותג")}
           </button>
         </nav>
-        <span className="sw-chip-btn sw-chip-btn--muted">
-          Northline · {tr("Spring launch", "השקת אביב")}
-        </span>
-      </div>
-
-      <div className="sw-metric">
-        <b>{tr("Brand match", "התאמה למותג")}</b>
-        <strong>98%</strong>
-        <span className="sw-metric__delta">✓ {tr("3 sources synced", "3 מקורות מסונכרנים")}</span>
-        <div className="sw-sources-inline" aria-label={tr("Connected sources", "מקורות מחוברים")}>
-          <span className="sw-source-tag"><i>✓</i> northline.studio</span>
-          <span className="sw-source-tag" dir="ltr"><i>✓</i> @northline</span>
-          <span className="sw-source-tag"><i>✓</i> {tr("3 rivals", "3 מתחרים")}</span>
+        <div className="sw-tools__right stw-sources-strip" aria-label={tr("Connected sources", "מקורות מחוברים")}>
+          <span className="stw-source-pill">
+            <CheckIcon className="sw-ico-xs" />
+            northline.studio
+          </span>
+          <span className="stw-source-pill" dir="ltr">
+            <CheckIcon className="sw-ico-xs" />
+            @northline
+          </span>
+          <span className="stw-source-pill">
+            <CheckIcon className="sw-ico-xs" />
+            {tr("3 rivals", "3 מתחרים")}
+          </span>
         </div>
       </div>
 
       {tab === "video" && (
         <>
-          <div className="stw-stage" key="video">
+          <div className="sw-card" key="video">
             <div className="stw-video-grid">
               <div className="stw-media" onClick={toggleVideo}>
                 {playing ? (
@@ -265,7 +275,6 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                 ) : (
                   <Image src="/videos/tours/northline-poster.webp" alt="" fill sizes="400px" />
                 )}
-                <span className="stw-media__badge">Meta · 4:5 · 0:08</span>
                 {playing && (
                   <button
                     type="button"
@@ -275,13 +284,23 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                       toggleVideo();
                     }}
                   >
-                    {videoPlaying ? tr("❚❚ Pause", "❚❚ השהיה") : tr("▶ Preview ad", "▶ נגן מודעה")}
+                    {videoPlaying ? <PauseIcon className="sw-ico-xs" /> : <PlayIcon className="sw-ico-xs" />}
+                    {videoPlaying ? tr("Pause", "השהיה") : tr("Preview ad", "נגן מודעה")}
                   </button>
                 )}
+                <span className="stw-media__badge">Meta · 4:5 · 0:08</span>
+                <div className="stw-timeline" aria-hidden="true">
+                  {beats.map((item, i) => (
+                    <span key={item.time} data-active={beat === i ? "true" : undefined} />
+                  ))}
+                </div>
               </div>
 
               <div className="stw-direction">
-                <span className="stw-direction__label">{tr("Agent-selected direction", "כיוון שנבחר על ידי הסוכן")}</span>
+                <div className="stw-direction__top">
+                  <span className="stw-direction__label">{tr("Agent direction", "כיוון הסוכן")}</span>
+                  <span className="sw-delta-pill">98% {tr("match", "התאמה")}</span>
+                </div>
                 <h3>{tr("Room to breathe.", "מרחב לנשום.")}</h3>
                 <p>{tr("Lead with the finished space. Close with an invitation to tour it.", "לפתוח בחלל המוגמר ולסיים בהזמנה לסיור פרטי.")}</p>
                 <dl className="stw-specs">
@@ -301,7 +320,10 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                 <footer className={`sw-action-bar sw-action-bar--interactive${approvedAd ? " sw-action-bar--approved" : ""}`}>
                   {approvedAd ? (
                     <>
-                      <b>✓&#8194;{tr("Approved for Meta", "אושר לפרסום ב־Meta")}</b>
+                      <span className="sw-action-bar__tag">
+                        <CheckIcon className="sw-ico-xs" />
+                        {tr("Approved for Meta", "אושר ל־Meta")}
+                      </span>
                       <button type="button" className="sw-approve-btn sw-approve-btn--reset" onClick={() => setApprovedAd(false)}>
                         {tr("Edit", "עריכה")}
                       </button>
@@ -310,6 +332,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                     <>
                       <span>{tr("Ready to launch", "מוכן להשקה")}</span>
                       <button type="button" className="sw-approve-btn" onClick={() => setApprovedAd(true)}>
+                        <CheckIcon className="sw-ico-xs" />
                         {tr("Approve ad", "אישור מודעה")}
                       </button>
                     </>
@@ -322,33 +345,40 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           <section className="sw-evidence">
             <header>
               <strong>{tr("Storyboard & agent reasoning", "מבנה המודעה והנימוק")}</strong>
-              <span>{tr("3 beats · 8s", "3 מקטעים · 8 שנ׳")}</span>
+              <span className="sw-evidence__pill">{tr("3 beats · 8s", "3 מקטעים · 8 שנ׳")}</span>
             </header>
             <div className="sw-split">
               <div className="sw-list">
                 <div className="sw-columns">
                   <b>{tr("Scene beat", "מקטע")}</b>
-                  <b>{tr("Timing", "זמן")}</b>
+                  <b>{tr("Timecode", "זמן")}</b>
                   <b>{tr("Role", "תפקיד")}</b>
                 </div>
                 {beats.map((item, i) => (
                   <button key={item.title} type="button" className="sw-row" aria-pressed={beat === i} onClick={() => setBeat(i)}>
-                    <b>{item.title}</b>
-                    <span>{item.time}</span>
+                    <span className="sw-row__title">{item.title}</span>
+                    <span className="sw-row__meta">{item.time}</span>
                     <small className="sw-badge sw-badge--info">{item.channel}</small>
                   </button>
                 ))}
               </div>
               <article className="sw-proof" key={beat}>
                 <span className="sw-proof__eyebrow">
-                  ◎&#8194;{tr("Why the agent chose this", "למה הסוכן בחר בכך")}&#8194;·&#8194;{activeBeat.time}
+                  <SparkleIcon className="sw-ico-xs" />
+                  {tr("Why the agent chose this", "למה הסוכן בחר בכך")} · {activeBeat.time}
                 </span>
                 <blockquote>{activeBeat.title}</blockquote>
                 <p className="sw-proof__desc">{activeBeat.reason}</p>
-                <div className="sw-source">{activeBeat.source}</div>
+                <div className="sw-source">
+                  <LinkIcon className="sw-ico-xs" />
+                  <span>{activeBeat.source}</span>
+                </div>
                 <footer className="sw-action-bar">
-                  <b>✦&#8194;{tr("Creative note", "הערת קריאייטיב")}</b>
-                  <span>{activeBeat.next}</span>
+                  <span className="sw-action-bar__tag">
+                    <SparkleIcon className="sw-ico-xs" />
+                    {tr("Creative note", "הערת קריאייטיב")}
+                  </span>
+                  <span className="sw-action-bar__text">{activeBeat.next}</span>
                 </footer>
               </article>
             </div>
@@ -358,7 +388,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
 
       {tab === "plan" && (
         <>
-          <div className="stw-stage" key="plan-cards">
+          <div className="sw-card" key="plan-cards">
             <div className="stw-week-grid">
               {posts.map((post, i) => (
                 <button
@@ -372,41 +402,61 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                     <Image src={post.image} alt="" fill sizes="220px" />
                   </div>
                   <div className="stw-week-card__meta">
-                    <b>{post.day} · {post.time}</b>
-                    <span>{post.channel}</span>
+                    <b>
+                      {post.day} · {post.time}
+                    </b>
+                    <span className="stw-week-card__chan">
+                      {post.channel === "Instagram" ? <InstagramIcon className="sw-ico-xs" /> : <LinkedInIcon className="sw-ico-xs" />}
+                      {post.channel}
+                    </span>
                   </div>
                   <strong>{post.title}</strong>
                 </button>
               ))}
             </div>
+            <footer className="sw-card-foot">
+              <span>
+                {tr("Cadence", "קצב פרסום")}: <b>{tr("Mon · Wed · Fri", "שני · רביעי · שישי")}</b>
+              </span>
+              <span>
+                {tr("Channels", "ערוצים")}: <b>Instagram · LinkedIn</b>
+              </span>
+              <span>
+                {tr("Campaign sync", "סנכרון קמפיין")}: <b>{tr("Matched to video ad", "תואם למודעת הווידאו")}</b>
+              </span>
+            </footer>
           </div>
 
           <section className="sw-evidence" key="plan">
             <header>
               <strong>{tr("This week's social plan", "תוכנית הפוסטים השבועית")}</strong>
-              <span>{tr("Instagram & LinkedIn · 3 posts", "אינסטגרם ולינקדאין · 3 פוסטים")}</span>
-              <em>{tr("Ready for review", "מוכן לאישור")}</em>
+              <span className="sw-evidence__pill">{tr("3 posts", "3 פוסטים")}</span>
+              <span className="sw-evidence__right">{tr("Ready for review", "מוכן לאישור")}</span>
             </header>
             <div className="sw-split">
               <div className="sw-list">
                 <div className="sw-columns">
                   <b>{tr("Post", "פוסט")}</b>
-                  <b>{tr("Day", "יום")}</b>
+                  <b>{tr("Channel", "ערוץ")}</b>
                   <b>{tr("Status", "מצב")}</b>
                 </div>
                 {posts.map((post, i) => (
                   <button key={post.day} type="button" className="sw-row" aria-pressed={postIndex === i} onClick={() => setPostIndex(i)}>
-                    <b>{post.title}</b>
-                    <span>{post.day}</span>
+                    <span className="sw-row__title">{post.title}</span>
+                    <span className="sw-row__meta">
+                      {post.channel === "Instagram" ? <InstagramIcon className="sw-ico-xs" /> : <LinkedInIcon className="sw-ico-xs" />}
+                      {post.day}
+                    </span>
                     <small className={`sw-badge ${scheduledPosts[i] ? "sw-badge--ok" : "sw-badge--info"}`}>
-                      {scheduledPosts[i] ? tr("✓ Scheduled", "✓ תוזמן") : tr("Ready", "מוכן")}
+                      {scheduledPosts[i] ? tr("Scheduled", "תוזמן") : tr("Ready", "מוכן")}
                     </small>
                   </button>
                 ))}
               </div>
               <article className="sw-proof" key={postIndex}>
                 <span className="sw-proof__eyebrow">
-                  ◎&#8194;{activePost.format}&#8194;·&#8194;{activePost.day}
+                  {activePost.channel === "Instagram" ? <InstagramIcon className="sw-ico-xs" /> : <LinkedInIcon className="sw-ico-xs" />}
+                  {activePost.format} · {activePost.day} {activePost.time}
                 </span>
                 <div className="stw-post-preview">
                   <div className="stw-post-thumb-wrap">
@@ -418,12 +468,17 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                   </div>
                 </div>
                 <div className="sw-source">
-                  {tr("Campaign goal", "יעד הקמפיין")}: <u>{activePost.goal}</u>
+                  <SparkleIcon className="sw-ico-xs" />
+                  <span>{tr("Goal", "יעד")}:</span>
+                  <u>{activePost.goal}</u>
                 </div>
                 <footer className={`sw-action-bar sw-action-bar--interactive${scheduledPosts[postIndex] ? " sw-action-bar--approved" : ""}`}>
                   {scheduledPosts[postIndex] ? (
                     <>
-                      <b>✓&#8194;{tr(`Scheduled on ${activePost.channel}`, `תוזמן ל־${activePost.channel}`)}</b>
+                      <span className="sw-action-bar__tag">
+                        <CheckIcon className="sw-ico-xs" />
+                        {tr(`Scheduled on ${activePost.channel}`, `תוזמן ל־${activePost.channel}`)}
+                      </span>
                       <button
                         type="button"
                         className="sw-approve-btn sw-approve-btn--reset"
@@ -440,6 +495,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                         className="sw-approve-btn"
                         onClick={() => setScheduledPosts((prev) => ({ ...prev, [postIndex]: true }))}
                       >
+                        <CheckIcon className="sw-ico-xs" />
                         {tr("Schedule post", "תזמון פוסט")}
                       </button>
                     </>
@@ -453,7 +509,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
 
       {tab === "brief" && (
         <>
-          <div className="stw-stage" key="brief">
+          <div className="sw-card" key="brief">
             <div className="stw-brief-grid">
               {briefSources.map((src) => (
                 <article className="stw-brief-card" key={src.title}>
@@ -463,11 +519,18 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                         <path d={src.icon} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </span>
-                    <small className="sw-badge sw-badge--ok">✓ {tr("Synced", "סונכרן")}</small>
+                    <small className="sw-badge sw-badge--ok">{tr("Synced", "סונכרן")}</small>
                   </div>
                   <strong>{src.title}</strong>
                   <small dir="ltr">{src.meta}</small>
                   <p>{src.summary}</p>
+                  {src.swatches && (
+                    <div className="stw-swatches" aria-hidden="true">
+                      {src.swatches.map((hex) => (
+                        <i key={hex} style={{ background: hex }} />
+                      ))}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
@@ -476,7 +539,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
           <section className="sw-evidence">
             <header>
               <strong>{tr("Campaign strategy extracted", "אסטרטגיית הקמפיין שחולצה")}</strong>
-              <span>{tr("4 agent steps completed", "4 שלבים הושלמו")}</span>
+              <span className="sw-evidence__pill">{tr("4 agent steps", "4 שלבים")}</span>
             </header>
             <div className="sw-split">
               <div className="sw-list">
@@ -491,18 +554,26 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                   [tr("Build creative assets", "יצירת נכסי קמפיין"), tr("1 ad + 3 posts", "מודעה + 3 פוסטים")],
                 ].map(([label, out]) => (
                   <div className="sw-row" key={label}>
-                    <b>{label}</b>
-                    <span>{out}</span>
-                    <small className="sw-badge sw-badge--ok">✓ {tr("Done", "הושלם")}</small>
+                    <span className="sw-row__title">{label}</span>
+                    <span className="sw-row__meta">{out}</span>
+                    <small className="sw-badge sw-badge--ok">{tr("Done", "הושלם")}</small>
                   </div>
                 ))}
               </div>
               <article className="sw-proof">
-                <span className="sw-proof__eyebrow">◎&#8194;{tr("Core positioning angle", "זווית המיצוב המרכזית")}</span>
+                <span className="sw-proof__eyebrow">
+                  <SparkleIcon className="sw-ico-xs" />
+                  {tr("Core positioning angle", "זווית המיצוב המרכזית")}
+                </span>
                 <blockquote>{tr("Own evening light and finished space — not floor plans.", "להוביל באור הטבעי ובחלל המוגמר — לא בתוכניות קומה.")}</blockquote>
                 <footer className="sw-action-bar">
-                  <b>✦&#8194;{tr("Next step", "הצעד הבא")}</b>
-                  <span>{tr("Review the 8s Meta video ad and approve this week's 3 posts.", "אשרו את מודעת הווידאו ל־Meta ותזמנו את 3 הפוסטים.")}</span>
+                  <span className="sw-action-bar__tag">
+                    <SparkleIcon className="sw-ico-xs" />
+                    {tr("Next step", "הצעד הבא")}
+                  </span>
+                  <span className="sw-action-bar__text">
+                    {tr("Review the 8s Meta video ad and approve this week's 3 posts.", "אשרו את מודעת הווידאו ל־Meta ותזמנו את 3 הפוסטים.")}
+                  </span>
                 </footer>
               </article>
             </div>

@@ -1,15 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { useLocale } from "next-intl";
+import { ChevronDownIcon } from "./workspace-icons";
 
 const railGlyphs = [
-  { id: "home", d: "M2 10 10 3l8 7 M5 9v8h4v-5h3v5h4V9" },
-  { id: "analysis", d: "M3 16v-5h3v5z M9 16V4h3v12z M15 16V8h3v8z" },
-  { id: "search", d: "M14 14l4 4 M15 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0" },
-  { id: "answers", d: "M3 4h14v10H8l-5 4z" },
-  { id: "solutions", d: "m2 7 8-4 8 4-8 4z M2 11l8 4 8-4 M2 15l8 4 8-4" },
-  { id: "studio", d: "M10 2v3m0 10v3M2 10h3m10 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2 M15 10a5 5 0 1 1-10 0 5 5 0 1 1 10 0" },
+  { id: "home", d: "M2.5 9.5 10 3l7.5 6.5M5 8.5v7.8h3.6v-4.6h2.8v4.6H15V8.5" },
+  { id: "analysis", d: "M3.5 16v-5h2.8v5zM8.6 16V4.2h2.8V16zM13.7 16V8.2h2.8V16z" },
+  { id: "search", d: "m14 14 3.5 3.5M14.8 9.2a5.6 5.6 0 1 1-11.2 0 5.6 5.6 0 0 1 11.2 0Z" },
+  { id: "answers", d: "M3.2 4.5h13.6v9.2H8.4L4 16.8v-3.1H3.2V4.5Z" },
+  { id: "solutions", d: "m2.5 7 7.5-3.8L17.5 7 10 10.8 2.5 7ZM2.5 10.7 10 14.5l7.5-3.8M2.5 14.3 10 18l7.5-3.7" },
+  { id: "studio", d: "M10 2.5v2.6m0 9.8v2.6M2.5 10h2.6m9.8 0h2.6M4.7 4.7l1.8 1.8m7 7 1.8 1.8M4.7 15.3l1.8-1.8m7-7 1.8-1.8M13.8 10a3.8 3.8 0 1 1-7.6 0 3.8 3.8 0 0 1 7.6 0Z" },
 ] as const;
 
 type WorkspaceShellProps = {
@@ -18,6 +20,7 @@ type WorkspaceShellProps = {
   title: string;
   ariaLabel: string;
   statusLabel?: string;
+  headerActions?: ReactNode;
   children: ReactNode;
 };
 
@@ -27,32 +30,72 @@ export function WorkspaceShell({
   title,
   ariaLabel,
   statusLabel,
+  headerActions,
   children,
 }: WorkspaceShellProps) {
   const he = useLocale() === "he";
-  const company = he ? "החברה שלכם" : "Your company";
-  const sample = he ? "סביבת דוגמה" : "Sample workspace";
+  const workspaceName = he ? "סטודיו Northline" : "Northline Studio";
+  const sample = he ? "סביבת דוגמה" : "Demo";
 
   return (
     <section className="sw-shell" dir={he ? "rtl" : "ltr"} aria-label={ariaLabel} data-module={activeRail}>
       <aside className="sw-rail" aria-hidden="true">
-        <svg className="sw-rail__mark" viewBox="0 0 30 30">
-          <path fill="white" d="M2 23 20 2v21z" />
-          <path fill="#46dfb3" d="m16 25 12-15v15z" />
-        </svg>
-        {railGlyphs.map((glyph) => (
-          <i key={glyph.id} className={glyph.id === activeRail ? "sw-rail__item sw-rail__item--active" : "sw-rail__item"}>
+        <div className="sw-rail__brand">
+          <Image src="/images/sailtrue-mark.svg" alt="" width={22} height={22} />
+        </div>
+        <div className="sw-rail__divider" />
+        <div className="sw-rail__nav">
+          {railGlyphs.map((glyph) => (
+            <i
+              key={glyph.id}
+              className={glyph.id === activeRail ? "sw-rail__item sw-rail__item--active" : "sw-rail__item"}
+            >
+              <svg viewBox="0 0 20 20">
+                <path
+                  d={glyph.d}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </i>
+          ))}
+        </div>
+        <div className="sw-rail__foot">
+          <span className="sw-rail__bell">
             <svg viewBox="0 0 20 20">
-              <path d={glyph.d} fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round" />
+              <path
+                d="M15 13.5H5c.8-1 1.4-2.2 1.4-4.2a3.6 3.6 0 1 1 7.2 0c0 2 .6 3.2 1.4 4.2ZM8.6 15.8a1.6 1.6 0 0 0 2.8 0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.45"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
-          </i>
-        ))}
-        <span className="sw-rail__avatar">●</span>
+            <b />
+          </span>
+          <span className="sw-rail__avatar">
+            NL
+            <b />
+          </span>
+        </div>
       </aside>
 
       <div className="sw-body">
         <header className="sw-top">
-          <strong>{company}</strong>
+          <div className="sw-top__left">
+            <span className="sw-org-switcher">
+              <b className="sw-org-monogram">N</b>
+              <span>{workspaceName}</span>
+              <ChevronDownIcon className="sw-ico-xs" />
+            </span>
+            <span className="sw-top__slash" aria-hidden="true">/</span>
+            <span className="sw-top__module">{moduleLabel}</span>
+          </div>
+
           <div className="sw-top__meta">
             {statusLabel && (
               <span className="sw-status-pill">
@@ -60,17 +103,15 @@ export function WorkspaceShell({
                 {statusLabel}
               </span>
             )}
-            <span className="sw-top__sample">{sample}</span>
+            <span className="sw-demo-tag">{sample}</span>
           </div>
         </header>
 
-        <div className="sw-inner">
-          <div className="sw-crumb">
-            <b>Sailtru</b>
-            <span aria-hidden="true">·</span>
-            <span>{moduleLabel}</span>
+        <div className="sw-canvas">
+          <div className="sw-page-head">
+            <h2 className="sw-title">{title}</h2>
+            {headerActions && <div className="sw-page-head__actions">{headerActions}</div>}
           </div>
-          <h2 className="sw-title">{title}</h2>
           {children}
         </div>
       </div>

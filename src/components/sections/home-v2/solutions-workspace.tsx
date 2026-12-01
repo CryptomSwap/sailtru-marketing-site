@@ -3,6 +3,16 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { WorkspaceShell } from "./workspace-shell";
+import {
+  AlertIcon,
+  BrandMark,
+  CheckIcon,
+  PauseIcon,
+  PlayIcon,
+  SearchNodeIcon,
+  SendNodeIcon,
+  SlidersNodeIcon,
+} from "./workspace-icons";
 import "./sailtru-workspace.css";
 
 type WorkflowKey = "sales" | "support" | "watch";
@@ -22,11 +32,14 @@ type WorkflowSpec = {
   tab: string;
   source: string;
   destination: string;
+  useHubspotLogo?: boolean;
   confidence: string;
   sourcesLabel: string;
   avgTime: string;
   runTitle: string;
+  monogram: string;
   draftTitle: string;
+  draftSub: string;
   draftBody: string;
   fieldOneLabel: string;
   fieldOneValue: string;
@@ -46,18 +59,21 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         tab: "סינון לידים",
         source: "טופס באתר",
         destination: "HubSpot",
+        useHubspotLogo: true,
         confidence: "94%",
         sourcesLabel: "6 מקורות נבדקו",
-        avgTime: "זמן הרצה 42 שנ׳ · אישור אנושי",
+        avgTime: "42 שנ׳ · אישור אנושי",
         runTitle: "הרצה חיה · Northwind Logistics",
+        monogram: "NW",
         draftTitle: "Northwind · הזדמנות מתאימה",
+        draftSub: "טיוטת עסקה ב־HubSpot",
         draftBody: "מעבר משרד ל־40 עובדים במרץ. התאמה גבוהה — כדאי לבקש תוכנית קומה ותקציב לפני הכנת הצעה.",
         fieldOneLabel: "היקף ותזמון",
         fieldOneValue: "40 עובדים · מרץ",
         fieldTwoLabel: "פרט חסר לטיפול",
         fieldTwoValue: "טווח תקציב חסר",
         fieldTwoFlagged: true,
-        approveLabel: "אישור ועדכון HubSpot",
+        approveLabel: "אישור וסנכרון",
         approvedLabel: "סונכרן ל־HubSpot",
         agents: [
           {
@@ -96,16 +112,18 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         destination: "Zendesk",
         confidence: "96%",
         sourcesLabel: "4 מסמכים צוטטו",
-        avgTime: "זמן הרצה 18 שנ׳ · אישור נציג",
-        runTitle: "פנייה #4821 · שאלת SLA ומשלוח",
+        avgTime: "18 שנ׳ · אישור נציג",
+        runTitle: "פנייה #4821 · SLA ומשלוח",
+        monogram: "SL",
         draftTitle: "תשובה מבוססת מקורות מוכנה",
+        draftSub: "טיוטת מענה ב־Zendesk",
         draftBody: "נוסחה תשובה ממדיניות השירות המאושרת. סעיף האספקה החריג סומן לאישור נציג לפני שליחה.",
         fieldOneLabel: "מסמכים שצוטטו",
-        fieldOneValue: "מדיניות SLA + מדריך v4",
+        fieldOneValue: "מדיניות SLA + v4",
         fieldTwoLabel: "סומן לבדיקה",
         fieldTwoValue: "מועד משלוח חריג",
         fieldTwoFlagged: true,
-        approveLabel: "אישור ושליחה ב־Zendesk",
+        approveLabel: "אישור ושליחה",
         approvedLabel: "נשלח דרך Zendesk",
         agents: [
           {
@@ -144,16 +162,18 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         destination: "Slack",
         confidence: "91%",
         sourcesLabel: "11 מקורות נבדקו",
-        avgTime: "סריקה שבועית · בריף לצוות",
+        avgTime: "סריקה שבועית · בריף",
         runTitle: "עדכון שוק · שבוע 14",
+        monogram: "W14",
         draftTitle: "שלושה שינויים שכדאי להגיב אליהם",
+        draftSub: "בריף שבועי ל־Slack",
         draftBody: "מתחרה השיק עמוד משרדים, קיבל שני אזכורי AI ושינה מיצוב. צורפה תגובה מוצעת לעמוד השירות.",
         fieldOneLabel: "שינוי עיקרי",
-        fieldOneValue: "עמוד משרדים חדש +2 אזכורים",
+        fieldOneValue: "עמוד משרדים +2 אזכורים",
         fieldTwoLabel: "המלצה לצוות",
         fieldTwoValue: "עדכון עמוד השוואה",
         fieldTwoFlagged: false,
-        approveLabel: "פרסום בריף ב־Slack",
+        approveLabel: "פרסום ב־Slack",
         approvedLabel: "פורסם בערוץ Slack",
         agents: [
           {
@@ -194,18 +214,21 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       tab: "Lead qualification",
       source: "Website form",
       destination: "HubSpot",
+      useHubspotLogo: true,
       confidence: "94%",
       sourcesLabel: "6 sources verified",
-      avgTime: "Avg. run 42s · Human approval",
+      avgTime: "42s avg · Human approval",
       runTitle: "Live run · Northwind Logistics",
+      monogram: "NW",
       draftTitle: "Northwind · Qualified opportunity",
+      draftSub: "Draft deal ready for HubSpot",
       draftBody: "40-person office move planned for March. Strong fit — ask for the floor plan and budget before preparing the proposal.",
       fieldOneLabel: "Scope & timing",
       fieldOneValue: "40 seats · March move",
       fieldTwoLabel: "Flagged gap",
       fieldTwoValue: "Budget range missing",
       fieldTwoFlagged: true,
-      approveLabel: "Approve & sync to HubSpot",
+      approveLabel: "Approve & sync",
       approvedLabel: "Synced to HubSpot",
       agents: [
         {
@@ -231,7 +254,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
           role: "Drafts the HubSpot deal record and follow-up for sales review.",
           reads: "Qualified lead",
           writes: "HubSpot draft",
-          duration: "Awaiting",
+          duration: "Pending",
           tool: "HubSpot",
           status: "ready",
         },
@@ -244,16 +267,18 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       destination: "Zendesk",
       confidence: "96%",
       sourcesLabel: "4 docs cited",
-      avgTime: "Avg. run 18s · Agent review",
-      runTitle: "Ticket #4821 · SLA & delivery question",
+      avgTime: "18s avg · Agent review",
+      runTitle: "Ticket #4821 · SLA & delivery",
+      monogram: "SL",
       draftTitle: "Source-backed reply ready",
-      draftBody: "Drafted from approved policies and past resolutions. The uncertain delivery detail is highlighted for a person to confirm.",
+      draftSub: "Draft response for Zendesk",
+      draftBody: "Drafted from approved policies and past resolutions. The uncertain delivery detail is highlighted for confirmation.",
       fieldOneLabel: "Cited sources",
       fieldOneValue: "SLA Policy + Guide v4",
       fieldTwoLabel: "Needs confirmation",
       fieldTwoValue: "Custom delivery window",
       fieldTwoFlagged: true,
-      approveLabel: "Approve & send via Zendesk",
+      approveLabel: "Approve & send",
       approvedLabel: "Sent via Zendesk",
       agents: [
         {
@@ -279,7 +304,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
           role: "Drafts the cited reply and highlights any unresolved edge case.",
           reads: "Citations",
           writes: "Zendesk draft",
-          duration: "Awaiting",
+          duration: "Pending",
           tool: "Zendesk",
           status: "ready",
         },
@@ -288,20 +313,22 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
     watch: {
       key: "watch",
       tab: "Competitor watch",
-      source: "Web + AI answers",
+      source: "Web + AI",
       destination: "Slack",
       confidence: "91%",
       sourcesLabel: "11 sources checked",
-      avgTime: "Weekly scan · Team brief",
+      avgTime: "Weekly scan · Brief",
       runTitle: "Market brief · Week 14",
+      monogram: "W14",
       draftTitle: "Three changes worth acting on",
+      draftSub: "Weekly summary for Slack",
       draftBody: "A rival launched an office-design page, gained two AI mentions and shifted positioning. Suggested response included.",
       fieldOneLabel: "Top shift",
-      fieldOneValue: "New office page · +2 AI cites",
+      fieldOneValue: "New office page · +2 cites",
       fieldTwoLabel: "Recommended move",
       fieldTwoValue: "Update comparison page",
       fieldTwoFlagged: false,
-      approveLabel: "Post brief to Slack",
+      approveLabel: "Post to Slack",
       approvedLabel: "Posted to Slack",
       agents: [
         {
@@ -327,7 +354,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
           role: "Explains the impact and drafts a weekly Slack brief with actions.",
           reads: "3 findings",
           writes: "Slack brief",
-          duration: "Awaiting",
+          duration: "Pending",
           tool: "Slack",
           status: "ready",
         },
@@ -337,6 +364,21 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
 }
 
 const workflowOrder: WorkflowKey[] = ["sales", "support", "watch"];
+
+function EdgeArrow({ state, rtl }: { state: "done" | "active" | "idle"; rtl: boolean }) {
+  return (
+    <svg
+      className={`aiw-edge${state === "done" ? " aiw-edge--done" : state === "active" ? " aiw-edge--active" : ""}`}
+      viewBox="0 0 28 20"
+      fill="none"
+      aria-hidden="true"
+      style={rtl ? { transform: "scaleX(-1)" } : undefined}
+    >
+      <path d="M2 10h21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray={state === "idle" ? "3 3" : undefined} />
+      <path d="m18.5 5.8 5 4.2-5 4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function SolutionsWorkspace({ playing }: { playing: boolean }) {
   const he = useLocale() === "he";
@@ -365,8 +407,8 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
   }, [playing, autoCycle, approved, workflowKey]);
 
   const statusText = (status: AgentNode["status"], isApproved: boolean) => {
-    if (isApproved && status === "ready") return tr("✓ Synced", "✓ סונכרן");
-    if (status === "done") return tr("✓ Done", "✓ הושלם");
+    if (isApproved && status === "ready") return tr("Synced", "סונכרן");
+    if (status === "done") return tr("Done", "הושלם");
     if (status === "flagged") return tr("Flagged", "סומן");
     return tr("Review", "לאישור");
   };
@@ -378,6 +420,13 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
     return "sw-badge sw-badge--info";
   };
 
+  const nodeIcon = (index: number, isDone: boolean) => {
+    if (isDone) return <CheckIcon className="sw-ico-sm" />;
+    if (index === 0) return <SearchNodeIcon className="sw-ico-sm" />;
+    if (index === 1) return <SlidersNodeIcon className="sw-ico-sm" />;
+    return <SendNodeIcon className="sw-ico-sm" />;
+  };
+
   return (
     <WorkspaceShell
       activeRail="solutions"
@@ -385,6 +434,17 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
       title={tr("Agent workflows", "תהליכי סוכנים")}
       ariaLabel={tr("Sample custom AI workspace", "סביבת פתרונות AI לדוגמה")}
       statusLabel={tr("Supervised", "מפוקח")}
+      headerActions={
+        <button
+          type="button"
+          className="sw-chip-btn"
+          aria-pressed={!autoCycle}
+          onClick={() => setAutoCycle((v) => !v)}
+        >
+          {autoCycle ? <PauseIcon className="sw-ico-xs" /> : <PlayIcon className="sw-ico-xs" />}
+          {autoCycle ? tr("Pause trace", "השהיה") : tr("Resume trace", "המשך")}
+        </button>
+      }
     >
       <div className="sw-tools">
         <nav aria-label={tr("Choose workflow", "בחרו תהליך")}>
@@ -402,88 +462,92 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
             </button>
           ))}
         </nav>
-        <button
-          type="button"
-          className="sw-chip-btn"
-          aria-pressed={!autoCycle}
-          onClick={() => setAutoCycle((v) => !v)}
-        >
-          {autoCycle ? tr("❚❚ Pause trace", "❚❚ השהיה") : tr("▶ Resume trace", "▶ המשך")}
-        </button>
-      </div>
-
-      <div className="sw-metric">
-        <b>{tr("Fit confidence", "רמת ביטחון")}</b>
-        <strong>{wf.confidence}</strong>
-        <span className="sw-metric__delta">✓ {wf.sourcesLabel}</span>
-        <small>{wf.avgTime}</small>
-      </div>
-
-      <div className="aiw-pipeline">
-        <div className="aiw-pipeline__head">
-          <span>{tr("Supervised agent team", "צוות סוכנים מפוקח")}</span>
-          <div className="aiw-route-pills">
-            <b>{wf.source}</b>
+        <div className="sw-tools__right">
+          <span className="aiw-route-pill">
+            {wf.source}
             <em aria-hidden="true">{he ? "←" : "→"}</em>
-            <b>{wf.destination}</b>
+            {wf.useHubspotLogo && <BrandMark name="hubspot" size={13} />}
+            {wf.destination}
+          </span>
+        </div>
+      </div>
+
+      <div className="sw-card">
+        <div className="sw-card-kpi">
+          <div className="sw-card-kpi__left">
+            <span className="sw-card-kpi__label">{tr("Fit confidence", "רמת ביטחון")}</span>
+            <strong className="sw-card-kpi__value">{wf.confidence}</strong>
+            <span className="sw-delta-pill">
+              <CheckIcon className="sw-ico-xs" />
+              {wf.sourcesLabel}
+            </span>
+            <span className="sw-card-kpi__sub">{wf.avgTime}</span>
           </div>
         </div>
-        <div className="aiw-nodes">
-          {wf.agents.map((agent, index) => {
-            const isActive = activeAgent === index;
-            const isComplete = approved || index < activeAgent;
-            return (
-              <button
-                key={agent.name}
-                type="button"
-                className="aiw-node"
-                data-active={isActive ? "true" : undefined}
-                data-complete={!isActive && isComplete ? "true" : undefined}
-                aria-pressed={isActive}
-                onClick={() => {
-                  setAutoCycle(false);
-                  setActiveAgent(index);
-                }}
-              >
-                <div className="aiw-node__top">
-                  <span className="aiw-node__index">
-                    <i className="aiw-node__dot">{isComplete && !isActive ? "✓" : index + 1}</i>
-                    0{index + 1}
-                  </span>
-                  <span className="aiw-node__time">{approved && index === 2 ? tr("Synced", "סונכרן") : agent.duration}</span>
+
+        <div className="aiw-canvas-body">
+          <div className="aiw-flow-row">
+            {wf.agents.map((agent, index) => {
+              const isActive = activeAgent === index;
+              const isComplete = approved || index < activeAgent;
+              return (
+                <div key={agent.name} style={{ display: "contents" }}>
+                  <button
+                    type="button"
+                    className="aiw-node"
+                    data-active={isActive ? "true" : undefined}
+                    data-complete={!isActive && isComplete ? "true" : undefined}
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setAutoCycle(false);
+                      setActiveAgent(index);
+                    }}
+                  >
+                    <div className="aiw-node__top">
+                      <span className="aiw-node__icon">{nodeIcon(index, isComplete && !isActive)}</span>
+                      <span className="aiw-node__time">
+                        {approved && index === 2 ? tr("Synced", "סונכרן") : agent.duration}
+                      </span>
+                    </div>
+                    <strong>{agent.name}</strong>
+                    <p>{agent.role}</p>
+                    <div className="aiw-node__io">
+                      <span>{agent.reads}</span>
+                      <b>{agent.writes}</b>
+                    </div>
+                  </button>
+                  {index < 2 && (
+                    <EdgeArrow
+                      rtl={he}
+                      state={approved || index < activeAgent ? "done" : index === activeAgent ? "active" : "idle"}
+                    />
+                  )}
                 </div>
-                <strong>{agent.name}</strong>
-                <p>{agent.role}</p>
-                <div className="aiw-node__io">
-                  <span>{agent.reads}</span>
-                  <b>{agent.writes}</b>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        <div className="aiw-trace-bar">
-          <div className="aiw-trace-bar__live">
-            <i aria-hidden="true" />
-            <b>{wf.agents[activeAgent].name}:</b>
-            <span>{wf.agents[activeAgent].role}</span>
-          </div>
-          <div className="aiw-trace-bar__steps" aria-hidden="true">
-            {wf.agents.map((agent, index) => (
-              <span
-                key={agent.name}
-                data-state={approved || index < activeAgent ? "done" : index === activeAgent ? "active" : "idle"}
-              />
-            ))}
+              );
+            })}
           </div>
         </div>
+
+        <footer className="sw-card-foot">
+          <span>
+            {tr("Active step", "שלב פעיל")}: <b>{wf.agents[activeAgent].name}</b>
+          </span>
+          <span>
+            {tr("Pipeline latency", "זמן עיבוד")}: <b>2.3s</b>
+          </span>
+          <span>
+            {tr("Approval gate", "שער אישור")}: <b>{approved ? tr("Approved", "אושר") : tr("Required", "נדרש")}</b>
+          </span>
+        </footer>
       </div>
 
       <section className="sw-evidence">
         <header>
           <strong>{wf.runTitle}</strong>
-          <span>{wf.sourcesLabel}</span>
-          <em>{approved ? tr("✓ Approved", "✓ אושר") : tr("Awaiting owner review", "ממתין לאישור")}</em>
+          <span className="sw-evidence__pill">{wf.sourcesLabel}</span>
+          <span className="sw-evidence__right">
+            {approved ? tr("Approved & synced", "אושר וסונכרן") : tr("Awaiting owner review", "ממתין לאישור")}
+          </span>
         </header>
         <div className="sw-split">
           <div className="sw-list">
@@ -503,18 +567,24 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
                   setActiveAgent(index);
                 }}
               >
-                <b>{agent.name}</b>
-                <span>{agent.tool}</span>
+                <span className="sw-row__title">{agent.name}</span>
+                <span className="sw-row__meta">
+                  {agent.tool === "HubSpot" && <BrandMark name="hubspot" size={12} />}
+                  {agent.tool}
+                </span>
                 <small className={statusClass(agent.status, approved)}>{statusText(agent.status, approved)}</small>
               </button>
             ))}
           </div>
 
           <article className="sw-proof" key={workflowKey}>
-            <span className="sw-proof__eyebrow">
-              ◎&#8194;{tr("Draft output", "טיוטת פלט")}&#8194;·&#8194;{wf.destination}
-            </span>
-            <blockquote>{wf.draftTitle}</blockquote>
+            <div className="aiw-deal-head">
+              <span className="aiw-deal-badge">{wf.monogram}</span>
+              <div>
+                <h4>{wf.draftTitle}</h4>
+                <span>{wf.draftSub}</span>
+              </div>
+            </div>
             <p className="sw-proof__desc">{wf.draftBody}</p>
             <div className="aiw-fields">
               <div className="aiw-field">
@@ -522,14 +592,20 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
                 <b>{wf.fieldOneValue}</b>
               </div>
               <div className={`aiw-field${wf.fieldTwoFlagged ? " aiw-field--flag" : ""}`}>
-                <small>{wf.fieldTwoLabel}</small>
+                <small>
+                  {wf.fieldTwoFlagged && <AlertIcon className="sw-ico-xs" />}
+                  {wf.fieldTwoLabel}
+                </small>
                 <b>{wf.fieldTwoValue}</b>
               </div>
             </div>
             <footer className={`sw-action-bar sw-action-bar--interactive${approved ? " sw-action-bar--approved" : ""}`}>
               {approved ? (
                 <>
-                  <b>✓&#8194;{wf.approvedLabel}</b>
+                  <span className="sw-action-bar__tag">
+                    <CheckIcon className="sw-ico-xs" />
+                    {wf.approvedLabel}
+                  </span>
                   <button
                     type="button"
                     className="sw-approve-btn sw-approve-btn--reset"
@@ -549,6 +625,7 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
                       setActiveAgent(2);
                     }}
                   >
+                    <CheckIcon className="sw-ico-xs" />
                     {wf.approveLabel}
                   </button>
                 </>
