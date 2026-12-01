@@ -183,10 +183,16 @@
 
 .hx-ask__capture {
   margin-top: 14px;
-  padding: 12px 14px;
-  border: 1.5px solid rgba(36, 72, 224, 0.3);
-  border-radius: 10px;
-  background: #f4f6ff;
+  padding: 12px 0 0 12px;
+  border: 0;
+  border-top: 1px solid rgba(34, 37, 43, 0.12);
+  border-inline-start: 2.5px solid var(--cobalt);
+  border-radius: 0;
+  background: transparent;
+}
+
+[dir="rtl"] .hx-ask__capture {
+  padding: 12px 12px 0 0;
 }
 
 .hx-ask__capture .hx-mini-label {
@@ -195,8 +201,8 @@
 }
 
 .hx-chat-insight {
-  margin: 0 0 9px;
-  font-size: 14px;
+  margin: 0 0 8px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.38;
   color: var(--ink);
@@ -477,10 +483,9 @@
 }
 
 .hx-page__main.is-inspected {
-  padding: 7px 8px;
-  border-radius: 7px;
-  border: 1px dashed rgba(5, 150, 105, 0.38);
-  background: rgba(236, 253, 245, 0.28);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .hx-page__eyebrow {
@@ -698,36 +703,41 @@
 }
 
 .hx-site__finding {
-  margin-top: 11px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: #f4f6ff;
-  border: 1px solid rgba(36, 72, 224, 0.26);
+  margin-top: 12px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 0;
+  background: transparent;
 }
 
 .hx-build__shipped {
-  margin-top: 11px;
-  padding: 9px 12px;
-  border-radius: 9px;
-  background: #f4f6ff;
-  border: 1px solid rgba(36, 72, 224, 0.26);
+  margin-top: 12px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 0;
+  background: transparent;
   font-size: 12px;
 }
 
-/* ——— Step 3: Opportunity Report Card ——— */
+/* ——— Step 3: Opportunity Report Card (Hairline priority ledger, no stacked boxes) ——— */
 .hx-prio {
-  gap: 8px;
+  gap: 0;
+  border-top: 1px solid rgba(34, 37, 43, 0.16);
 }
 
 .hx-prio__row {
-  border: 1px solid rgba(34, 37, 43, 0.14);
-  border-radius: 9px;
-  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 0;
+  background: transparent;
 }
 
 .hx-prio__row.is-selected {
-  border: 1.5px solid var(--cobalt);
-  background: #f4f6ff;
+  border: 0;
+  border-bottom: 1px solid rgba(36, 72, 224, 0.25);
+  background: rgba(36, 72, 224, 0.045);
   box-shadow: inset 3px 0 0 var(--cobalt);
 }
 
@@ -742,29 +752,34 @@
 }
 
 .hx-prio__head {
-  padding: 9px 11px;
+  padding: 10px 8px;
 }
 
 .hx-prio__tag {
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 2px 7px;
+  border-radius: 4px;
   background: #e4e9fc;
   color: var(--cobalt-deep);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
 }
 
 .hx-prio__open {
-  margin-top: 11px;
-  padding: 12px 13px;
-  border: 1.5px solid var(--cobalt);
-  border-radius: 10px;
-  background: #f8faff;
+  margin-top: 14px;
+  padding: 12px 0 0 12px;
+  border: 0;
+  border-inline-start: 2.5px solid var(--cobalt);
+  border-radius: 0;
+  background: transparent;
+}
+
+[dir="rtl"] .hx-prio__open {
+  padding: 12px 12px 0 0;
 }
 
 .hx-prio__open-head {
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(36, 72, 224, 0.14);
+  border-bottom: 1px solid rgba(34, 37, 43, 0.1);
 }
 
 .hx-prio__detail {
@@ -773,7 +788,7 @@
 }
 
 .hx-prio__field {
-  grid-template-columns: 7.8em minmax(0, 1fr);
+  grid-template-columns: 7.4em minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -787,16 +802,17 @@
 
 .hx-prio__field dd {
   font-size: 12.5px;
-  line-height: 1.45;
+  line-height: 1.48;
   color: var(--ink-2);
 }
 
 .hx-prio__field--action {
-  margin-top: 2px;
-  padding: 8px 10px;
-  border-radius: 7px;
-  background: #e7ecfe;
-  border-inline-start: 3px solid var(--cobalt);
+  margin-top: 4px;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(36, 72, 224, 0.18);
+  border-radius: 0;
+  background: transparent;
+  border-inline-start: 0;
 }
 
 .hx-prio__field--action dt {
@@ -808,7 +824,7 @@
   font-weight: 600;
 }
 
-/* ——— Step 5: Custom Systems Workflow Card ——— */
+/* ——— Step 5: Custom Systems Workflow Card (Open track + hairline output) ——— */
 .hx-flow__origin {
   margin-top: 3px;
   font-size: 11.5px;
@@ -819,13 +835,11 @@
 
 .hx-flow__canvas {
   margin-bottom: 14px;
-  padding: 16px 10px 13px;
-  border: 1px solid rgba(34, 37, 43, 0.14);
-  border-radius: 10px;
-  background:
-    radial-gradient(rgba(34, 37, 43, 0.15) 1px, transparent 1px),
-    #f8f5ed;
-  background-size: 12px 12px;
+  padding: 14px 4px 16px;
+  border: 0;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
+  border-radius: 0;
+  background: transparent;
 }
 
 .hx-flow__chain {
@@ -848,10 +862,15 @@
 }
 
 .hx-flow__output {
-  background: #ffffff;
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  padding: 15px 16px;
+  background: transparent;
+  border: 0;
+  border-inline-start: 2.5px solid var(--cobalt);
+  border-radius: 0;
+  padding: 2px 0 2px 14px;
+}
+
+[dir="rtl"] .hx-flow__output {
+  padding: 2px 14px 2px 0;
 }
 
 .hx-flow__panel {
@@ -866,14 +885,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px solid rgba(34, 37, 43, 0.11);
-  padding-bottom: 9px;
-  margin-bottom: 10px;
+  border-bottom: 0;
+  padding-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .hx-flow__panel-head .hx-mini-label {
   margin: 0;
-  color: var(--ink-2);
+  color: var(--cobalt-deep);
 }
 
 .hx-flow__crm-mark {
@@ -890,25 +909,25 @@
 
 .hx-flow__gate {
   margin-top: 11px;
-  padding: 5px 11px;
-  border: 1.5px dashed var(--cobalt);
+  padding: 5px 10px;
+  border: 1px dashed var(--cobalt);
   background: #f4f6ff;
   color: var(--cobalt-deep);
 }
 
 .hx-flow__approved {
   margin-top: 11px;
-  padding: 5px 11px;
-  border: 1.5px solid var(--ink);
-  background: #f3efe6;
-  color: var(--ink);
+  padding: 5px 10px;
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  background: #ecfdf5;
+  color: #065f46;
 }
 
 .hx-lock-svg {
   flex: none;
 }
 
-/* ——— Step 6: Review & Measurement Card ——— */
+/* ——— Step 6: Review & Measurement Card (Open hairline comparison) ——— */
 .hx-review__headline {
   margin: 0 0 8px;
   font-family: var(--serif);
@@ -930,7 +949,7 @@
 }
 
 .hx-review__change {
-  margin: 0 0 13px;
+  margin: 0 0 14px;
   font-size: 13.5px;
   font-weight: 400;
   line-height: 1.5;
@@ -938,10 +957,12 @@
 }
 
 .hx-review__metric {
-  padding: 12px 14px;
-  border: 1.5px solid rgba(34, 37, 43, 0.2);
-  border-radius: 10px;
-  background: #f5f1e7;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid rgba(34, 37, 43, 0.14);
+  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
+  border-radius: 0;
+  background: transparent;
 }
 
 .hx-review__metric-label {
@@ -949,7 +970,7 @@
   align-items: center;
   gap: 6px;
   color: var(--ink-2);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .hx-target-svg {
@@ -960,29 +981,39 @@
 .hx-review__metric p {
   font-size: 14.5px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--ink);
 }
 
 .hx-review__compare {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 0;
   margin-top: 12px;
   padding: 0;
   background: transparent;
 }
 
 .hx-review__col {
-  padding: 11px 12px;
-  border: 1px solid rgba(34, 37, 43, 0.14);
-  border-radius: 9px;
-  background: #f9f6ef;
+  padding: 6px 14px 6px 0;
+  border: 0;
+  border-inline-end: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 0;
+  background: transparent;
+}
+
+[dir="rtl"] .hx-review__col {
+  padding: 6px 0 6px 14px;
 }
 
 .hx-review__col.is-after {
-  border-color: rgba(36, 72, 224, 0.32);
-  background: #f3f6ff;
+  padding: 6px 0 6px 14px;
+  border-inline-end: 0;
+  background: transparent;
+}
+
+[dir="rtl"] .hx-review__col.is-after {
+  padding: 6px 14px 6px 0;
 }
 
 .hx-review__col.is-after .hx-mini-label,
@@ -1000,13 +1031,13 @@
 .hx-review__col p {
   margin: 4px 0 0;
   font-size: 12px;
-  line-height: 1.42;
+  line-height: 1.44;
   color: var(--ink-2);
 }
 
 .hx-review__none {
   grid-column: 1 / -1;
-  margin: 2px 0 0;
+  margin: 10px 0 0;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--ink-3);
@@ -1014,57 +1045,56 @@
 
 .hx-review__decide {
   margin-top: 13px;
-  padding-top: 11px;
-  border-top: 1px solid rgba(34, 37, 43, 0.1);
+  padding-top: 12px;
+  border-top: 1px solid rgba(34, 37, 43, 0.12);
 }
 
 .hx-chips--options li {
-  padding: 5px 12px;
-  border: 1.5px solid rgba(34, 37, 43, 0.24);
-  background: #f8f5ee;
+  padding: 4px 11px;
+  border: 1px solid rgba(34, 37, 43, 0.2);
+  background: transparent;
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .hx-chips--options li.is-next {
   border-color: var(--cobalt);
-  background: #e4e9fc;
+  background: #e9eeff;
   color: var(--cobalt-deep);
 }
 
 /* ==========================================================================
-   Left Narrative Cards — Editorial Print Hierarchy
+   Left Narrative Cards — Clean Editorial Hierarchy (No Boxes Inside Card)
    ========================================================================== */
 .hs-narr--message .hs-narr__label {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid rgba(34, 37, 43, 0.11);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.12);
   color: var(--ink-2);
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .hs-narr--message .hs-narr__num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 28px;
-  height: 22px;
-  padding: 0 6px;
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  background: #f3eee3;
-  color: var(--ink);
+  display: inline-block;
+  min-width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cobalt);
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .hs-narr--message .hs-step__title {
@@ -1091,27 +1121,27 @@
   font-size: 15.5px;
   line-height: 1.62;
   color: var(--ink-2);
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   text-wrap: pretty;
 }
 
 .hs-narr__example {
-  border-top: 0;
-  padding: 11px 14px;
-  border: 1px solid rgba(34, 37, 43, 0.12);
-  border-inline-start: 3px solid var(--cobalt);
-  border-radius: 0 10px 10px 0;
-  background: #f6f2e8;
+  border: 0;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 2.5px solid var(--cobalt);
+  border-radius: 0;
+  background: transparent;
 }
 
 [dir="rtl"] .hs-narr__example {
-  border-radius: 10px 0 0 10px;
+  padding: 2px 14px 2px 0;
+  border-radius: 0;
 }
 
 .hs-narr__example .hs-line {
   font-size: 13.5px;
   font-weight: 500;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink);
   padding-inline-start: 0;
 }
@@ -1124,7 +1154,7 @@
   display: none;
   padding: 0;
   list-style: none;
-  margin: 14px 0 0;
+  margin: 18px 0 0;
 }
 
 .locale-he .hs-narr--message .hs-step__title {
@@ -1139,28 +1169,30 @@
 
 @media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .hs-narr--message {
-    padding: 26px 28px 24px;
+    padding: 28px 30px 26px;
   }
 
   .hs-stages {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(34, 37, 43, 0.11);
   }
 
   .hs-stages li {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(34, 37, 43, 0.12);
-    background: #fffdf8;
-    font-size: 11px;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11.5px;
     font-weight: 500;
     line-height: 1.25;
     color: var(--ink-3);
-    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .hs-stages__dot {
@@ -1172,10 +1204,10 @@
   }
 
   .hs-stages li[aria-current="step"] {
-    border-color: rgba(36, 72, 224, 0.42);
-    background: #e9eeff;
+    border: 0;
+    background: transparent;
     color: var(--cobalt-deep);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .hs-stages li[aria-current="step"] .hs-stages__dot {
