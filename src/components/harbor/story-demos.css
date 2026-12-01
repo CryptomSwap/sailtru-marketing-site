@@ -1,109 +1,976 @@
-/* Foreground demonstrations. The harbor scene and its timing stay unchanged. */
-.hx-card__head { align-items: center; margin-bottom: 18px; }
-.hx-badge { border: 0; background: #f0efeb; padding: 4px 8px; font-size: 10px; }
-.hx-mini-label { letter-spacing: .065em; font-size: 10px; }
-.hx-ask { background: #fff; }
-.hx-ask .hx-card__head { padding-bottom: 12px; border-bottom: 1px solid #ececec; }
-.hx-ask__who .hx-provider { border: 0; padding: 0; }
-.hx-chat-transcript { min-height: 228px; }
-.hx-ask__q, [dir=rtl] .hx-ask__q { margin-inline-start: 28px; padding: 12px 16px; border: 0; border-radius: 20px; background: #f1f1f1; }
-.hx-ask__question { font-size: 14px; font-weight: 400; line-height: 1.55; }
-.hx-ask__a, [dir=rtl] .hx-ask__a { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 9px; border: 0; background: none; padding: 22px 0 10px; margin: 0; }
-.hx-ask__answer { color: #292929; font-size: 13px; line-height: 1.7; }
-.hx-ask__issue { display: block; margin-top: 12px; text-decoration: none; transition: background .3s; }
-.hx-ask__issue[data-on=true] { text-decoration: none; font-weight: 400; background: #eef0ff; box-shadow: 3px 0 #eef0ff, -3px 0 #eef0ff; }
-.hx-chat-tools { grid-column: 2; color: #858585; font-size: 17px; }
-.hx-chat-composer { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 9px 10px 9px 16px; border: 1px solid #e4e4e4; border-radius: 25px; color: #777; font-size: 12px; }
-.hx-chat-send { display: grid; place-items: center; border-radius: 50%; background: #222; color: white; width: 28px; height: 28px; font-size: 18px; }
-.hx-ask__capture { margin-top: 18px; padding-top: 14px; border-top: 1px solid #ececec; }
-.hx-chat-insight { margin: 5px 0 10px; font-size: 14px; font-weight: 600; line-height: 1.4; }
-.hx-ask__capture .hx-fchip { border: 0; padding: 0; font-size: 11px; color: var(--ink-3); }
-.hx-ask .hx-card__foot { font-size: 10px; line-height: 1.5; }
-/* Stream the answer on its own cue; keep all glyphs in flow to reserve space. */
-@media (min-width:960px) and (prefers-reduced-motion:no-preference) {
-  .hs-slot.is-active .hx-ask__a .hx-typed__ch { animation-delay: calc(100ms + var(--i) * 9ms); }
-}
-/* A quiet architectural thumbnail makes the studio preview read as a real site. */
-.hx-office-visual { position: relative; height: 92px; overflow: hidden; background: linear-gradient(155deg,#e1e3d9 0 46%,#c1bbaa 46% 48%,#eee8dc 48%); border-bottom: 1px solid #d5d0c4; }
-.hx-office-visual span { position: absolute; top: 12px; bottom: 20px; width: 18%; background: linear-gradient(135deg,#c0d0cf,#e3ede5); border: 3px solid #7b8179; transform: skewY(-8deg); }
-.hx-office-visual span:nth-child(1) { left: 9%; }
-.hx-office-visual span:nth-child(2) { left: 29%; }
-.hx-office-visual span:nth-child(3) { left: 49%; }
-.hx-office-visual i { position: absolute; bottom: 12px; left: 23%; width: 45%; height: 14px; background: #a29279; transform: skewX(-30deg); box-shadow: 8px 8px 0 #343b3530; }
-.hx-office-visual i:nth-of-type(2) { left: 40%; bottom: 7px; height: 24px; width: 4px; transform: none; background: #625d52; }
-.hx-office-visual b { position: absolute; right: 10%; bottom: 10px; width: 17px; height: 27px; border-radius: 3px 3px 7px 7px; background: #a38c71; }
-.hx-office-visual b:before { content: ''; position: absolute; bottom: 22px; left: -7px; width: 31px; height: 40px; border-radius: 60% 20% 50% 30%; background: #697665; }
-.hx-page__nav { padding: 12px; align-items: center; background: #faf9f6; }
-.hx-page__brand { font-family: var(--serif); font-size: 15px; }
-.hx-page__links { font-size: 9px; gap: 7px; }
-.hx-page__body { padding: 16px 12px; gap: 14px; }
-.hx-page__title { font-size: 22px; margin-bottom: 9px; }
-.hx-page__lead { font-size: 11px; line-height: 1.65; }
-.hx-page__list { font-size: 10px; line-height: 1.6; margin-top: 10px; }
-.hx-page__main.is-lit { outline-color: transparent; }
-.hx-page__gap { background: #f7f7f3; border: 1px dashed #b8b8b0; color: #76766e; font-size: 11px; }
-.hx-page__panel { background: #f7f8fc; border: 1px solid #d4daf2; padding: 10px; gap: 8px; }
-.hx-page__field { padding: 7px; border-radius: 3px; }
-.hx-page__submit { border-radius: 4px; padding: 8px; }
-.hx-page__footer { font-size: 9px; padding-block: 12px; }
-.hx-prio__row { border-radius: 5px; }
-.hx-prio__open { border-radius: 5px; background: #f7f8fc; }
-.hx-prio__field dt { font-size: 10px; text-transform: none; letter-spacing: 0; }
-.hx-flow__output { background: #f7f8fa; border: 1px solid #e0e3e8; border-radius: 7px; padding: 17px; }
-.hx-flow__panel .hx-mini-label { border-bottom: 1px solid #dddfe5; padding-bottom: 10px; }
-.hx-flow__out { font-size: 14px; line-height: 1.7; }
-.hx-flow__origin { font-size: 11px; line-height: 1.5; }
-.hx-review__compare { background: #f7f8fa; padding: 14px; border-radius: 6px; }
-@media (min-width:960px) and (max-height:820px) {
- .hx-chat-transcript { min-height: 205px; }
- .hx-ask__a { padding-top: 16px; }
- .hx-ask__answer { font-size: 12px; line-height: 1.55; }
- .hx-ask__capture { margin-top: 12px; padding-top: 10px; }
- .hx-office-visual { height: 64px; }
- .hx-page__body { padding-block: 12px; }
-}
-@media (max-width:420px) {
- .hx-ask__q, [dir=rtl] .hx-ask__q { margin-inline-start: 14px; }
- .hx-page__links { gap: 5px; font-size: 8px; }
- .hx-page__brand { font-size: 13px; }
- .hx-office-visual { height: 80px; }
- .hx-chat-transcript { min-height: 0; }
-}
-@media (prefers-reduced-motion:reduce) { .hx-typed__ch { opacity: 1 !important; animation: none !important; } }
-.hx-flow__panel { border: 0; border-radius: 0; padding: 0; background: transparent; }
+/* ==========================================================================
+   Harbor Story Cards — Editorial Paper-and-Ink Craft
+   Preserves 1.5px ink outlines, hard offset shadows (14px/8px narrative,
+   14px/6px demonstration), warm ivory paper, cobalt-only active accents,
+   and reserved space across every scroll cue.
+   ========================================================================== */
 
-.hx-ask .hx-reserve::before { display: none; }
-.hx-ask__a > .hx-provider { align-self: start; margin-top: 2px; }
-/* Narrative hierarchy: a complete promise stays visible while its example advances. */
-.hs-narr--message .hs-narr__label { color: var(--ink-3); font-size: 10px; letter-spacing: .07em; gap: 9px; margin-bottom: 18px; }
-.hs-narr--message .hs-narr__num { min-width: auto; height: auto; padding: 0; border: 0; border-radius: 0; color: var(--ink-3); font-size: 10px; }
-.hs-narr--message .hs-step__title { font-family: var(--sans); font-weight: 700; font-size: clamp(32px, 3vw, 44px); letter-spacing: -.04em; line-height: 1.1; text-wrap: pretty; margin-bottom: 20px; }
-.hs-title-accent { color: var(--cobalt-deep); }
-.hs-narr__summary { font-size: 16px; line-height: 1.6; color: var(--ink-2); margin: 0 0 20px; text-wrap: pretty; }
-.hs-narr__example { border-top: 1px solid var(--rule); padding-top: 14px; }
-.hs-narr__example .hs-line { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
-.hs-stages { display: none; padding: 0; list-style: none; margin: 17px 0 0; }
-.locale-he .hs-narr--message .hs-step__title { letter-spacing: -.025em; }
-.locale-he .hs-narr--message .hs-narr__label { letter-spacing: 0; font-size: 12px; }
-@media (min-width:960px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
- .hs-narr--message { padding: 28px; }
- .hs-stages { display: flex; flex-wrap: wrap; gap: 8px 14px; }
- .hs-stages li { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; line-height: 1.4; color: var(--ink-3); }
- .hs-stages__dot { width: 5px; height: 5px; flex: none; border-radius: 50%; border: 1px solid currentColor; }
- .hs-stages li[aria-current=step] { color: var(--cobalt-deep); font-weight: 600; }
- .hs-stages li[aria-current=step] .hs-stages__dot { background: currentColor; }
+/* ——— Shared Demonstration Card Refinement ——— */
+.hx-card {
+  --hx-pad: 20px;
+  background: var(--card);
 }
-@media (min-width:960px) and (max-height:820px) and (prefers-reduced-motion:no-preference) {
- .hs-narr--message { padding: 22px; }
- .hs-narr--message .hs-step__title { font-size: clamp(30px,2.7vw,38px); margin-bottom: 15px; }
- .hs-narr--message .hs-narr__label { margin-bottom: 14px; }
- .hs-narr__summary { font-size: 14px; line-height: 1.55; margin-bottom: 15px; }
- .hs-narr__example { padding-top: 12px; }
- .hs-narr__example .hs-line { font-size: 12px; }
- .hs-stages { margin-top: 14px; }
+
+.hx-card__head {
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.11);
 }
-@media (max-width:959px), (prefers-reduced-motion:reduce) {
- .hs-narr--message .hs-step__title { max-width: 580px; }
- .hs-narr__summary { max-width: 580px; }
- .hs-narr__example .hs-line { padding-inline-start: 18px; }
+
+.hx-card__title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hx-card__sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.hx-badge {
+  border: 1px solid rgba(34, 37, 43, 0.16);
+  background: #f3eee3;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.hx-mini-label {
+  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* ——— Step 1: ChatGPT Ask Card ——— */
+.hx-ask {
+  background: var(--card);
+}
+
+.hx-ask__who {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hx-ask__who .hx-provider {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.hx-chat-transcript {
+  min-height: 222px;
+}
+
+.hx-ask__q,
+[dir="rtl"] .hx-ask__q {
+  margin-inline-start: 28px;
+  padding: 11px 15px;
+  border: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 16px 16px 4px 16px;
+  background: #f3efe6;
+}
+
+[dir="rtl"] .hx-ask__q {
+  border-radius: 16px 16px 16px 4px;
+}
+
+.hx-ask__question {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.hx-ask__a,
+[dir="rtl"] .hx-ask__a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 10px;
+  border: 0;
+  background: none;
+  padding: 18px 0 8px;
+  margin: 0;
+}
+
+.hx-ask__a > .hx-provider {
+  align-self: start;
+  margin-top: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 37, 43, 0.16);
+  background: #ffffff;
+}
+
+.hx-ask__answer {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.62;
+}
+
+.hx-ask__issue {
+  display: block;
+  margin-top: 10px;
+  padding: 0;
+  border-inline-start: 2.5px solid transparent;
+  text-decoration: none;
+  transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease, color 0.3s ease;
+}
+
+.hx-ask__issue[data-on="true"] {
+  padding: 6px 10px;
+  border-inline-start-color: var(--cobalt);
+  border-radius: 0 7px 7px 0;
+  background: #edf1ff;
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+[dir="rtl"] .hx-ask__issue[data-on="true"] {
+  border-radius: 7px 0 0 7px;
+}
+
+.hx-chat-tools {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  color: var(--ink-3);
+}
+
+.hx-chat-composer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 15px;
+  border: 1px solid rgba(34, 37, 43, 0.16);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+[dir="rtl"] .hx-chat-composer {
+  padding: 7px 15px 7px 8px;
+}
+
+.hx-chat-send {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #ffffff;
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.hx-ask__capture {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(36, 72, 224, 0.3);
+  border-radius: 10px;
+  background: #f4f6ff;
+}
+
+.hx-ask__capture .hx-mini-label {
+  color: var(--cobalt-deep);
+  margin-bottom: 4px;
+}
+
+.hx-chat-insight {
+  margin: 0 0 9px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.hx-ask__capture .hx-fchip {
+  font-size: 11.5px;
+}
+
+.hx-ask .hx-card__foot {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hx-ask .hx-reserve::before {
+  display: none;
+}
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .hs-slot.is-active .hx-ask__a .hx-typed__ch {
+    animation-delay: calc(100ms + var(--i) * 9ms);
+  }
+}
+
+/* ——— Step 2 & Step 4: Browser & Architectural Service Page ——— */
+.hx-browser {
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.hx-browser__bar {
+  padding: 7px 10px;
+  background: #f3eee3;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
+}
+
+.hx-browser__dots i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(34, 37, 43, 0.32);
+  background: #fffdf8;
+}
+
+.hx-browser__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid rgba(34, 37, 43, 0.12);
+  border-radius: 6px;
+  background: #fffdf8;
+  font-size: 10px;
+  color: var(--ink-2);
+}
+
+.hx-browser__lock {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.hx-office-visual {
+  position: relative;
+  height: 92px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.14);
+  background: #f3eee3;
+}
+
+.hx-office-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hx-page__nav {
+  padding: 9px 12px;
+  align-items: center;
+  background: #fffdf8;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.1);
+}
+
+.hx-page__brand {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hx-page__links {
+  font-size: 10px;
+  gap: 10px;
+  color: var(--ink-3);
+}
+
+.hx-page__body {
+  padding: 14px 12px 12px;
+  gap: 12px;
+}
+
+.hx-page__title {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.12;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.hx-page__lead {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.hx-page__list {
+  font-size: 11px;
+  line-height: 1.55;
+  margin-top: 8px;
+  color: var(--ink-2);
+}
+
+.hx-page__main.is-lit {
+  outline-color: transparent;
+}
+
+.hx-page__gap {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f9f7f2 0 6px,
+    #f2eee4 6px 12px
+  );
+  border: 1.5px dashed rgba(36, 72, 224, 0.55);
+  border-radius: 8px;
+  color: var(--cobalt-deep);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hx-page__panel {
+  background: #f4f6ff;
+  border: 1.5px solid var(--cobalt);
+  border-radius: 9px;
+  padding: 10px;
+  gap: 6px;
+}
+
+.hx-page__panel-title {
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.hx-page__panel-body {
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.hx-page__field {
+  padding: 6px 8px;
+  border: 1px solid rgba(34, 37, 43, 0.16);
+  border-radius: 5px;
+  background: #ffffff;
+  font-size: 10.5px;
+}
+
+.hx-page__submit {
+  margin-top: 2px;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: var(--cobalt);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.hx-page__footer {
+  font-size: 10px;
+  padding: 9px 12px;
+  background: #f6f2e8;
+  border-top: 1px solid rgba(34, 37, 43, 0.12);
+}
+
+.hx-site__finding {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f4f6ff;
+  border: 1px solid rgba(36, 72, 224, 0.25);
+}
+
+.hx-build__shipped {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #f4f6ff;
+  border: 1px solid rgba(36, 72, 224, 0.25);
+  font-size: 12.5px;
+}
+
+/* ——— Step 3: Opportunity Report Card ——— */
+.hx-prio {
+  gap: 8px;
+}
+
+.hx-prio__row {
+  border: 1px solid rgba(34, 37, 43, 0.14);
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.hx-prio__row.is-selected {
+  border: 1.5px solid var(--cobalt);
+  background: #f4f6ff;
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+[dir="rtl"] .hx-prio__row.is-selected {
+  box-shadow: inset -3px 0 0 var(--cobalt);
+}
+
+.hx-prio__row.is-selected .hx-prio__rank {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.hx-prio__head {
+  padding: 9px 11px;
+}
+
+.hx-prio__tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e4e9fc;
+  color: var(--cobalt-deep);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hx-prio__open {
+  margin-top: 11px;
+  padding: 12px 13px;
+  border: 1.5px solid var(--cobalt);
+  border-radius: 10px;
+  background: #f8faff;
+}
+
+.hx-prio__open-head {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(36, 72, 224, 0.14);
+}
+
+.hx-prio__detail {
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.hx-prio__field {
+  grid-template-columns: 7.8em minmax(0, 1fr);
+  gap: 10px;
+}
+
+.hx-prio__field dt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hx-prio__field dd {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.hx-prio__field--action {
+  margin-top: 2px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #e7ecfe;
+  border-inline-start: 3px solid var(--cobalt);
+}
+
+.hx-prio__field--action dt {
+  color: var(--cobalt-deep);
+}
+
+.hx-prio__field--action dd {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ——— Step 5: Custom Systems Workflow Card ——— */
+.hx-flow__origin {
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cobalt-deep);
+}
+
+.hx-flow__canvas {
+  margin-bottom: 14px;
+  padding: 16px 10px 13px;
+  border: 1px solid rgba(34, 37, 43, 0.14);
+  border-radius: 10px;
+  background:
+    radial-gradient(rgba(34, 37, 43, 0.15) 1px, transparent 1px),
+    #f8f5ed;
+  background-size: 12px 12px;
+}
+
+.hx-flow__chain {
+  margin: 0;
+}
+
+.hx-flow__index {
+  width: 30px;
+  height: 30px;
+}
+
+.hx-flow__node:not(:last-child)::after {
+  top: 15px;
+  inset-inline-start: calc(50% + 17px);
+  width: calc(100% - 30px);
+}
+
+.hx-flow__node.is-done .hx-check {
+  color: #ffffff;
+}
+
+.hx-flow__output {
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 15px 16px;
+}
+
+.hx-flow__panel {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.hx-flow__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.11);
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+}
+
+.hx-flow__panel-head .hx-mini-label {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.hx-flow__crm-mark {
+  display: block;
+  flex: none;
+}
+
+.hx-flow__out {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.hx-flow__gate {
+  margin-top: 11px;
+  padding: 5px 11px;
+  border: 1.5px dashed var(--cobalt);
+  background: #f4f6ff;
+  color: var(--cobalt-deep);
+}
+
+.hx-flow__approved {
+  margin-top: 11px;
+  padding: 5px 11px;
+  border: 1.5px solid var(--ink);
+  background: #f3efe6;
+  color: var(--ink);
+}
+
+.hx-lock-svg {
+  flex: none;
+}
+
+/* ——— Step 6: Review & Measurement Card ——— */
+.hx-review__headline {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hx-review__headline em {
+  display: block;
+  color: var(--cobalt);
+  font-style: italic;
+}
+
+.locale-he .hx-review__headline em {
+  font-style: normal;
+}
+
+.hx-review__change {
+  margin: 0 0 13px;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.hx-review__metric {
+  padding: 12px 14px;
+  border: 1.5px solid rgba(34, 37, 43, 0.2);
+  border-radius: 10px;
+  background: #f5f1e7;
+}
+
+.hx-review__metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+}
+
+.hx-target-svg {
+  color: var(--cobalt);
+  flex: none;
+}
+
+.hx-review__metric p {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.hx-review__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0;
+  background: transparent;
+}
+
+.hx-review__col {
+  padding: 11px 12px;
+  border: 1px solid rgba(34, 37, 43, 0.14);
+  border-radius: 9px;
+  background: #f9f6ef;
+}
+
+.hx-review__col.is-after {
+  border-color: rgba(36, 72, 224, 0.32);
+  background: #f3f6ff;
+}
+
+.hx-review__col.is-after .hx-mini-label,
+.hx-review__col.is-after .hx-review__status {
+  color: var(--cobalt-deep);
+}
+
+.hx-review__status {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hx-review__col p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+
+.hx-review__none {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.hx-review__decide {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(34, 37, 43, 0.1);
+}
+
+.hx-chips--options li {
+  padding: 5px 12px;
+  border: 1.5px solid rgba(34, 37, 43, 0.24);
+  background: #f8f5ee;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.hx-chips--options li.is-next {
+  border-color: var(--cobalt);
+  background: #e4e9fc;
+  color: var(--cobalt-deep);
+}
+
+/* ==========================================================================
+   Left Narrative Cards — Editorial Print Hierarchy
+   ========================================================================== */
+.hs-narr--message .hs-narr__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(34, 37, 43, 0.11);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hs-narr--message .hs-narr__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: #f3eee3;
+  color: var(--ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hs-narr--message .hs-step__title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 3.2vw, 46px);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.hs-title-accent {
+  color: var(--cobalt);
+  font-style: italic;
+}
+
+.locale-he .hs-title-accent {
+  font-style: normal;
+}
+
+.hs-narr__summary {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+
+.hs-narr__example {
+  border-top: 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(34, 37, 43, 0.12);
+  border-inline-start: 3px solid var(--cobalt);
+  border-radius: 0 10px 10px 0;
+  background: #f6f2e8;
+}
+
+[dir="rtl"] .hs-narr__example {
+  border-radius: 10px 0 0 10px;
+}
+
+.hs-narr__example .hs-line {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
+  padding-inline-start: 0;
+}
+
+.hs-narr__example .hs-line::before {
+  display: none;
+}
+
+.hs-stages {
+  display: none;
+  padding: 0;
+  list-style: none;
+  margin: 14px 0 0;
+}
+
+.locale-he .hs-narr--message .hs-step__title {
+  letter-spacing: -0.02em;
+}
+
+.locale-he .hs-narr--message .hs-narr__label {
+  letter-spacing: 0;
+  font-size: 13px;
+  text-transform: none;
+}
+
+@media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hs-narr--message {
+    padding: 26px 28px 24px;
+  }
+
+  .hs-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hs-stages li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 37, 43, 0.12);
+    background: #fffdf8;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink-3);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hs-stages__dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.25px solid currentColor;
+  }
+
+  .hs-stages li[aria-current="step"] {
+    border-color: rgba(36, 72, 224, 0.42);
+    background: #e9eeff;
+    color: var(--cobalt-deep);
+    font-weight: 600;
+  }
+
+  .hs-stages li[aria-current="step"] .hs-stages__dot {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+  }
+}
+
+@media (min-width: 960px) and (max-height: 820px) and (prefers-reduced-motion: no-preference) {
+  .hs-narr--message {
+    padding: 20px 22px;
+  }
+
+  .hs-narr--message .hs-step__title {
+    font-size: clamp(30px, 2.8vw, 39px);
+    margin-bottom: 13px;
+  }
+
+  .hs-narr--message .hs-narr__label {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .hs-narr__summary {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .hs-narr__example {
+    padding: 9px 12px;
+  }
+
+  .hs-narr__example .hs-line {
+    font-size: 12.5px;
+  }
+
+  .hs-stages {
+    margin-top: 12px;
+  }
+
+  .hx-chat-transcript {
+    min-height: 196px;
+  }
+
+  .hx-ask__a {
+    padding-top: 14px;
+  }
+
+  .hx-ask__answer {
+    font-size: 12.5px;
+    line-height: 1.52;
+  }
+
+  .hx-ask__capture {
+    margin-top: 10px;
+    padding: 10px 12px;
+  }
+
+  .hx-office-visual {
+    height: 70px;
+  }
+
+  .hx-page__body {
+    padding-block: 11px;
+  }
+}
+
+@media (max-width: 959px), (prefers-reduced-motion: reduce) {
+  .hs-narr--message .hs-step__title {
+    max-width: 580px;
+  }
+
+  .hs-narr__summary {
+    max-width: 580px;
+  }
+
+  .hs-narr__example .hs-line {
+    padding-inline-start: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .hx-ask__q,
+  [dir="rtl"] .hx-ask__q {
+    margin-inline-start: 14px;
+  }
+
+  .hx-page__links {
+    gap: 6px;
+    font-size: 8.5px;
+  }
+
+  .hx-page__brand {
+    font-size: 13.5px;
+  }
+
+  .hx-office-visual {
+    height: 76px;
+  }
+
+  .hx-chat-transcript {
+    min-height: 0;
+  }
+
+  .hx-review__compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-typed__ch {
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

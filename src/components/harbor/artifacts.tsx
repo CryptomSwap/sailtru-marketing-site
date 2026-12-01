@@ -28,7 +28,6 @@ type Finding = {
 };
 type FlowStep = { label: string; out: string };
 
-
 function Badge() {
   const t = useTranslations("harbor.story");
   return <span className="hx-badge">{t("badge")}</span>;
@@ -47,6 +46,89 @@ function Check() {
     <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden className="hx-check">
       <path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden className="hx-lock-svg">
+      <rect x="3" y="7" width="10" height="7" rx="1.8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function TargetIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden className="hx-target-svg">
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Warm paper-and-ink architectural elevation illustration matching the 3D harbor aesthetic. */
+function OfficeIllustration() {
+  return (
+    <div className="hx-office-visual" aria-hidden>
+      <svg viewBox="0 0 420 96" preserveAspectRatio="xMidYMid slice" className="hx-office-svg">
+        <defs>
+          <linearGradient id="hx-sky-wash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#dfeae7" />
+            <stop offset="100%" stopColor="#f3efe5" />
+          </linearGradient>
+          <linearGradient id="hx-wall-wash" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f6f1e6" />
+            <stop offset="100%" stopColor="#e8e0cf" />
+          </linearGradient>
+        </defs>
+        {/* Warm plaster back wall & timber floor */}
+        <rect width="420" height="72" fill="url(#hx-wall-wash)" />
+        <rect y="72" width="420" height="24" fill="#dfd5c1" />
+        <line x1="0" y1="72" x2="420" y2="72" stroke="#22252b" strokeWidth="1.2" strokeOpacity="0.45" />
+
+        {/* Three tall architectural gallery windows */}
+        {[28, 118, 208].map((wx) => (
+          <g key={wx}>
+            <rect x={wx} y="10" width="74" height="58" rx="1.5" fill="url(#hx-sky-wash)" stroke="#22252b" strokeWidth="1.4" />
+            <line x1={wx + 37} y1="10" x2={wx + 37} y2="68" stroke="#22252b" strokeWidth="1" strokeOpacity="0.55" />
+            <line x1={wx} y1="44" x2={wx + 74} y2="44" stroke="#22252b" strokeWidth="1" strokeOpacity="0.45" />
+            {/* Soft diagonal daylight reflection */}
+            <path d={`M${wx + 8} 67 L${wx + 24} 12 L${wx + 34} 12 L${wx + 18} 67 Z`} fill="#ffffff" fillOpacity="0.34" />
+          </g>
+        ))}
+
+        {/* Two minimalist pendant lamps */}
+        {[120, 212].map((lx) => (
+          <g key={lx}>
+            <line x1={lx} y1="0" x2={lx} y2="23" stroke="#22252b" strokeWidth="1.2" />
+            <path d={`M${lx - 13} 30 C${lx - 13} 23, ${lx + 13} 23, ${lx + 13} 30 Z`} fill="#22252b" />
+            <ellipse cx={lx} cy="30" rx="8" ry="2.2" fill="#ffe2a0" />
+          </g>
+        ))}
+
+        {/* Sunlit oak studio table & chair silhouettes */}
+        <path d="M88 64 L244 64 L254 71 L78 71 Z" fill="#c7b293" stroke="#22252b" strokeWidth="1.35" strokeLinejoin="round" />
+        <line x1="94" y1="71" x2="90" y2="91" stroke="#22252b" strokeWidth="1.6" strokeLinecap="round" />
+        <line x1="238" y1="71" x2="242" y2="91" stroke="#22252b" strokeWidth="1.6" strokeLinecap="round" />
+        {/* Laptop & architectural roll on desk */}
+        <path d="M138 64 L144 55 L164 55 L160 64 Z" fill="#fffdf8" stroke="#22252b" strokeWidth="1.2" strokeLinejoin="round" />
+        <rect x="178" y="60.5" width="28" height="3.5" rx="1.5" fill="#fffdf8" stroke="#22252b" strokeWidth="1.1" />
+
+        {/* Architectural framed artwork on right wall */}
+        <rect x="304" y="16" width="38" height="44" rx="1.5" fill="#fffdf8" stroke="#22252b" strokeWidth="1.3" />
+        <circle cx="323" cy="34" r="9" fill="#e4e9fc" stroke="#2448e0" strokeWidth="1.1" />
+        <path d="M311 52 Q323 40 335 52" fill="none" stroke="#22252b" strokeWidth="1.1" />
+
+        {/* Potted studio ficus on right */}
+        <path d="M366 86 L370 67 L388 67 L392 86 Z" fill="#b99c7b" stroke="#22252b" strokeWidth="1.35" strokeLinejoin="round" />
+        <path d="M379 67 L379 44" stroke="#22252b" strokeWidth="1.4" strokeLinecap="round" />
+        <ellipse cx="371" cy="48" rx="9" ry="5.5" transform="rotate(-24 371 48)" fill="#8ba18d" stroke="#22252b" strokeWidth="1.2" />
+        <ellipse cx="387" cy="45" rx="9.5" ry="5.5" transform="rotate(20 387 45)" fill="#768e79" stroke="#22252b" strokeWidth="1.2" />
+        <ellipse cx="379" cy="36" rx="7.5" ry="6" fill="#99ae9a" stroke="#22252b" strokeWidth="1.2" />
+      </svg>
+    </div>
   );
 }
 
@@ -103,7 +185,11 @@ function BrowserBar({ url }: { url: string }) {
         <i />
       </span>
       <span className="hx-browser__url" dir="ltr">
-        {url}
+        <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden className="hx-browser__lock">
+          <rect x="2.2" y="5.4" width="7.6" height="5.2" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M4 5.4V3.8a2 2 0 0 1 4 0v1.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+        <span>{url}</span>
       </span>
     </div>
   );
@@ -122,17 +208,19 @@ export function AskDemo({ sub, inline }: DemoProps) {
     <Card className="hx-ask" inline={inline} sub={level}>
       <header className="hx-card__head">
         <p className="hx-ask__who">
-          <ProviderMark id="chatgpt" size={20} />
+          <ProviderMark id="chatgpt" size={18} />
           <span>{providers[0]}</span>
         </p>
         <Badge />
       </header>
       <div className="hx-chat-transcript">
         <div className="hx-ask__q">
-          <p className="hx-ask__question"><Typed text={t("question")} play={!inline && sub === 0} /></p>
+          <p className="hx-ask__question">
+            <Typed text={t("question")} play={!inline && sub === 0} />
+          </p>
         </div>
         <div className="hx-ask__a hx-reserve" data-on={level >= 1}>
-          <ProviderMark id="chatgpt" size={22} />
+          <ProviderMark id="chatgpt" size={20} />
           <p className="hx-ask__answer">
             <Typed text={t("answerA")} play={!inline && sub === 1} />
             <mark className="hx-ask__issue" data-on={level >= 2}>
@@ -140,11 +228,29 @@ export function AskDemo({ sub, inline }: DemoProps) {
             </mark>
           </p>
           <div className="hx-chat-tools" aria-hidden>
-            <svg viewBox="0 0 72 18" width="72" height="18" fill="none" stroke="currentColor" strokeWidth="1.2"><rect x="2" y="5" width="9" height="10" rx="1.5"/><path d="M5 5V2h9v10h-3M29 8l3-6c3 0 1 6 1 6h5v7h-9zM26 8h3v7h-3zM55 5a6 6 0 1 1-2 7M55 2v4h5"/></svg>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="5" y="5" width="8.5" height="8.5" rx="1.6" />
+              <path d="M3 11V3.8A1.3 1.3 0 0 1 4.3 2.5H11" />
+            </svg>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5.5 7.5 8 2.8c.9 0 1.4.7 1.3 1.7L9 6.8h3.7c.9 0 1.5.8 1.3 1.7l-.9 3.6a1.5 1.5 0 0 1-1.4 1.1H5.5V7.5Z" />
+              <path d="M2.5 7.5h3v5.7h-3z" />
+            </svg>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M13 8a5 5 0 1 1-1.4-3.5" />
+              <path d="M13 2.6v2.7h-2.7" />
+            </svg>
           </div>
         </div>
       </div>
-      <div className="hx-chat-composer" aria-hidden><span>{t("composer")}</span><span className="hx-chat-send">↑</span></div>
+      <div className="hx-chat-composer" aria-hidden>
+        <span>{t("composer")}</span>
+        <span className="hx-chat-send">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 12.5V3.5M4 7.2 8 3.2l4 4" />
+          </svg>
+        </span>
+      </div>
       <div className="hx-ask__capture hx-reserve" data-on={level >= 2}>
         <span className="hx-mini-label">{t("capture")}</span>
         <p className="hx-chat-insight">{t("issue")}</p>
@@ -161,7 +267,7 @@ export function AskDemo({ sub, inline }: DemoProps) {
 
 function ServicePage({
   mode,
-  level
+  level,
 }: {
   /** evidence: the observed page; before/after: the shipyard's change. */
   mode: "evidence" | "before" | "after";
@@ -184,7 +290,7 @@ function ServicePage({
           ))}
         </span>
       </div>
-      <div className="hx-office-visual" aria-hidden><span /><span /><span /><i /><i /><b /></div>
+      <OfficeIllustration />
       <div className="hx-page__body">
         <div className={`hx-page__main${mode === "evidence" && level === 0 ? " is-lit" : ""}`}>
           <p className="hx-page__title">{t("title")}</p>
@@ -307,7 +413,9 @@ export function ReportDemo({ sub, inline }: DemoProps) {
       </ol>
       {/* The selected priority opens below the list, into space kept for it. */}
       <div className="hx-prio__open hx-reserve" data-on={level >= 2}>
-        <FindingChip id={findings[0].id} tone="accent" />
+        <div className="hx-prio__open-head">
+          <FindingChip id={findings[0].id} tone="accent" />
+        </div>
         <dl className="hx-prio__detail">
           {brief.map((key) => (
             <div key={key} className={`hx-prio__field hx-prio__field--${key}`}>
@@ -338,12 +446,12 @@ export function SampleReport() {
       <header className="rw-toolbar"><span className="rw-wordmark">SailTru<span>{s("workspaceLabel")}</span></span><span className="rw-sample"><span aria-hidden />{s("edition")}</span></header>
       <div className="rw-overview"><div><p className="rw-caption">{s("preparedFor")}</p><h3 id="sample-report-title">{s("documentTitle")}</h3><p>{s("overview")}</p></div><div className="rw-count"><strong>3</strong><span>{s("countLabel")}</span></div></div>
       <nav className="rw-opportunities" aria-label={t("priorities")}>
-        {findings.map((f,i)=><button key={f.id} type="button" aria-pressed={selected===i} aria-controls="rw-detail" className={selected===i ? "is-active" : undefined} onClick={()=>setSelected(i)}><span className="rw-opportunity-meta"><span className="rw-number">0{i+1}</span><span>{f.area}</span><span className="rw-arrow" aria-hidden>↗</span></span><strong>{titles[i]}</strong><span className="rw-selection">{i===0 ? s("startHere") : s("readFinding")}</span></button>)}
+        {findings.map((f, i) => <button key={f.id} type="button" aria-pressed={selected === i} aria-controls="rw-detail" className={selected === i ? "is-active" : undefined} onClick={() => setSelected(i)}><span className="rw-opportunity-meta"><span className="rw-number">0{i + 1}</span><span>{f.area}</span><span className="rw-arrow" aria-hidden>↗</span></span><strong>{titles[i]}</strong><span className="rw-selection">{i === 0 ? s("startHere") : s("readFinding")}</span></button>)}
       </nav>
       <section id="rw-detail" className="rw-detail" aria-labelledby="rw-detail-title" aria-live="polite">
-        <header className="rw-detail-header"><span className="rw-caption">{s("findingLabel")} 0{selected+1}</span><h4 id="rw-detail-title">{titles[selected]}</h4></header>
+        <header className="rw-detail-header"><span className="rw-caption">{s("findingLabel")} 0{selected + 1}</span><h4 id="rw-detail-title">{titles[selected]}</h4></header>
         <div className="rw-detail-grid">
-          <div className="rw-reasoning"><dl>{(["observed","why"] as const).map(key=><div key={key}><dt>{fields(key)}</dt><dd>{finding[key]}</dd></div>)}</dl><div className="rw-evidence"><span className="rw-evidence-icon" aria-hidden>↳</span><div><h5>{fields("evidence")}</h5><p>{finding.evidence}</p></div></div></div>
+          <div className="rw-reasoning"><dl>{(["observed", "why"] as const).map((key) => <div key={key}><dt>{fields(key)}</dt><dd>{finding[key]}</dd></div>)}</dl><div className="rw-evidence"><span className="rw-evidence-icon" aria-hidden>↳</span><div><h5>{fields("evidence")}</h5><p>{finding.evidence}</p></div></div></div>
           <div className="rw-recommendation"><div className="rw-comparison"><div><span className="rw-caption">{s("today")}</span><p>{preview.before}</p></div><div className="rw-after"><span className="rw-caption">{s("proposed")}</span><p>{preview.after}</p><span className="rw-proposal-note">{preview.note}</span></div></div><div className="rw-next-action"><h5><span aria-hidden>↗</span>{fields("action")}</h5><p>{finding.action}</p></div></div>
         </div>
         <div className="rw-validation"><span className="rw-validation-icon" aria-hidden>i</span><div><h5>{fields("uncertainty")}</h5><p>{finding.uncertainty}</p></div></div>
@@ -427,16 +535,21 @@ export function WorkflowDemo({ sub, inline }: DemoProps) {
         </div>
         <Badge />
       </header>
-      <ol className="hx-flow__chain">
-        {flow.map((step, i) => (
-          <li key={step.label} className={`hx-flow__node is-${state(i)}${i === 3 ? " is-human" : ""}`}>
-            <span className="hx-flow__index" aria-hidden>
-              {i === 3 ? <PersonGlyph /> : i + 1}
-            </span>
-            <span className="hx-flow__label">{step.label}</span>
-          </li>
-        ))}
-      </ol>
+      <div className="hx-flow__canvas">
+        <ol className="hx-flow__chain">
+          {flow.map((step, i) => {
+            const st = state(i);
+            return (
+              <li key={step.label} className={`hx-flow__node is-${st}${i === 3 ? " is-human" : ""}`}>
+                <span className="hx-flow__index" aria-hidden>
+                  {i === 3 ? <PersonGlyph /> : st === "done" ? <Check /> : i + 1}
+                </span>
+                <span className="hx-flow__label">{step.label}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
       {inline ? (
         <ol className="hx-flow__list">
           {flow.map((step, i) => (
@@ -460,13 +573,19 @@ export function WorkflowDemo({ sub, inline }: DemoProps) {
           {flow.map((step, i) =>
             i === 0 ? null : (
               <div key={step.label} className="hx-flow__panel" data-on={i === active}>
-                <p className="hx-mini-label">
-                  {t("outputLabel")} · {step.label}
-                </p>
+                <div className="hx-flow__panel-head">
+                  <p className="hx-mini-label">
+                    {t("outputLabel")} · {step.label}
+                  </p>
+                  {i === 4 ? (
+                    /* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG mark */
+                    <img src="/images/brands/hubspot-color.svg" alt="" width={16} height={16} className="hx-flow__crm-mark" aria-hidden />
+                  ) : null}
+                </div>
                 <p className="hx-flow__out">{step.out}</p>
                 {i === 3 ? (
                   <p className="hx-flow__gate">
-                    <span className="hx-flow__lock" aria-hidden />
+                    <LockIcon />
                     {t("waiting")}
                   </p>
                 ) : null}
@@ -512,10 +631,15 @@ export function ReviewDemo({ sub, inline }: DemoProps) {
         </p>
         <Badge />
       </header>
-      <h3 className="hx-review__headline">{t("headline")} <em>{t("headlineAccent")}</em></h3>
+      <h3 className="hx-review__headline">
+        {t("headline")} <em>{t("headlineAccent")}</em>
+      </h3>
       <p className="hx-review__change">{t("change")}</p>
       <div className="hx-review__metric">
-        <span className="hx-mini-label">{t("measureLabel")}</span>
+        <span className="hx-mini-label hx-review__metric-label">
+          <TargetIcon />
+          {t("measureLabel")}
+        </span>
         <p>{t("metric")}</p>
       </div>
       <div className="hx-review__compare hx-reserve" data-on={level >= 1}>
