@@ -49,6 +49,11 @@ coverage/
 .turbo/
 .eslintcache
 
+# Generated Blender outputs & review artifacts
+artifacts/
+*.blend
+public/models/journey/
+
 # Misc
 *.pem
 .env*
