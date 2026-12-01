@@ -30,8 +30,7 @@
   },
   "metadata": {
     "title": "SailTru | צמיחה ואוטומציה מונחות AI",
-    "description": "SailTru עוזרת לעסקים לגלות היכן הם מפסידים הזדמנות — בגילוי, תחרות, תפעול ובנייה — ואז ליישם את המערכות שמשפרות.",
-    "localeTypography": "hierarchy-parity-v1"
+    "description": "SailTru עוזרת לעסקים לגלות היכן הם מפסידים הזדמנות — בגילוי, תחרות, תפעול ובנייה — ואז ליישם את המערכות שמשפרות."
   },
   "common": {
     "skipToContent": "דילוג לתוכן הראשי",
@@ -221,7 +220,9 @@
     "button": "קביעת שיחה",
     "observeCta": "לראות מה לשפר",
     "buildCta": "לבנות עם SailTrue",
-    "note": "זמן תגובה טיפוסי · עד 2 ימי עסקים"
+    "note": "זמן תגובה טיפוסי · עד 2 ימי עסקים",
+    "calendlyUrl": "https://calendly.com/sailtrue",
+    "email": "team@sailtru.com"
   },
   "whatsapp": {
     "label": "WhatsApp",
@@ -676,56 +677,6 @@
         "build": {
           "title": "לבנות",
           "body": "סוכני AI, כלים, אינטגרציות ותוכנה מותאמים."
-        }
-      },
-      "chapters": {
-        "aria": "איך SailTru עובדת, בארבעה פרקים. נתוני ההשוואה הם להמחשה.",
-        "illustrative": "להמחשה",
-        "you": "אתם",
-        "field": "הקטגוריה",
-        "discover": {
-          "index": "01",
-          "kicker": "לגלות",
-          "headline": "העסק משאיר אותות בכל מקום.",
-          "core": "הבינה של SailTru"
-        },
-        "understand": {
-          "index": "02",
-          "kicker": "להבין",
-          "headline": "הפער נעשה ברור.",
-          "priority": "קונים שואלים שאלות בקטגוריה, ואתם לא מופיעים בהן.",
-          "rows": {
-            "answers": {
-              "label": "תשובות AI",
-              "state": "חסר"
-            },
-            "search": {
-              "label": "נראות בחיפוש",
-              "state": "חלקי"
-            },
-            "citations": {
-              "label": "אזכורים",
-              "state": "דליל"
-            }
-          }
-        },
-        "implement": {
-          "index": "03",
-          "kicker": "ליישם",
-          "headline": "לדעת את הפער זו רק ההתחלה.",
-          "finding": "חסרים בתשובות שהקונים רואים."
-        },
-        "measure": {
-          "index": "04",
-          "kicker": "למדוד",
-          "headline": "שיפור אמיתי. התקדמות שאפשר לראות.",
-          "cta": "ראו מה העסק מפספס.",
-          "statuses": {
-            "found": "הנראות במעקב",
-            "ahead": "הפער במעקב",
-            "automate": "עבודה ידנית שיורדת",
-            "build": "מה שנשלח"
-          }
         }
       },
       "engine": {

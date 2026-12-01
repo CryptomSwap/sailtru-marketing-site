@@ -4,6 +4,7 @@ import { HomeHero } from "@/components/sections/home-v2/home-hero";
 import { HomeScanSurface } from "@/components/sections/home-v2/home-scan-surface";
 import { HarborHome } from "@/components/harbor/harbor-home";
 import { routing } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -16,7 +17,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "harbor.meta" });
-  return { title: t("title"), description: t("description") };
+  return buildPageMetadata({
+    locale,
+    routePath: "/analysis",
+    title: t("title"),
+    description: t("description")
+  });
 }
 
 /** Cobalt above the fold flows into the canonical 3D harbor story. */

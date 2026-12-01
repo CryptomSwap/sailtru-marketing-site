@@ -1,10 +1,12 @@
 const PRIVATE_IPV4_PATTERNS = [
   /^10\./,
+  /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./,
   /^127\./,
   /^169\.254\./,
   /^192\.168\./,
   /^172\.(1[6-9]|2\d|3[01])\./,
   /^0\./,
+  /^(22[4-9]|23\d|24\d|25[0-5])\./
 ];
 
 function isPrivateIPv4(host: string): boolean {
@@ -13,6 +15,13 @@ function isPrivateIPv4(host: string): boolean {
 
 function isPrivateIPv6(host: string): boolean {
   if (host === "::1" || host === "::") return true;
+  if (host.startsWith("::ffff:")) {
+    const mapped = host.slice("::ffff:".length);
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(mapped)) {
+      return isPrivateIPv4(mapped);
+    }
+    return true;
+  }
   return /^(fc|fd|fe8|fe9|fea|feb)/.test(host);
 }
 

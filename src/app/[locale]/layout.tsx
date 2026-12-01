@@ -8,7 +8,6 @@ import {
   heebo,
   plexMono,
 } from "@/lib/fonts";
-import { CodeWaveBackground } from "@/components/ui/code-wave-background";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
@@ -38,17 +37,9 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     title: t("title"),
     description: t("description"),
     metadataBase: new URL("https://sailtru.com"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        en: "/en",
-        he: "/he"
-      }
-    },
     openGraph: {
       title: t("title"),
       description: t("description"),
-      url: `/${locale}`,
       siteName: "SailTru",
       locale: locale === "he" ? "he_IL" : "en_US",
       type: "website"
@@ -60,11 +51,10 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     },
     icons: {
       icon: [
-        { url: "/images/sailtrue-favicon.png", sizes: "32x32", type: "image/png" },
-        { url: "/images/sailtrue-favicon-48.png", sizes: "48x48", type: "image/png" },
-        { url: "/images/sailtrue-favicon-192.png", sizes: "192x192", type: "image/png" }
+        { url: "/images/sailtrue-mark.svg", type: "image/svg+xml" },
+        { url: "/images/sailtrue-mark.png", type: "image/png" }
       ],
-      apple: "/images/sailtrue-apple-icon.png"
+      apple: "/images/sailtrue-mark.png"
     }
   };
 }
@@ -87,7 +77,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       className={`${heebo.variable} ${plexMono.variable} ${fraunces.variable} ${frankRuhlLibre.variable}`}
     >
       <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
-        <CodeWaveBackground />
+        <OrganizationJsonLd />
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
           <AnalyticsBeacon />

@@ -7,6 +7,7 @@ import { ServicesV2Hero } from "@/components/sections/services-v2/services-hero"
 import { TerritoryChapters } from "@/components/sections/services-v2/territory-chapters";
 import "@/components/sections/site-page/site-page.css";
 import { routing } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -20,10 +21,12 @@ export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "servicesPage.metadata" });
 
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/services",
     title: t("title"),
-    description: t("description"),
-  };
+    description: t("description")
+  });
 }
 
 export default async function ServicesPage({ params }: PageProps) {
