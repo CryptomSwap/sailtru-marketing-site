@@ -1208,19 +1208,19 @@
         ]
       },
       "evidence": {
-        "label": "Website & customer journey",
-        "title": "Find what gets in the way.",
+        "label": "Live website audit",
+        "title": "Find what’s silently costing you deals.",
         "lines": [
-          "The studio’s service page explains the offer.",
-          "Its only contact link is in the footer.",
-          "The report records exactly where the journey breaks."
+          "SailTru scans the live page like a buyer, a crawler, and an AI engine.",
+          "4 silent leaks surface at once: 4.2s mobile load, buried proof, missing AI schema, and no instant booking.",
+          "Every issue is pinned to real evidence—zero guesswork."
         ],
-        "titleLead": "Find what gets",
-        "titleAccent": "in the way.",
-        "summary": "We follow the path from interest to enquiry and identify where your website makes the next step harder.",
+        "titleLead": "Find what’s silently",
+        "titleAccent": "costing you deals.",
+        "summary": "We audit the live experience from first click to booked call—surfacing speed, trust, AI-schema, and conversion leaks your analytics alone miss.",
         "stages": [
-          "Visit",
-          "Friction",
+          "Scan",
+          "4 Leaks",
           "Evidence"
         ]
       },
@@ -1228,9 +1228,9 @@
         "label": "Business intelligence",
         "title": "Know what to fix first.",
         "lines": [
-          "Website, competitor and visibility findings come together.",
-          "The enquiry route is selected as the first priority.",
-          "The recommendation connects directly to the evidence."
+          "Speed, conversion, competitor, and AI findings come together.",
+          "The commercial conversion leak is ranked #1 by revenue impact.",
+          "Every recommendation ties directly to captured evidence."
         ],
         "titleLead": "Know what to",
         "titleAccent": "fix first.",
@@ -1245,9 +1245,9 @@
         "label": "Website & software delivery",
         "title": "Turn the plan into a working fix.",
         "lines": [
-          "The missing enquiry route becomes a build brief.",
-          "A form now sits beside the service it’s about.",
-          "The change is ready to hand over and measure."
+          "All four audited leaks become one sharp build brief.",
+          "Fast media, inline proof, B2B schema, and instant scoping go live together.",
+          "The upgraded page ships—ready to measure against baseline."
         ],
         "titleLead": "Turn the plan into",
         "titleAccent": "a working fix.",
@@ -1325,12 +1325,12 @@
         "Careers",
         "Contact"
       ],
-      "observed": "Observed page",
-      "caveat": "Observed in the page layout. Effect on enquiries not measured.",
-      "serviceOk": "The service is clear",
-      "footerOnly": "The only way to enquire",
-      "missing": "No enquiry action here",
-      "where": "Seen on"
+      "observed": "Live page scan",
+      "caveat": "4 issues detected in live DOM, speed, and AI-schema scan. Revenue effect verified with analytics.",
+      "serviceOk": "Offer copy is readable",
+      "footerOnly": "Dead-end contact link",
+      "missing": "No scope, proof, or instant booking",
+      "where": "Scanned on"
     },
     "report": {
       "title": "Opportunity report",
@@ -1345,13 +1345,13 @@
       "findings": [
         {
           "id": "F01",
-          "area": "Website",
-          "title": "Enquiry action only in the footer",
-          "observed": "On all four service pages, the only enquiry route is a “Contact” link in the footer.",
-          "evidence": "Page captures of /services/office-interiors and three other service pages. Two competitor studios place an enquiry button beside the service description.",
-          "why": "A visitor who is ready to ask has to search for the next step, which may add friction at the moment of interest.",
-          "action": "Add an enquiry action beside each service description, and say what happens after someone enquires.",
-          "uncertainty": "We can see the layout, not its effect. Analytics access would show how many visitors reach the footer and start an enquiry."
+          "area": "Conversion & UX",
+          "title": "No scope, proof, or instant booking beside the offer",
+          "observed": "On all four commercial service pages, buyers hit a 4.2s mobile hero, zero case proof near the offer, missing B2B schema, and no instant way to scope or book a call.",
+          "evidence": "Live scan of /services/office-interiors and three other service pages: 4.8 MB hero media, 0 trust signals above the fold, and no direct booking flow. Two local rivals let buyers scope and book in under a minute.",
+          "why": "High-intent B2B buyers comparing studios won’t hunt through menus or wait on blind emails—they shortlist the provider that proves fit and lets them book immediately.",
+          "action": "Embed client proof, a clear timeline anchor, and an instant 15-minute scoping call widget beside each service—and compress hero media for sub-1.5s mobile load.",
+          "uncertainty": "We can measure layout, speed, and schema publicly. Analytics access confirms exact mobile drop-off and booked-call lift."
         },
         {
           "id": "F02",
@@ -1386,24 +1386,24 @@
       "collected": "Findings collected",
       "full": "The full report is below the story.",
       "brief": {
-        "observed": "Only a footer link, on all four service pages.",
-        "evidence": "Page captures. Two competitors put the button beside the service.",
-        "action": "Add an enquiry action beside each service description."
+        "observed": "4.2s mobile load, buried proof, missing B2B schema, and no instant booking.",
+        "evidence": "Live DOM & speed captures across 4 service pages vs two local rivals.",
+        "action": "Compress hero media, surface case proof inline, and add instant 15-min scoping."
       }
     },
     "dock": {
       "before": "Before",
       "after": "After",
-      "panelTitle": "Ask about office interiors",
-      "panelBody": "Tell us about your space and timeline. We’ll reply by email to arrange a first call.",
+      "panelTitle": "Scope your office project",
+      "panelBody": "Pick team size & timeline—book a 15-min scoping call with a senior designer.",
       "fields": [
-        "Name",
+        "Team size · 40–120 people",
         "Work email",
-        "About your space"
+        "Target move-in quarter"
       ],
-      "submit": "Send enquiry",
-      "slot": "Enquiry action goes here",
-      "crate": "F01 · enquiry action",
+      "submit": "Book 15-min scoping call",
+      "slot": "Scoping & booking flow goes here",
+      "crate": "F01 · scoping & booking",
       "shipped": "Shipped",
       "handover": "Built from F01. Your team can ship it, or we can."
     },

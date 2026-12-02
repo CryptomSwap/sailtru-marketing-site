@@ -176,13 +176,19 @@ function BrowserBar({
           <span className="hx-audit-strip__metrics">
             <span className="hx-audit-chip" dir="ltr">1440px</span>
             {mode === "after" ? (
-              <span className="hx-audit-chip is-ok">
-                {tr("Above-fold CTA: 1", "CTA מעל הקפל: 1")}
-              </span>
+              <>
+                <span className="hx-audit-chip is-ok" dir="ltr">LCP 1.1s</span>
+                <span className="hx-audit-chip is-ok">
+                  {tr("B2B Schema ✓", "סכמת B2B ✓")}
+                </span>
+              </>
             ) : (
-              <span className="hx-audit-chip is-warn">
-                {tr("Above-fold CTA: 0", "CTA מעל הקפל: 0")}
-              </span>
+              <>
+                <span className="hx-audit-chip is-warn" dir="ltr">LCP 4.2s</span>
+                <span className="hx-audit-chip is-alert">
+                  {tr("4 leaks found", "4 דליפות אותרו")}
+                </span>
+              </>
             )}
           </span>
         </div>
@@ -264,15 +270,18 @@ export function AskDemo({ sub, inline }: DemoProps) {
 function ServicePage({
   mode,
   level,
+  activeIssue,
 }: {
   /** evidence: the observed page; before/after: the shipyard's change. */
   mode: "evidence" | "before" | "after";
   level: number;
+  activeIssue?: string | null;
 }) {
   const t = useTranslations("harbor.site");
   const tDock = useTranslations("harbor.dock");
   const locale = useLocale();
   const he = locale === "he";
+  const tr = (en: string, iw: string) => (he ? iw : en);
   const nav = t.raw("nav") as string[];
   const bullets = t.raw("bullets") as string[];
   const footer = t.raw("footer") as string[];
@@ -280,6 +289,7 @@ function ServicePage({
   const footerLit = mode === "before" || (mode === "evidence" && level >= 1);
   return (
     <div className={`hx-page hx-page--${mode}`}>
+      {mode === "evidence" ? <div className="hx-scan-beam" aria-hidden="true" /> : null}
       <div className="hx-page__nav">
         <span className="hx-page__brand">
           <span className="hx-page__monogram" aria-hidden="true">ES</span>
@@ -291,7 +301,18 @@ function ServicePage({
           ))}
         </span>
       </div>
-      <OfficeHeroPhoto he={he} />
+      <div className="hx-hero-wrap">
+        <OfficeHeroPhoto he={he} />
+        {mode === "evidence" ? (
+          <span
+            className={`hx-hotspot hx-hotspot--speed${activeIssue === "speed" ? " is-hot" : ""}`}
+            aria-hidden="true"
+            dir="ltr"
+          >
+            01
+          </span>
+        ) : null}
+      </div>
       <div className="hx-page__body">
         <div className={`hx-page__main${mode === "evidence" ? " is-inspected" : ""}`}>
           <span className="hx-page__eyebrow" aria-hidden="true">
@@ -304,14 +325,26 @@ function ServicePage({
               <li key={b}>{b}</li>
             ))}
           </ul>
+          {mode === "after" ? (
+            <div className="hx-page__proof-strip" aria-hidden="true">
+              <span className="hx-proof-star">★</span>
+              <span>
+                <b>{tr("42 offices delivered", "42 משרדים נמסרו")}</b> · {tr("6–10 wk avg", "6–10 שבועות בממוצע")}
+              </span>
+            </div>
+          ) : null}
           {mode === "evidence" ? (
-            <span className="hx-pin hx-pin--ok" data-on={level >= 0}>
-              <Check />
-              {t("serviceOk")}
+            <span
+              className={`hx-hotspot-inline${activeIssue === "proof" ? " is-hot" : ""}`}
+              data-on={level >= 1}
+              aria-hidden="true"
+            >
+              <span className="hx-hotspot-dot" dir="ltr">04</span>
+              {tr("0 case proof beside offer", "0 הוכחות ליד השירות")}
             </span>
           ) : null}
         </div>
-        {/* The space beside the service description: missing (evidence), reserved (before) or the shipped enquiry action (after).
+        {/* The space beside the service description: missing (evidence), reserved (before) or the shipped scoping/booking action (after).
             Before and after share one grid cell, so the page keeps its size when the change lands. */}
         <div className="hx-page__side">
           {mode !== "evidence" ? (
@@ -329,9 +362,9 @@ function ServicePage({
             </div>
           ) : null}
           {mode !== "after" ? (
-            <div className="hx-page__gap" data-on={mode === "before" || level >= 2}>
+            <div className={`hx-page__gap${activeIssue === "lead" ? " is-hot" : ""}`} data-on={mode === "before" || level >= 1}>
               <span className="hx-inspector-tag" dir="ltr" aria-hidden="true">
-                aside.cta · empty
+                {mode === "before" ? "aside.booking · empty" : "02 · lead-flow"}
               </span>
               <span className="hx-gap__pill" dir="ltr" aria-hidden="true">F01</span>
               <span className="hx-gap__label">
@@ -363,25 +396,116 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
   const t = useTranslations("harbor.site");
   const locale = useLocale();
   const he = locale === "he";
-  const f01 = useFinding(0);
+  const tr = (en: string, iw: string) => (he ? iw : en);
   const level = inline ? 2 : sub;
+  const [focused, setFocused] = useState<"all" | "speed" | "lead" | "ai" | "proof">("all");
+
+  const issueTabs: { id: "all" | "speed" | "lead" | "ai" | "proof"; label: string }[] = [
+    { id: "all", label: tr("All 4 leaks", "כל 4 הדליפות") },
+    { id: "speed", label: tr("4.2s Speed", "מהירות 4.2s") },
+    { id: "lead", label: tr("Dead-end flow", "חסימת פנייה") },
+    { id: "ai", label: tr("AI Schema", "סכמת AI") },
+    { id: "proof", label: tr("0 Proof", "0 הוכחות") },
+  ];
+
+  const isLit = (id: "speed" | "lead" | "ai") => focused === "all" || focused === id;
+
   return (
-    <Card className="hx-site" inline={inline} sub={level}>
+    <Card className="hx-site hx-site--3d" inline={inline} sub={level}>
       <header className="hx-card__head">
-        <p className="hx-card__title">{t("observed")}</p>
+        <p className="hx-card__title">
+          <span className="hx-scan-live-dot" aria-hidden="true" />
+          {t("observed")}
+        </p>
         <Badge />
       </header>
-      <div className="hx-browser">
-        <BrowserBar url={t("url")} mode="evidence" he={he} />
-        <ServicePage mode="evidence" level={level} />
+
+      {/* 3D Perspective Scan Stage with Pop-Up Floating Diagnostic Screens */}
+      <div className="hx-scan-stage" data-focus={focused}>
+        <div className="hx-scan-plane">
+          <div className="hx-browser">
+            <BrowserBar url={t("url")} mode="evidence" he={he} />
+            <ServicePage mode="evidence" level={level} activeIssue={focused} />
+          </div>
+        </div>
+
+        {/* 3D Pop-Up Screen 01: Mobile Speed / LCP Bottleneck */}
+        <div
+          className={`hx-pop3d hx-pop3d--speed${isLit("speed") ? " is-lit" : " is-dim"}${focused === "speed" ? " is-focused" : ""}`}
+          data-on={level >= 0}
+          aria-hidden="true"
+        >
+          <div className="hx-pop3d__head">
+            <span className="hx-pop3d__code" dir="ltr">01 · LCP</span>
+            <span className="hx-pop3d__badge is-warn" dir="ltr">4.2s</span>
+          </div>
+          <div className="hx-pop3d__meter">
+            <span className="hx-pop3d__bar" style={{ width: "82%" }} />
+            <i className="hx-pop3d__target" />
+          </div>
+          <p className="hx-pop3d__text">
+            {tr("4.8 MB hero stalls mobile ad clicks before fold.", "באנר 4.8 MB מעכב קליקים ממומנים בנייד.")}
+          </p>
+        </div>
+
+        {/* 3D Pop-Up Screen 02: Dead-End Lead Flow (F01) */}
+        <div
+          className={`hx-pop3d hx-pop3d--lead${isLit("lead") ? " is-lit" : " is-dim"}${focused === "lead" ? " is-focused" : ""}`}
+          data-on={level >= 1}
+          aria-hidden="true"
+        >
+          <div className="hx-pop3d__head">
+            <span className="hx-pop3d__code is-cobalt" dir="ltr">02 · F01</span>
+            <span className="hx-pop3d__badge is-cobalt">{tr("Lead leak", "דליפת לידים")}</span>
+          </div>
+          <p className="hx-pop3d__title">
+            {tr("No instant scoping or booking", "בלי אפיון או תיאום שיחה")}
+          </p>
+          <p className="hx-pop3d__text">
+            {tr("Buyers leave for rivals who show timeline & book in 60s.", "לקוחות עוברים למתחרים עם לו״ז וקביעת שיחה בדקה.")}
+          </p>
+        </div>
+
+        {/* 3D Pop-Up Screen 03: AI Visibility / Schema Mismatch (F02) */}
+        <div
+          className={`hx-pop3d hx-pop3d--ai${isLit("ai") ? " is-lit" : " is-dim"}${focused === "ai" ? " is-focused" : ""}`}
+          data-on={level >= 2}
+          aria-hidden="true"
+        >
+          <div className="hx-pop3d__head">
+            <span className="hx-pop3d__icons">
+              <ProviderMark id="chatgpt" size={13} />
+              <ProviderMark id="google" size={13} />
+            </span>
+            <span className="hx-pop3d__code" dir="ltr">03 · SCHEMA</span>
+          </div>
+          <div className="hx-pop3d__diff" dir="ltr">
+            <span className="is-bad">Residential</span>
+            <em>≠</em>
+            <span className="is-miss">B2B Office</span>
+          </div>
+          <p className="hx-pop3d__text">
+            {tr("AI assistants recommend 2 rivals for commercial jobs.", "עוזרי AI ממליצים על 2 מתחרים לפרויקטי משרדים.")}
+          </p>
+        </div>
       </div>
-      <div className="hx-site__finding" data-on={level >= 2}>
-        <FindingChip id={f01.id} title={f01.title} tone="accent" />
-        <p className="hx-site__where">
-          {t("where")}{" "}
-          <span dir="ltr">{t("url").slice(t("url").indexOf("/"))}</span>
-        </p>
+
+      {/* Interactive 4-Issue Inspector Switcher */}
+      <div className="hx-scan-tabs" role="tablist" aria-label={tr("Inspect detected issues", "בחינת הממצאים")}>
+        {issueTabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={focused === tab.id}
+            className={focused === tab.id ? "is-active" : undefined}
+            onClick={() => setFocused(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
+
       <p className="hx-card__foot hx-card__foot--muted">{t("caveat")}</p>
     </Card>
   );
