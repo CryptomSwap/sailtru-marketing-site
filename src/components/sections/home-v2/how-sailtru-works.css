@@ -95,7 +95,7 @@
 
 .hsw__eyebrow {
   margin: 0 0 1.1rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -104,7 +104,7 @@
 
 .hsw__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.35rem, 4.6vw, 3.65rem);
   font-weight: 400;
   line-height: 1.05;
@@ -192,7 +192,7 @@
   margin: 0 0 0.55rem;
   max-width: 22rem;
   text-align: center;
-  font-family: var(--font-serif), "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
   font-size: clamp(1.2rem, 1.7vw, 1.5rem);
@@ -390,7 +390,7 @@
 .hsw__band-label {
   margin: 0;
   flex: 0 0 auto;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -593,7 +593,7 @@
 .hsw-intel__label {
   margin: 0;
   flex: 0 0 auto;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.58rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -673,7 +673,7 @@
   border-radius: 999px;
   border: 1px solid rgba(126, 231, 255, 0.55);
   background: rgba(126, 231, 255, 0.12);
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.68rem;
   line-height: 1;
   color: var(--hsw-cyan);
@@ -1361,7 +1361,8 @@
 
 [dir="rtl"] .hsw__title,
 [dir="rtl"] .hsw__phase-caption {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
 }
 
 /* Intelligence engine shell. Outside the clipped cobalt field so the pin can stick. */
@@ -1405,7 +1406,7 @@
 
 .intel-fallback__index,
 .intel-index {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   letter-spacing: 0.16em;
 }
 
@@ -1611,7 +1612,7 @@
 
 .signal-status__kicker {
   display: block;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.68rem;
   letter-spacing: 0.14em;
   color: rgba(190, 230, 255, 0.92);

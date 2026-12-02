@@ -1320,16 +1320,18 @@
 
 .stw-direction h3 {
   margin: 0.26em 0 0.32em;
-  font-family: var(--font-serif), Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.88em;
   font-weight: 400;
   line-height: 1.04;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--sw-ink);
 }
 
 :dir(rtl) .stw-direction h3 {
-  font-family: var(--font-serif-he), var(--font-serif), serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .stw-direction p {

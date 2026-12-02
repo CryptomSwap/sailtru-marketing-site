@@ -260,10 +260,10 @@
   .st-execute__eyebrow,
   .st-monitor__eyebrow {
     margin: 0 0 0.85rem;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: rgba(126, 231, 255, 0.9);
   }
@@ -273,18 +273,18 @@
   .st-execute__heading,
   .st-monitor__heading {
     margin: 0;
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-display);
     font-size: clamp(1.7rem, 7vw, 2.15rem);
-    line-height: 1.15;
-    letter-spacing: -0.03em;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
     color: #f4f8ff;
     text-wrap: balance;
   }
 
   .st-observe__title--statement {
     font-size: clamp(1.85rem, 8vw, 2.45rem);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    line-height: 1.06;
+    letter-spacing: -0.038em;
   }
 
   .st-observe__lede,
@@ -323,9 +323,11 @@
   }
 
   .st-loop__num {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     color: rgba(126, 231, 255, 0.88);
     padding-top: 0.2rem;
   }
@@ -408,7 +410,9 @@
   }
 
   .hb-proof__metric-value {
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
     font-size: clamp(2.4rem, 12vw, 3.4rem);
     letter-spacing: -0.04em;
     line-height: 1;

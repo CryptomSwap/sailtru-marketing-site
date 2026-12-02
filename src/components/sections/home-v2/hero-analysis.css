@@ -171,7 +171,7 @@
 
 .hero-analysis__chrome-url {
   margin-inline-start: 0.55rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.62rem;
   letter-spacing: 0.04em;
   color: rgba(230, 244, 255, 0.62);
@@ -465,14 +465,14 @@
 }
 
 .hero-analysis__card-code {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.52rem;
   letter-spacing: 0.08em;
   color: rgba(47, 91, 255, 0.72);
 }
 
 .hero-analysis__card-category {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.52rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -505,7 +505,7 @@
 }
 
 .hero-analysis__card-label {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.54rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;

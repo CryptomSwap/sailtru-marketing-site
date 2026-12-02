@@ -1,7 +1,7 @@
 import { Fraunces, Heebo } from "next/font/google";
 import localFont from "next/font/local";
 
-/** Display. Replaces Instrument Serif. The italic is the accent word. */
+/** Editorial display accent (EN major headlines). The italic is the accent word. */
 export const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -11,12 +11,12 @@ export const fraunces = Fraunces({
 });
 
 /**
- * UI + body for EN and HE. Headers keep serif (Fraunces / Frank Ruhl).
- * One family sitewide so non-header text never falls back to Outfit / system.
+ * Primary sitewide font for EN and HE (UI, body, cards, eyebrows, metrics,
+ * workspaces, and bold HE display headings). Includes 700/800 to avoid faux bold.
  */
 export const heebo = Heebo({
   subsets: ["latin", "hebrew"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap"
 });

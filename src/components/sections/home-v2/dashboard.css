@@ -1,7 +1,8 @@
 .dash-host {
   margin: 0;
-  font-family: var(--font-serif), "Fraunces", Georgia, serif;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
   letter-spacing: -0.03em;
 }
 
@@ -34,9 +35,10 @@
 
 .dash-card__eyebrow {
   margin: 0;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sp-accent);
 }
@@ -90,8 +92,4 @@
 .dash-signout {
   background: transparent;
   cursor: pointer;
-}
-
-[dir="rtl"] .dash-host {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
 }

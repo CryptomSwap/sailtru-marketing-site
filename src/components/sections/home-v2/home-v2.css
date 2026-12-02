@@ -1,6 +1,6 @@
 /* Home v2 — one cobalt field, bright at the fold and dark at the foot */
 
-/* Non-headers → Heebo (--font-sans); display headers keep Fraunces / Frank Ruhl */
+/* Unified sitewide type: Heebo UI/metrics/HE display + Fraunces EN display */
 .site-home {
   --font-mono: var(--font-sans);
   font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
@@ -229,7 +229,7 @@
 }
 
 .field-headline__line--loud {
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-style: italic;
   font-size: 1.08em;
@@ -251,7 +251,7 @@
 
 .field-headline__line--close {
   margin-top: 0.55em;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.36em;
   font-weight: 400;
   font-style: italic;
@@ -281,7 +281,7 @@
 
 .field-scan__label {
   margin: 0;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -319,7 +319,7 @@
   border: 0;
   background: transparent;
   padding: 0.8rem 1.1rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.98rem;
   letter-spacing: -0.01em;
   color: #0e1524;
@@ -805,7 +805,7 @@
 
 .hb-heading {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4.2vw, 3.15rem);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -846,7 +846,7 @@
 .hb-split__index {
   display: block;
   margin-bottom: 0.85rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -899,7 +899,7 @@
 }
 
 .hb-territories__num {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -909,7 +909,7 @@
 
 .hb-territories__name {
   margin: 0 0 0.4rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -919,7 +919,7 @@
 
 .hb-territories__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   font-weight: 400;
   font-style: italic;
@@ -964,7 +964,7 @@
 }
 
 .hb-loop__index {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1039,7 +1039,7 @@
 
 .hb-proof__quote-text {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.45rem, 2.8vw, 2rem);
   font-weight: 400;
   font-style: italic;
@@ -1051,7 +1051,7 @@
 .hb-proof__quote-attrib {
   display: block;
   margin-top: 1.15rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.72rem;
   font-style: normal;
   font-weight: 500;
@@ -1085,7 +1085,7 @@
 }
 
 .hb-proof__logo {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1111,7 +1111,7 @@
 
 .hb-close__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.6vw, 2.65rem);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -1184,7 +1184,8 @@
 
 [dir="rtl"] .hb-territories__title,
 [dir="rtl"] .hb-proof__quote-text {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
   font-style: normal;
 }
 
@@ -1194,7 +1195,8 @@
 
 [dir="rtl"] .field-headline__line--loud,
 [dir="rtl"] .field-headline__line--close {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
   font-style: normal;
   letter-spacing: -0.015em;
 }

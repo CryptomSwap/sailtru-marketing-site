@@ -109,7 +109,7 @@
 }
 
 .field-headline--ref {
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   /* Longer question than the old two-beat line — size for ~2+1 lines, not word-stack */
   font-size: clamp(2.65rem, 4.8vw, 3.85rem);
   font-weight: 400;
@@ -121,7 +121,7 @@
 
 .field-headline--ref .field-headline__line--lead,
 .field-headline--ref .field-headline__line--mid {
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-style: normal;
   font-weight: 400;
   font-size: 1em;
@@ -133,7 +133,7 @@
 }
 
 .field-headline--ref .field-headline__line--loud {
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-style: italic !important;
   font-weight: 400 !important;
   font-size: 1.05em !important;
@@ -146,7 +146,7 @@
 
 .field-headline--ref .field-headline__line--close {
   margin-top: 0.55em;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-style: italic;
   font-size: 0.42em;
   font-weight: 400;
@@ -329,7 +329,8 @@
 [dir="rtl"] .field-headline--ref .field-headline__line--close,
 [dir="rtl"] .field-headline--ref .field-headline__line--lead,
 [dir="rtl"] .field-headline--ref .field-headline__line--mid {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
   font-style: normal;
 }
 

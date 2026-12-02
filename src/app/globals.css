@@ -18,8 +18,11 @@
   --paper: #f4f6fa;
   --radius-panel: 0;
   --radius-shell: 0;
-  /* Alias: older HE stacks referenced --font-sans-he; Heebo is now the site sans. */
+  /* Unified sitewide typography tokens: Heebo UI/metrics + Fraunces EN display */
   --font-sans-he: var(--font-sans);
+  --font-mono: var(--font-sans), "Heebo", system-ui, sans-serif;
+  --font-serif-he: var(--font-sans), "Heebo", system-ui, sans-serif;
+  --font-display: var(--font-serif), "Fraunces", serif;
 }
 
 * {
@@ -72,8 +75,8 @@ body::after {
 }
 
 .editorial {
-  font-family: var(--font-serif), "Fraunces", "Iowan Old Style", "Times New Roman", serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
 }
 
 .surface-panel {
@@ -140,13 +143,16 @@ button:focus-visible {
   color: rgba(220, 228, 248, 0.9);
 }
 
-/* Hebrew locale — same Heebo UI; display headers keep Frank Ruhl via --font-serif-he */
-.locale-he {
+/* Hebrew locale — crisp modern Heebo across both UI and display headings */
+.locale-he,
+[dir="rtl"] {
+  --font-display: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
 }
 
 .locale-he .hero-intel__line {
-  font-family: var(--font-serif-he), var(--font-sans-he), "Frank Ruhl Libre", system-ui, sans-serif;
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 .locale-he .hero-intel__line--a {

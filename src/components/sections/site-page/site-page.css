@@ -273,21 +273,21 @@
 
 .sp-hero__kicker {
   margin: 0 0 0.85rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(186, 230, 255, 0.88);
 }
 
 .sp-hero__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.35rem, 5.5vw, 4rem);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.038em;
+  line-height: 1.02;
   color: #fff;
 }
 
@@ -374,21 +374,21 @@
 
 .sp-eyebrow {
   margin: 0 0 0.85rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sp-accent);
 }
 
 .sp-heading {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.8vw, 2.85rem);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
   color: var(--sp-ink);
 }
 
@@ -438,32 +438,33 @@
 }
 
 .sp-row__num {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--sp-accent);
   padding-top: 0.35rem;
 }
 
 .sp-row__name {
   margin: 0 0 0.4rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--sp-accent);
 }
 
 .sp-row__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
-  font-size: clamp(1.3rem, 2.3vw, 1.7rem);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
   color: var(--sp-ink);
 }
 
@@ -485,19 +486,21 @@
 }
 
 .sp-row__tag {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(11, 22, 50, 0.5);
+  color: rgba(11, 22, 50, 0.55);
 }
 
 .sp-row__metric {
   margin: 0.65rem 0 0;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--sp-accent);
 }
 
@@ -543,9 +546,10 @@
 }
 
 .sp-process__tab-index {
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--sp-accent);
 }
 
@@ -562,11 +566,11 @@
 
 .sp-process__panel-title {
   margin: 0 0 0.65rem;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: -0.025em;
   color: var(--sp-ink);
 }
 
@@ -586,10 +590,10 @@
 
 .sp-quote p {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.6vw, 1.85rem);
   font-style: italic;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.35;
   color: var(--sp-ink);
 }
@@ -598,11 +602,11 @@
 .sp-quote cite {
   display: block;
   margin-top: 1rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 0.72rem;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-size: 0.75rem;
   font-style: normal;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--sp-accent);
 }
@@ -626,10 +630,10 @@
 .sp-method__index {
   display: block;
   margin-bottom: 0.55rem;
-  font-family: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--sp-accent);
 }
 
@@ -667,11 +671,11 @@
 
 .sp-close__title {
   margin: 0;
-  font-family: var(--font-serif), "Instrument Serif", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.4vw, 2.45rem);
   font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
   color: var(--sp-ink);
 }
 
@@ -755,13 +759,14 @@
 [dir="rtl"] .sp-hero__title,
 [dir="rtl"] .sp-heading,
 [dir="rtl"] .sp-close__title {
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.028em;
 }
 
-[dir="rtl"] .sp-row__title,
-[dir="rtl"] .sp-process__panel-title,
 [dir="rtl"] .sp-quote p {
-  font-family: var(--font-serif-he), var(--font-serif), "Frank Ruhl Libre", serif;
+  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-weight: 600;
   font-style: normal;
 }
 
