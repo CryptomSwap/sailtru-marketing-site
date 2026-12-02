@@ -255,6 +255,11 @@
   transition: color 0.5s var(--ease-silk);
 }
 
+/* Prevent home-v2.css field-rise (fill-mode: both) from overriding GSAP on the AI Visibility scan block */
+.company-copy .field-scan {
+  animation: none;
+}
+
 .company-hero .company-action {
   transition:
     transform 0.42s var(--ease-silk),

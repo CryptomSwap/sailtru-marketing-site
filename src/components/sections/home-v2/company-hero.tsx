@@ -28,7 +28,7 @@ export function CompanyHero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const gliderRef = useRef<HTMLSpanElement>(null);
   const previous = useRef<Service>("analysis");
-  const gliderBooted = useRef(false);
+  const booted = useRef(false);
   const entranceBusy = useCobaltEntranceBusy();
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -45,42 +45,7 @@ export function CompanyHero() {
     document.getElementById(`tab-${service}`)?.focus();
   }
 
-  // Choreographed first-paint entrance for hero copy and product device (never touches [data-arrival-services])
-  useGSAP(
-    () => {
-      const stage = stageRef.current;
-      if (!stage) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const tabs = stage.querySelector<HTMLElement>(".company-tabs");
-      const firstItems = stage.querySelectorAll<HTMLElement>("#panel-analysis > *");
-      const deviceRig = stage.querySelector<HTMLElement>(".preview-rig");
-
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      if (tabs) {
-        tl.fromTo(tabs, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, clearProps: "transform,opacity" }, 0.04);
-      }
-      if (firstItems.length) {
-        tl.fromTo(
-          firstItems,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.78, stagger: 0.075, clearProps: "transform,opacity" },
-          0.1
-        );
-      }
-      if (deviceRig) {
-        tl.fromTo(
-          deviceRig,
-          { opacity: 0, y: 24, scale: 0.982 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.9, clearProps: "transform,opacity" },
-          0.18
-        );
-      }
-    },
-    { scope: stageRef }
-  );
-
-  // Keep the tab glider locked to the active button on resize without animating
+  // Keep the tab glider horizontally locked to the active button on resize without animating
   useEffect(() => {
     const stage = stageRef.current;
     const glider = gliderRef.current;
@@ -101,6 +66,7 @@ export function CompanyHero() {
     return () => ro.disconnect();
   }, [active, rtl]);
 
+  // Single unified owner for first-paint entrance and directional tab switches
   useGSAP(
     () => {
       const stage = stageRef.current;
@@ -108,65 +74,108 @@ export function CompanyHero() {
       if (!stage) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const tab = stage.querySelector<HTMLButtonElement>(`#tab-${active}`);
-      if (tab && glider) {
-        const parent = tab.parentElement;
-        if (parent) {
-          const box = tab.getBoundingClientRect();
-          const frame = parent.getBoundingClientRect();
-          const pos = { x: box.left - frame.left, width: box.width };
-          if (!gliderBooted.current || reduced) {
-            gsap.set(glider, pos);
-          } else {
-            gsap.to(glider, {
-              ...pos,
-              duration: 0.52,
-              ease: "power4.out"
-            });
-          }
-          gliderBooted.current = true;
+
+      if (tab && glider && tab.parentElement) {
+        const box = tab.getBoundingClientRect();
+        const frame = tab.parentElement.getBoundingClientRect();
+        const pos = { x: box.left - frame.left, width: box.width };
+        if (!booted.current || reduced) {
+          gsap.set(glider, pos);
+        } else {
+          gsap.to(glider, {
+            ...pos,
+            duration: 0.5,
+            ease: "power4.out",
+            overwrite: "auto"
+          });
         }
       }
 
-      const from = previous.current;
       const panes = services.map((service) => stage.querySelector<HTMLElement>(`#panel-${service}`));
+
+      // Initial mount choreography (runs once; never touches [data-arrival-services])
+      if (!booted.current) {
+        booted.current = true;
+        previous.current = active;
+
+        panes.forEach((pane, i) => {
+          if (!pane) return;
+          const on = services[i] === active;
+          gsap.set(pane, { autoAlpha: on ? 1 : 0, y: 0 });
+        });
+
+        if (reduced) return;
+
+        const tabs = stage.querySelector<HTMLElement>(".company-tabs");
+        const activeItems = stage.querySelectorAll<HTMLElement>(`#panel-${active} [data-hero-stagger]`);
+        const deviceRig = stage.querySelector<HTMLElement>(".preview-rig");
+
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        if (tabs) {
+          tl.fromTo(tabs, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, clearProps: "transform,opacity" }, 0.04);
+        }
+        if (activeItems.length) {
+          tl.fromTo(
+            activeItems,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, duration: 0.72, stagger: 0.075, clearProps: "transform,opacity" },
+            0.1
+          );
+        }
+        if (deviceRig) {
+          tl.fromTo(
+            deviceRig,
+            { opacity: 0, y: 22, scale: 0.985 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.85, clearProps: "transform,opacity" },
+            0.16
+          );
+        }
+        return;
+      }
+
+      const from = previous.current;
       const going = services.indexOf(active) - services.indexOf(from);
       const dir = (rtl ? -1 : 1) * (going === 0 ? 1 : Math.sign(going));
 
       panes.forEach((pane, i) => {
         if (!pane) return;
-        const children = Array.from(pane.children) as HTMLElement[];
-        gsap.killTweensOf([pane, ...children]);
+        const items = pane.querySelectorAll<HTMLElement>("[data-hero-stagger]");
+        gsap.killTweensOf([pane, ...Array.from(items)]);
         const on = services[i] === active;
+
         if (from === active || reduced) {
           gsap.set(pane, { autoAlpha: on ? 1 : 0, y: 0 });
-          gsap.set(children, { clearProps: "transform,opacity,filter" });
+          gsap.set(items, { clearProps: "transform,opacity" });
           return;
         }
+
         if (on) {
           gsap.set(pane, { autoAlpha: 1, y: 0 });
           gsap.fromTo(
-            children,
-            { opacity: 0, y: 18 * dir, filter: "blur(3px)" },
+            items,
+            { opacity: 0, y: 16 * dir },
             {
               opacity: 1,
               y: 0,
-              filter: "blur(0px)",
-              duration: 0.62,
+              duration: 0.56,
               stagger: 0.055,
               ease: "power4.out",
-              delay: 0.09,
-              clearProps: "filter"
+              delay: 0.08,
+              clearProps: "transform,opacity"
             }
           );
         } else if (services[i] === from) {
+          gsap.set(items, { clearProps: "transform,opacity" });
           gsap.to(pane, { autoAlpha: 0, y: -12 * dir, duration: 0.22, ease: "power2.in" });
         } else {
           gsap.set(pane, { autoAlpha: 0, y: 0 });
+          gsap.set(items, { clearProps: "transform,opacity" });
         }
       });
+
       previous.current = active;
     },
-    { scope: stageRef, dependencies: [active, rtl] }
+    { scope: stageRef, dependencies: [active, rtl], revertOnUpdate: false }
   );
 
   return (
@@ -208,24 +217,26 @@ export function CompanyHero() {
                   aria-hidden={active !== service}
                   inert={active !== service ? true : undefined}
                 >
-                  <h1>
+                  <h1 data-hero-stagger="">
                     {t(`${service}.lead`)} <em>{t(`${service}.accent`)}</em>
                   </h1>
-                  <p>{t(`${service}.line`)}</p>
+                  <p data-hero-stagger="">{t(`${service}.line`)}</p>
                   {service === "analysis" ? (
-                    <>
+                    <div className="company-pane__action" data-hero-stagger="">
                       <HeroScanSequence simpleEntry />
                       <Link className="company-report" prefetch={false} href="/analysis#sample-report">
                         {t("analysis.report")}
                       </Link>
-                    </>
+                    </div>
                   ) : (
-                    <a
-                      className="company-action"
-                      href={`mailto:team@sailtru.com?subject=${encodeURIComponent(t(`${service}.subject`))}&body=${encodeURIComponent(t(`${service}.brief`))}`}
-                    >
-                      {t(`${service}.cta`)}
-                    </a>
+                    <div className="company-pane__action" data-hero-stagger="">
+                      <a
+                        className="company-action"
+                        href={`mailto:team@sailtru.com?subject=${encodeURIComponent(t(`${service}.subject`))}&body=${encodeURIComponent(t(`${service}.brief`))}`}
+                      >
+                        {t(`${service}.cta`)}
+                      </a>
+                    </div>
                   )}
                 </div>
               ))}
