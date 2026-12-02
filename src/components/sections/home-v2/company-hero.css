@@ -7,7 +7,7 @@
 
 .company-shell {
   position: relative;
-  width: min(88%, 83rem);
+  width: min(92%, 86rem);
   margin-inline: auto;
   min-height: 100svh;
   display: flex;
@@ -20,11 +20,11 @@
   --paper: #f4efe6;
   flex: 1;
   display: grid;
-  grid-template-columns: 1.05fr 1.05fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
   grid-template-rows: auto;
-  align-content: start;
-  align-items: start;
-  column-gap: 3.5%;
+  align-content: center;
+  align-items: center;
+  column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
   row-gap: 0;
   padding-block: 1.5rem 4.5rem;
   transition: --tone 0.5s ease;
@@ -90,7 +90,7 @@
   flex-direction: column;
   gap: clamp(0.95rem, 2.2vh, 1.5rem);
   min-width: 0;
-  align-self: start;
+  align-self: center;
 }
 
 .company-copy {
@@ -178,12 +178,12 @@
 .service-preview {
   grid-column: 2;
   grid-row: 1;
-  align-self: start;
+  align-self: center;
   position: relative;
   min-width: 0;
-  width: 112%;
+  width: 100%;
   margin: 0;
-  padding: 0.75rem 0.4rem 1.25rem 0;
+  padding: 0;
   overflow: visible;
   isolation: isolate;
   color: #10182e;
@@ -193,13 +193,13 @@
 }
 
 :dir(rtl) .service-preview {
-  width: 112%;
-  padding: 0.75rem 0 1.25rem 0.4rem;
+  width: 100%;
+  padding: 0;
 }
 
 .preview-bloom {
   position: absolute;
-  inset: 5% -2% 2% 2%;
+  inset: 4% -2% 2% -2%;
   border-radius: 46%;
   background: radial-gradient(circle, rgb(170 220 255 / 0.36), transparent 70%);
   pointer-events: none;
@@ -290,17 +290,17 @@
   .company-stage {
     min-height: min(43rem, 85svh);
     align-content: center;
-    align-items: start;
-    padding-block: 0 4.75rem;
+    align-items: center;
+    padding-block: 1rem 4.75rem;
   }
 
   .company-entry {
-    align-self: start;
-    padding-top: 0.75rem;
+    align-self: center;
+    padding-top: 0;
   }
 
   .service-preview {
-    align-self: start;
+    align-self: center;
   }
 
   /* Cobalt scroll entrance: keep the masked hero cheap to repaint. */
