@@ -54,13 +54,13 @@ export function VisibilityWorkspace() {
   const rival = tr("Comp", "מתחרה");
   const labels = [`${rival} A`, `${rival} B`, your, `${rival} C`];
   const tabs = he
-    ? ["סקירה", "תשובות AI", "חיפוש Google", "מתחרים"]
-    : ["Overview", "AI answers", "Google search", "Competitors"];
+    ? ["סקירה", "מנועי תשובות", "חיפוש בגוגל", "מתחרים"]
+    : ["Overview", "Answer Engines", "Google Search", "Competitors"];
   const metric = [
-    tr("Overall visibility", "נראות כוללת"),
-    tr("Mention rate", "שיעור אזכורים"),
-    tr("Search visibility", "נראות בחיפוש"),
-    tr("Share of answers", "נתח תשובות"),
+    tr("Visibility Score", "ציון נראות"),
+    tr("Mention Rate", "שיעור אזכורים"),
+    tr("Google Visibility", "נראות בגוגל"),
+    tr("Share of Voice", "נתח נוכחות"),
   ][tab];
 
   const rows: { question: string; provider: string; brand: BrandKey; missing: boolean; answer: string; action: string; sourcePath: string }[] = he
@@ -71,7 +71,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "Perplexity" ? "perplexity" : "chatgpt",
           missing: true,
           answer: "ומתחרה B מפרסמים תוצאות של לקוחות שאפשר להשוות.",
-          action: "הוסיפו תוצאה מדידה לעמוד ההשוואה.",
+          action: "הוסיפו תוצאה מדידה לעמוד ההשוואה כדי לזכות בציטוט.",
           sourcePath: "תוצאות לקוחות",
         },
         {
@@ -80,7 +80,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "ChatGPT" ? "chatgpt" : "perplexity",
           missing: false,
           answer: "מוזכרת לצד החלופות בזכות עמוד ההשוואה שלה.",
-          action: "עדכנו את ההשוואה כאשר ההצעה משתנה.",
+          action: "עדכנו את עמוד ההשוואה כשההצעה מתעדכנת כדי למנוע שחיקת ציטוטים.",
           sourcePath: "השוואה",
         },
         {
@@ -89,7 +89,7 @@ export function VisibilityWorkspace() {
           brand: model === "ChatGPT" ? "chatgpt" : model === "Perplexity" ? "perplexity" : "google",
           missing: false,
           answer: "מציגה תוצאות מדידות בסיפור לקוח.",
-          action: "קשרו לסיפור הלקוח מעמוד השירות.",
+          action: "קשרו לסיפור הלקוח מעמוד השירות כדי לחזק סמכות מקור.",
           sourcePath: "תוצאות לקוחות",
         },
       ]
@@ -100,7 +100,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "Perplexity" ? "perplexity" : "chatgpt",
           missing: true,
           answer: "and Comp B publish customer results that buyers can compare.",
-          action: "Add a quantified customer result to your comparison page.",
+          action: "Add a quantified customer result to your comparison page to win the citation.",
           sourcePath: "Customer results",
         },
         {
@@ -109,7 +109,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "ChatGPT" ? "chatgpt" : "perplexity",
           missing: false,
           answer: "appears alongside the alternatives through its comparison page.",
-          action: "Update the comparison when your offer changes.",
+          action: "Refresh the comparison page when offers change to prevent citation decay.",
           sourcePath: "Comparison",
         },
         {
@@ -118,7 +118,7 @@ export function VisibilityWorkspace() {
           brand: model === "ChatGPT" ? "chatgpt" : model === "Perplexity" ? "perplexity" : "google",
           missing: false,
           answer: "publishes measurable outcomes in a customer case study.",
-          action: "Link the case study from your service page.",
+          action: "Link the case study from your service page to strengthen source authority.",
           sourcePath: "Customer results",
         },
       ];
@@ -144,19 +144,19 @@ export function VisibilityWorkspace() {
   return (
     <WorkspaceShell
       activeRail="analysis"
-      moduleLabel={tr("Website Analysis", "ניתוח אתרים")}
-      title={tr("AI visibility", "נראות ב-AI")}
-      ariaLabel={tr("Sample visibility workspace", "סביבת נראות לדוגמה")}
+      moduleLabel={tr("AI Visibility & AEO", "נראות AI ו-AEO")}
+      title={tr("AI Visibility", "נראות ב-AI")}
+      ariaLabel={tr("Sample AI visibility and AEO workspace", "סביבת נראות AI ו-AEO לדוגמה")}
       statusLabel={tr("Live tracking", "מעקב פעיל")}
       headerActions={
         <>
           <span className="sw-select-wrap">
             <select
-              aria-label={tr("Model", "מודל")}
+              aria-label={tr("Answer Engine", "מנוע תשובות")}
               value={model}
               onChange={(e) => setModel(e.target.value as typeof model)}
             >
-              <option value="All">{tr("All models", "כל המודלים")}</option>
+              <option value="All">{tr("All engines", "כל המנועים")}</option>
               <option value="ChatGPT">ChatGPT</option>
               <option value="Gemini">Gemini</option>
               <option value="Perplexity">Perplexity</option>
@@ -181,7 +181,7 @@ export function VisibilityWorkspace() {
       }
     >
       <div className="sw-tools">
-        <nav aria-label={tr("Analysis views", "תצוגות ניתוח")}>
+        <nav aria-label={tr("AEO views", "תצוגות AEO")}>
           {tabs.map((name, i) => (
             <button key={name} type="button" onClick={() => setTab(i)} aria-pressed={tab === i}>
               {name}
@@ -311,19 +311,19 @@ export function VisibilityWorkspace() {
               {date(current)} · {your}
             </small>
             <b>
-              {series[2][current]} {tr("of 100", "מתוך 100")} {tab === 2 ? tr("searches", "חיפושים") : tr("answers", "תשובות")}
+              {series[2][current]} {tr("of 100", "מתוך 100")} {tab === 2 ? tr("searches", "חיפושים") : tr("prompts", "פרומפטים")}
             </b>
-            <em>{tr("Inspect evidence", "לראיות")} →</em>
+            <em>{tr("Inspect citations", "לציטוטים")} →</em>
           </button>
         </div>
 
         <footer className="sw-card-foot">
           <span>
             <BrandMark name="google" size={12} />
-            {tr("Top model", "מודל מוביל")}: <b>Gemini ({series[2][last] + 3}%)</b>
+            {tr("Top engine", "מנוע מוביל")}: <b>Gemini ({series[2][last] + 3}%)</b>
           </span>
           <span>
-            {tr("Prompts tracked", "שאילתות במעקב")}: <b>120</b>
+            {tr("Tracked prompts", "פרומפטים במעקב")}: <b>120</b>
           </span>
           <span>
             {tr("New citations", "ציטוטים חדשים")}: <b>+{week ? 4 : 14}</b>
@@ -333,14 +333,14 @@ export function VisibilityWorkspace() {
 
       <section className="sw-evidence">
         <header>
-          <strong>{tr("Answers behind this point", "התשובות מאחורי הנקודה")}</strong>
+          <strong>{tr("Prompt & citation evidence", "ראיות מפרומפטים וציטוטים")}</strong>
           <span className="sw-evidence__pill">{date(current)}</span>
         </header>
         <div className="sw-split">
           <div className="sw-list">
             <div className="sw-columns">
-              <b>{tr("Buyer question", "שאלת לקוח")}</b>
-              <b>{tr("Provider", "ספק")}</b>
+              <b>{tr("Tracked prompt", "פרומפט במעקב")}</b>
+              <b>{tr("Answer Engine", "מנוע תשובות")}</b>
               <b>{tr("Status", "מצב")}</b>
             </div>
             {rows.map((item, i) => (
@@ -351,7 +351,7 @@ export function VisibilityWorkspace() {
                   {item.provider}
                 </span>
                 <small className={`sw-badge ${item.missing ? "sw-badge--warn" : "sw-badge--ok"}`}>
-                  {item.missing ? tr("Absent", "חסר") : tr("Mentioned", "הוזכר")}
+                  {item.missing ? tr("Not cited", "לא צוטט") : tr("Cited", "צוטט")}
                 </small>
               </button>
             ))}
@@ -359,7 +359,7 @@ export function VisibilityWorkspace() {
           <article className="sw-proof" key={`${row}-${model}`}>
             <span className="sw-proof__eyebrow">
               <BrandMark name={activeRow.brand} size={13} />
-              {tr("Sample answer", "תשובה לדוגמה")} · {activeRow.provider}
+              {tr("Sample response", "תשובה לדוגמה")} · {activeRow.provider}
             </span>
             <blockquote>
               “<mark>{activeRow.missing ? labels[0] : your}</mark> {activeRow.answer}” <sup>[1]</sup>
@@ -374,7 +374,7 @@ export function VisibilityWorkspace() {
             <footer className="sw-action-bar">
               <span className="sw-action-bar__tag">
                 <SparkleIcon className="sw-ico-xs" />
-                {tr("Next action", "הצעד הבא")}
+                {tr("Prioritized action", "פעולה מומלצת")}
               </span>
               <span className="sw-action-bar__text">{activeRow.action}</span>
             </footer>

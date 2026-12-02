@@ -158,7 +158,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       watch: {
         key: "watch",
         tab: "מעקב מתחרים",
-        source: "אתרים + AI",
+        source: "אתרים + AEO",
         destination: "Slack",
         confidence: "91%",
         sourcesLabel: "11 מקורות נבדקו",
@@ -167,9 +167,9 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         monogram: "W14",
         draftTitle: "שלושה שינויים שכדאי להגיב אליהם",
         draftSub: "בריף שבועי ל־Slack",
-        draftBody: "מתחרה השיק עמוד משרדים, קיבל שני אזכורי AI ושינה מיצוב. צורפה תגובה מוצעת לעמוד השירות.",
+        draftBody: "מתחרה השיק עמוד משרדים, זכה בשני ציטוטים במנועי תשובות ושינה מיצוב. צורפה תגובה מוצעת לעמוד השירות.",
         fieldOneLabel: "שינוי עיקרי",
-        fieldOneValue: "עמוד משרדים +2 אזכורים",
+        fieldOneValue: "עמוד משרדים · +2 ציטוטים",
         fieldTwoLabel: "המלצה לצוות",
         fieldTwoValue: "עדכון עמוד השוואה",
         fieldTwoFlagged: false,
@@ -178,8 +178,8 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         agents: [
           {
             name: "סוכן ניטור",
-            role: "עוקב אחרי אתרי מתחרים, קמפיינים ותשובות AI.",
-            reads: "אתרים + AI",
+            role: "עוקב אחרי אתרי מתחרים, קמפיינים ומנועי תשובות.",
+            reads: "אתרים + AEO",
             writes: "יומן שינויים",
             duration: "2.1 שנ׳",
             tool: "Monitors",
@@ -233,7 +233,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       agents: [
         {
           name: "Research agent",
-          role: "Matches the enquiry to the company site, team size and location.",
+          role: "Matches the inbound lead to the company site, team size, and location.",
           reads: "Form + Site",
           writes: "Company brief",
           duration: "1.4s",
@@ -251,7 +251,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         },
         {
           name: "Handoff agent",
-          role: "Drafts the HubSpot deal record and follow-up for sales review.",
+          role: "Stages the HubSpot deal record and follow-up for sales review.",
           reads: "Qualified lead",
           writes: "HubSpot draft",
           duration: "Pending",
@@ -292,8 +292,8 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         },
         {
           name: "Knowledge agent",
-          role: "Searches approved policies, product docs and past resolutions.",
-          reads: "Approved docs",
+          role: "Searches approved company context, product docs, and past resolutions.",
+          reads: "Brand context",
           writes: "4 citations",
           duration: "1.1s",
           tool: "Docs",
@@ -301,7 +301,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         },
         {
           name: "Escalation agent",
-          role: "Drafts the cited reply and highlights any unresolved edge case.",
+          role: "Stages the cited reply and flags any unresolved edge case.",
           reads: "Citations",
           writes: "Zendesk draft",
           duration: "Pending",
@@ -313,7 +313,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
     watch: {
       key: "watch",
       tab: "Competitor watch",
-      source: "Web + AI",
+      source: "Web + AEO",
       destination: "Slack",
       confidence: "91%",
       sourcesLabel: "11 sources checked",
@@ -322,7 +322,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       monogram: "W14",
       draftTitle: "Three changes worth acting on",
       draftSub: "Weekly summary for Slack",
-      draftBody: "A rival launched an office-design page, gained two AI mentions and shifted positioning. Suggested response included.",
+      draftBody: "A rival launched an office-design page, gained two Answer Engine citations, and shifted positioning. Suggested response included.",
       fieldOneLabel: "Top shift",
       fieldOneValue: "New office page · +2 cites",
       fieldTwoLabel: "Recommended move",
@@ -333,8 +333,8 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
       agents: [
         {
           name: "Monitor agent",
-          role: "Tracks chosen rivals across websites, campaigns and AI answers.",
-          reads: "Web + AI",
+          role: "Tracks chosen rivals across websites, campaigns, and Answer Engines.",
+          reads: "Web + AEO",
           writes: "Change log",
           duration: "2.1s",
           tool: "Monitors",
@@ -351,7 +351,7 @@ function getWorkflows(he: boolean): Record<WorkflowKey, WorkflowSpec> {
         },
         {
           name: "Brief agent",
-          role: "Explains the impact and drafts a weekly Slack brief with actions.",
+          role: "Explains the impact and stages a weekly Slack brief with prioritized actions.",
           reads: "3 findings",
           writes: "Slack brief",
           duration: "Pending",
@@ -430,10 +430,10 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
   return (
     <WorkspaceShell
       activeRail="solutions"
-      moduleLabel={tr("Custom AI", "פתרונות AI")}
+      moduleLabel={tr("Custom AI", "Custom AI")}
       title={tr("Agent workflows", "תהליכי סוכנים")}
-      ariaLabel={tr("Sample custom AI workspace", "סביבת פתרונות AI לדוגמה")}
-      statusLabel={tr("Supervised", "מפוקח")}
+      ariaLabel={tr("Sample Custom AI workspace", "סביבת Custom AI לדוגמה")}
+      statusLabel={tr("Approval gate on", "שער אישור פעיל")}
       headerActions={
         <button
           type="button"

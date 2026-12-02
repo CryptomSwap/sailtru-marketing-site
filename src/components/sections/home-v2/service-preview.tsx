@@ -68,7 +68,7 @@ export function ServicePreview({ service, pauseMotion = false }: { service: Serv
             <i />
             <i />
             <i />
-            <span>Sailtru</span>
+            <span>SailTru</span>
             <b>{serviceUrls[service]}</b>
           </div>
           <div ref={viewport} className="preview-viewport product-viewport">

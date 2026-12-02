@@ -11,7 +11,7 @@ export function TerritoryChapters() {
     <section id="territories" className="sp-section">
       <div className="sp-shell">
         <header className="sp-intro">
-          <p className="sp-eyebrow">Territories</p>
+          <p className="sp-eyebrow">{t("eyebrow")}</p>
           <h2 className="sp-heading">{t("title")}</h2>
           <p className="sp-lede">{t("lede")}</p>
         </header>

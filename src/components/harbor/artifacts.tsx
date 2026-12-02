@@ -162,7 +162,7 @@ function BrowserBar({
         {mode === "evidence" ? (
           <span className="hx-browser__audit-pill" aria-hidden="true">
             <i />
-            {tr("Audit", "ניתוח")}
+            {tr("AEO Audit", "ביקורת AEO")}
           </span>
         ) : null}
       </div>
@@ -179,7 +179,7 @@ function BrowserBar({
               <>
                 <span className="hx-audit-chip is-ok" dir="ltr">LCP 1.1s</span>
                 <span className="hx-audit-chip is-ok">
-                  {tr("B2B Schema ✓", "סכמת B2B ✓")}
+                  {tr("AEO Schema ✓", "סכמת AEO ✓")}
                 </span>
               </>
             ) : (
@@ -403,8 +403,8 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
   const issueTabs: { id: "all" | "speed" | "lead" | "ai" | "proof"; label: string }[] = [
     { id: "all", label: tr("All 4 leaks", "כל 4 הדליפות") },
     { id: "speed", label: tr("4.2s Speed", "מהירות 4.2s") },
-    { id: "lead", label: tr("Dead-end flow", "חסימת פנייה") },
-    { id: "ai", label: tr("AI Schema", "סכמת AI") },
+    { id: "lead", label: tr("Dead-end flow", "חסימת המרה") },
+    { id: "ai", label: tr("AEO Schema", "סכמת AEO") },
     { id: "proof", label: tr("0 Proof", "0 הוכחות") },
   ];
 
@@ -482,7 +482,7 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
                 <ProviderMark id="chatgpt" size={13} />
                 <ProviderMark id="google" size={13} />
               </span>
-              <span className="hx-pop3d__code" dir="ltr">03 · SCHEMA</span>
+              <span className="hx-pop3d__code" dir="ltr">03 · AEO SCHEMA</span>
             </div>
             <div className="hx-pop3d__diff" dir="ltr">
               <span className="is-bad">Residential</span>
@@ -490,7 +490,7 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
               <span className="is-miss">B2B Office</span>
             </div>
             <p className="hx-pop3d__text">
-              {tr("AI assistants recommend 2 rivals for commercial jobs.", "עוזרי AI ממליצים על 2 מתחרים לפרויקטי משרדים.")}
+              {tr("Answer Engines cite 2 rivals for commercial projects.", "מנועי התשובות מצטטים 2 מתחרים לפרויקטי משרדים.")}
             </p>
           </div>
         </div>
@@ -592,14 +592,14 @@ export function SampleReport() {
 
   const scorecard = he
     ? [
-        { area: "חוויית אתר", status: "פער ב־CTA", tone: "warn", code: "F01" },
-        { area: "נראות ב־AI", status: "סיווג חלקי", tone: "warn", code: "F02" },
+        { area: "מסלול המרה", status: "CTA רק בתחתית", tone: "warn", code: "F01" },
+        { area: "נראות AI (AEO)", status: "סיווג שגוי", tone: "warn", code: "F02" },
         { area: "מתחרים", status: "תהליך חסר", tone: "muted", code: "F03" },
         { area: "בהירות הצעה", status: "4 עמודים נסרקו", tone: "ok", code: "✓" },
       ]
     : [
-        { area: "Website UX", status: "Footer-only CTA", tone: "warn", code: "F01" },
-        { area: "AI Visibility", status: "Residential-only", tone: "warn", code: "F02" },
+        { area: "Conversion UX", status: "Footer-only CTA", tone: "warn", code: "F01" },
+        { area: "AI Visibility (AEO)", status: "Inaccurate framing", tone: "warn", code: "F02" },
         { area: "Competitors", status: "No process shown", tone: "muted", code: "F03" },
         { area: "Offer Clarity", status: "4 pages audited", tone: "ok", code: "✓" },
       ];
@@ -614,9 +614,9 @@ export function SampleReport() {
             <rect x="2.2" y="5.4" width="7.6" height="5.2" rx="1.2" />
             <path d="M4 5.4V3.8a2 2 0 0 1 4 0v1.6" />
           </svg>
-          app.sailtru.com/report/example-studio
+          app.sailtru.com/aeo-audit/example-studio
         </span>
-        <span className="rw-chrome__tag">{tr("Live audit view", "תצוגת דוח חיה")}</span>
+        <span className="rw-chrome__tag">{tr("Live AEO audit", "תצוגת ביקורת חיה")}</span>
       </div>
 
       {/* Unified top workspace bar */}
@@ -632,7 +632,7 @@ export function SampleReport() {
         </div>
         <div className="rw-toolbar__meta">
           <span className="rw-scope-line" aria-hidden="true">
-            {tr("4 pages · 3 AI engines · 3 rivals", "4 עמודים · 3 מנועי AI · 3 מתחרים")}
+            {tr("4 pages · 3 Answer Engines · 3 rivals", "4 עמודים · 3 מנועי תשובות · 3 מתחרים")}
           </span>
           <span className="rw-target-pill" dir="ltr">examplestudio.com</span>
           <span className="rw-sample">
@@ -736,7 +736,7 @@ export function SampleReport() {
                 <div className="rw-split-pane rw-split-pane--after">
                   <div className="rw-split-head">
                     <span className="rw-caption">{s("proposed")}</span>
-                    <span className="rw-comp-tag rw-comp-tag--after">{tr("Recommended fix", "שיפור מוצע")}</span>
+                    <span className="rw-comp-tag rw-comp-tag--after">{tr("Recommended action", "פעולה מומלצת")}</span>
                   </div>
                   <div className="rw-site-shot is-improved">
                     <div className="rw-site-shot__photo">
@@ -750,9 +750,9 @@ export function SampleReport() {
                         <i /><i className="short" />
                       </div>
                       <div className="rw-site-shot__cta-card">
-                        <strong>{tr("Project enquiry", "פנייה לפרויקט")}</strong>
+                        <strong>{tr("Project scoping", "אפיון פרויקט")}</strong>
                         <span className="rw-site-shot__btn">
-                          {tr("Ask about office design →", "דברו איתנו על עיצוב משרד ←")}
+                          {tr("Book a 15-min scoping call →", "תאמו שיחת אפיון ←")}
                         </span>
                       </div>
                     </div>
@@ -768,14 +768,14 @@ export function SampleReport() {
             {selected === 1 && (
               <div className="rw-ai-stage" aria-hidden="true">
                 <div className="rw-ai-prompt">
-                  <span className="rw-ai-prompt__tag">{tr("Test prompt", "שאילתת בדיקה")}</span>
+                  <span className="rw-ai-prompt__tag">{tr("Tracked prompt", "פרומפט במעקב")}</span>
                   <p>“{tr("Who are the best office interior designers in the city?", "מי מעצבי הפנים המומלצים ביותר למשרדים בעיר?")}”</p>
                 </div>
                 <div className="rw-ai-table">
                   {[
-                    { id: "chatgpt" as const, name: "ChatGPT", quote: tr("“Example Studio focuses on residential homes.”", "״Example Studio מתמקד בעיצוב מגורים בלבד.״"), status: tr("Misclassified", "סיווג שגוי") },
-                    { id: "perplexity" as const, name: "Perplexity", quote: tr("Lists Northfield Studio & Harbor & Pine for offices.", "מציג את Northfield ו־Harbor & Pine למשרדים."), status: tr("Rivals cited", "מתחרים מצוטטים") },
-                    { id: "google" as const, name: "Google AI", quote: tr("Commercial office portfolio not surfaced in summary.", "תחום המשרדים לא מופיע בתמצית ה־AI."), status: tr("Not mentioned", "לא מוזכר") },
+                    { id: "chatgpt" as const, name: "ChatGPT", quote: tr("“Example Studio focuses on residential homes.”", "״Example Studio מתמקד בעיצוב מגורים בלבד.״"), status: tr("Inaccurate claim", "טענה שגויה") },
+                    { id: "perplexity" as const, name: "Perplexity", quote: tr("Cites Northfield Studio & Harbor & Pine for offices.", "מצטט את Northfield ו־Harbor & Pine למשרדים."), status: tr("Rivals cited", "מתחרים צוטטו") },
+                    { id: "google" as const, name: "Google AI Overviews", quote: tr("Commercial office portfolio not cited in overview.", "תיק פרויקטי המשרדים לא צוטט בסקירת ה-AI."), status: tr("Not cited", "לא צוטט") },
                   ].map((engine) => (
                     <div key={engine.id} className="rw-ai-table__row">
                       <span className="rw-ai-table__engine">
@@ -788,7 +788,7 @@ export function SampleReport() {
                   ))}
                 </div>
                 <div className="rw-ai-target">
-                  <span className="rw-comp-tag rw-comp-tag--after">{tr("Target positioning", "מיצוב מטרה")}</span>
+                  <span className="rw-comp-tag rw-comp-tag--after">{tr("Target AEO framing", "מיצוב AEO רצוי")}</span>
                   <p>{preview.after} — {preview.note}</p>
                 </div>
               </div>

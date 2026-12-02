@@ -7,6 +7,8 @@ export function OrganizationJsonLd() {
         "@context": "https://schema.org",
         "@type": "Organization",
         name: "SailTru",
+        description:
+          "AI Visibility and Answer Engine Optimization (AEO), supervised Custom AI agent workflows, and SailTru Studio creative campaigns.",
         url: "https://sailtru.com",
         logo: "https://sailtru.com/images/sailtrue-wordmark.png",
         email: "team@sailtru.com",

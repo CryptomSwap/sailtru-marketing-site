@@ -18,30 +18,30 @@ export function ManifestoBand() {
 
   const pillars = he
     ? [
-        { num: "01", head: "די לנחש מה שבור.", body: "מאתרים את הדליפה המדויקת ומתקנים אותה לפני שהמתחרים שמים לב." },
-        { num: "02", head: "קחו בעלות על הנראות ב־AI.", body: "אל תיתנו לעמודים מיושנים להחליט איך ChatGPT, Perplexity ו־Google מתארים אתכם." },
-        { num: "03", head: "בונים, לא נתקעים במצגות.", body: "דוח PDF לא מזיז מחט — עמודים חדים, אוטומציות ומערכות AI חיות כן." },
+        { num: "01", head: "די לנחש מה שבור.", body: "מאתרים את פערי הציטוטים ודליפות ההמרה ומתקנים אותם לפני שהמתחרים זזים." },
+        { num: "02", head: "קחו בעלות על ה-AEO שלכם.", body: "אל תיתנו לעמודים מיושנים להכתיב איך ChatGPT, Perplexity ו-Google מדרגים אתכם." },
+        { num: "03", head: "בונים, לא נתקעים במצגות.", body: "דוח סטטי לא מזיז מחט — עמודים חדים, צוותי סוכנים ומערכות AI חיות כן." },
       ]
     : [
-        { num: "01", head: "Stop guessing what’s broken.", body: "Find the exact leak in your customer journey and fix it before rivals even look." },
-        { num: "02", head: "Own how AI describes you.", body: "Don’t let outdated pages decide whether ChatGPT, Perplexity, and Google recommend you." },
-        { num: "03", head: "Ship, don’t stall.", body: "A static slide deck changes nothing—live pages, automations, and AI systems compound." },
+        { num: "01", head: "Stop guessing what’s broken.", body: "Pinpoint the exact citation gaps and conversion leaks—and fix them before rivals react." },
+        { num: "02", head: "Own how Answer Engines rank you.", body: "Don’t let outdated pages decide whether ChatGPT, Perplexity, and Google cite you." },
+        { num: "03", head: "Ship, don’t stall.", body: "A static slide deck changes nothing—shipped pages, agent workflows, and live systems compound." },
       ];
 
   const ticker = he
     ? [
         "תהיו אקטיביים",
-        "תשאירו את הפסיביים מאחור",
+        "לנצח במנועי התשובות",
         "אל תחכו לרוח",
-        "הופכים תובנות למערכות שעובדות",
+        "הופכים AEO למערכות שעובדות",
         "שולטים בנראות ב־AI",
       ]
     : [
         "Be active",
-        "Leave the passives behind",
+        "Win Answer Engines",
         "Stop waiting for the wind",
-        "Turn signals into shipped systems",
-        "Own your AI visibility",
+        "Turn AEO insights into shipped systems",
+        "Own your AI Visibility",
       ];
 
   return (
@@ -64,8 +64,8 @@ export function ManifestoBand() {
         <div className="hb-manifesto__grid">
           <p className="hb-manifesto__lede">
             {tr(
-              "Most businesses sit dead in the water—hoping their website converts, hoping AI assistants recommend them, hoping leads follow up. Waiting isn’t a strategy.",
-              "רוב העסקים עומדים במקום — מקווים שהאתר ימיר, מקווים שעוזרי ה־AI ימליצו עליהם, מקווים שלקוחות יחזרו מעצמם. לחכות זו לא אסטרטגיה."
+              "Most companies sit dead in the water—hoping their site converts, hoping Answer Engines cite them, hoping inbound leads get followed up. Waiting isn’t a strategy.",
+              "רוב העסקים עומדים במקום — מקווים שהאתר ימיר, מקווים שמנועי התשובות יצטטו אותם, מקווים שהצוות יספיק לחזור ללידים. לחכות זו לא אסטרטגיה."
             )}
           </p>
 
@@ -185,7 +185,7 @@ function BuildStageArtifact({ index, labels, he }: { index: number; labels: stri
               </div>
             </div>
             <div className="hb-stage-site__form">
-              <strong>{tr("Start your project enquiry", "פנייה לפרויקט חדש")}</strong>
+              <strong>{tr("Scope your office project", "אפיינו את פרויקט המשרד")}</strong>
               <span className="hb-stage-field">{tr("Your name", "שם מלא")}</span>
               <span className="hb-stage-field">{tr("Work email", "מייל בעבודה")}</span>
               <span className="hb-stage-field">{tr("Team size & target move-in", "גודל צוות ולו״ז משוער")}</span>
@@ -219,7 +219,7 @@ function BuildStageArtifact({ index, labels, he }: { index: number; labels: stri
                 <b>{labels[1]}</b>
               </span>
               <div className="hb-sync-payload" dir="ltr">
-                <span>event: <b>enquiry.created</b></span>
+                <span>event: <b>lead.qualified</b></span>
                 <span>company: <b>Northwind Logistics</b></span>
                 <span>scope: <b>Office HQ · 120 staff</b></span>
               </div>
@@ -477,8 +477,8 @@ export function FaqSection() {
           </h2>
           <p className="hb-faq__sub">
             {he
-              ? "תשובות קצרות וישירות על איך האבחון, הפיתוח והמדידה עובדים בפועל."
-              : "Straight answers on how the analysis, delivery, and measurement work in practice."}
+              ? "תשובות קצרות וישירות על איך ביקורת ה-AEO, בניית המערכות ומדידת האימפקט עובדות בפועל."
+              : "Straight answers on how our AEO audits, custom AI delivery, and impact tracking work in practice."}
           </p>
           <Link href="/contact" className="hb-faq__cta">
             {he ? "יש שאלה אחרת? דברו איתנו ↗" : "Have another question? Talk to us ↗"}

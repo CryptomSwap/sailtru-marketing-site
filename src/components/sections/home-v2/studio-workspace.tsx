@@ -171,14 +171,14 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
   const briefSources = he
     ? [
         {
-          title: "סריקת האתר",
+          title: "סריקת AEO ואתר",
           meta: "northline.studio",
           summary: "זוהו שפה אדריכלית רגועה, דגש על אור טבעי והצעת סיור פרטי בעמוד ההשקה.",
           icon: "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-7.5 8h15M10 2.2c2.2 2.2 3.2 5 3.2 7.8s-1 5.6-3.2 7.8c-2.2-2.2-3.2-5-3.2-7.8S7.8 4.4 10 2.2Z",
           swatches: ["#14181f", "#c8a878", "#f4efe6"],
         },
         {
-          title: "העמודים החברתיים",
+          title: "הערוצים החברתיים",
           meta: "@northline",
           summary: "תוכן דמדומים וחשיפות חלל משיגים פי 2.4 שמירות לעומת תמונות פרטים קרובות.",
           icon: "M4 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm6 1.5A2.5 2.5 0 1 0 10 12.5 2.5 2.5 0 0 0 10 7.5Z",
@@ -192,20 +192,20 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
       ]
     : [
         {
-          title: "Website scan",
+          title: "AEO & site scan",
           meta: "northline.studio",
           summary: "Extracted calm architectural tone, natural-light positioning, and the private spring tour offer.",
           icon: "M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-7.5 8h15M10 2.2c2.2 2.2 3.2 5 3.2 7.8s-1 5.6-3.2 7.8c-2.2-2.2-3.2-5-3.2-7.8S7.8 4.4 10 2.2Z",
           swatches: ["#14181f", "#c8a878", "#f4efe6"],
         },
         {
-          title: "Social profiles",
+          title: "Social channels",
           meta: "@northline",
           summary: "Twilight reveals and spatial walkthroughs drive 2.4x higher saves than close-up material shots.",
           icon: "M4 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm6 1.5A2.5 2.5 0 1 0 10 12.5 2.5 2.5 0 0 0 10 7.5Z",
         },
         {
-          title: "Competitor scan",
+          title: "Competitor benchmark",
           meta: "3 rivals analyzed",
           summary: "Rivals lead with specs and floor plans — leaving emotional finished-space storytelling wide open.",
           icon: "M3 15l4-4 3 3 7-8M13 6h4v4",
@@ -218,9 +218,9 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
   return (
     <WorkspaceShell
       activeRail="studio"
-      moduleLabel={tr("Studio", "סטודיו")}
+      moduleLabel="SailTru Studio"
       title={tr("Campaign agent", "סוכן קמפיינים")}
-      ariaLabel={tr("Sample Sailtru Studio workspace", "סביבת סטודיו סיילטרו לדוגמה")}
+      ariaLabel={tr("Sample SailTru Studio workspace", "סביבת SailTru Studio לדוגמה")}
       statusLabel={tr("Agent active", "הסוכן פעיל")}
       headerActions={
         <span className="sw-chip-btn sw-chip-btn--static">
@@ -229,15 +229,15 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
       }
     >
       <div className="sw-tools">
-        <nav aria-label={tr("Studio outputs", "תוצרי סטודיו")}>
+        <nav aria-label={tr("Studio outputs", "תוצרי Studio")}>
           <button type="button" aria-pressed={tab === "video"} onClick={() => setTab("video")}>
             {tr("Video ad", "מודעת וידאו")}
           </button>
           <button type="button" aria-pressed={tab === "plan"} onClick={() => setTab("plan")}>
-            {tr("Social post plan", "תוכנית פוסטים")}
+            {tr("Social content", "תוכן לרשתות")}
           </button>
           <button type="button" aria-pressed={tab === "brief"} onClick={() => setTab("brief")}>
-            {tr("Brand brief", "בריף מותג")}
+            {tr("Brand context", "קונטקסט מותג")}
           </button>
         </nav>
         <div className="sw-tools__right stw-sources-strip" aria-label={tr("Connected sources", "מקורות מחוברים")}>
@@ -330,7 +330,7 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                     </>
                   ) : (
                     <>
-                      <span>{tr("Ready to launch", "מוכן להשקה")}</span>
+                      <span>{tr("Staged for review", "מוכן לאישור")}</span>
                       <button type="button" className="sw-approve-btn" onClick={() => setApprovedAd(true)}>
                         <CheckIcon className="sw-ico-xs" />
                         {tr("Approve ad", "אישור מודעה")}
