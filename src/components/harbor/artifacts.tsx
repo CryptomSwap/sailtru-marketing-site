@@ -435,17 +435,19 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
           data-on={level >= 0}
           aria-hidden="true"
         >
-          <div className="hx-pop3d__head">
-            <span className="hx-pop3d__code" dir="ltr">01 · LCP</span>
-            <span className="hx-pop3d__badge is-warn" dir="ltr">4.2s</span>
+          <div className="hx-pop3d__inner">
+            <div className="hx-pop3d__head">
+              <span className="hx-pop3d__code" dir="ltr">01 · LCP</span>
+              <span className="hx-pop3d__badge is-warn" dir="ltr">4.2s</span>
+            </div>
+            <div className="hx-pop3d__meter">
+              <span className="hx-pop3d__bar" style={{ width: "82%" }} />
+              <i className="hx-pop3d__target" />
+            </div>
+            <p className="hx-pop3d__text">
+              {tr("4.8 MB hero stalls mobile ad clicks before fold.", "באנר 4.8 MB מעכב קליקים ממומנים בנייד.")}
+            </p>
           </div>
-          <div className="hx-pop3d__meter">
-            <span className="hx-pop3d__bar" style={{ width: "82%" }} />
-            <i className="hx-pop3d__target" />
-          </div>
-          <p className="hx-pop3d__text">
-            {tr("4.8 MB hero stalls mobile ad clicks before fold.", "באנר 4.8 MB מעכב קליקים ממומנים בנייד.")}
-          </p>
         </div>
 
         {/* 3D Pop-Up Screen 02: Dead-End Lead Flow (F01) */}
@@ -454,16 +456,18 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
           data-on={level >= 1}
           aria-hidden="true"
         >
-          <div className="hx-pop3d__head">
-            <span className="hx-pop3d__code is-cobalt" dir="ltr">02 · F01</span>
-            <span className="hx-pop3d__badge is-cobalt">{tr("Lead leak", "דליפת לידים")}</span>
+          <div className="hx-pop3d__inner">
+            <div className="hx-pop3d__head">
+              <span className="hx-pop3d__code is-cobalt" dir="ltr">02 · F01</span>
+              <span className="hx-pop3d__badge is-cobalt">{tr("Lead leak", "דליפת לידים")}</span>
+            </div>
+            <p className="hx-pop3d__title">
+              {tr("No instant scoping or booking", "בלי אפיון או תיאום שיחה")}
+            </p>
+            <p className="hx-pop3d__text">
+              {tr("Buyers leave for rivals who show timeline & book in 60s.", "לקוחות עוברים למתחרים עם לו״ז וקביעת שיחה בדקה.")}
+            </p>
           </div>
-          <p className="hx-pop3d__title">
-            {tr("No instant scoping or booking", "בלי אפיון או תיאום שיחה")}
-          </p>
-          <p className="hx-pop3d__text">
-            {tr("Buyers leave for rivals who show timeline & book in 60s.", "לקוחות עוברים למתחרים עם לו״ז וקביעת שיחה בדקה.")}
-          </p>
         </div>
 
         {/* 3D Pop-Up Screen 03: AI Visibility / Schema Mismatch (F02) */}
@@ -472,21 +476,23 @@ export function EvidenceDemo({ sub, inline }: DemoProps) {
           data-on={level >= 2}
           aria-hidden="true"
         >
-          <div className="hx-pop3d__head">
-            <span className="hx-pop3d__icons">
-              <ProviderMark id="chatgpt" size={13} />
-              <ProviderMark id="google" size={13} />
-            </span>
-            <span className="hx-pop3d__code" dir="ltr">03 · SCHEMA</span>
+          <div className="hx-pop3d__inner">
+            <div className="hx-pop3d__head">
+              <span className="hx-pop3d__icons">
+                <ProviderMark id="chatgpt" size={13} />
+                <ProviderMark id="google" size={13} />
+              </span>
+              <span className="hx-pop3d__code" dir="ltr">03 · SCHEMA</span>
+            </div>
+            <div className="hx-pop3d__diff" dir="ltr">
+              <span className="is-bad">Residential</span>
+              <em>≠</em>
+              <span className="is-miss">B2B Office</span>
+            </div>
+            <p className="hx-pop3d__text">
+              {tr("AI assistants recommend 2 rivals for commercial jobs.", "עוזרי AI ממליצים על 2 מתחרים לפרויקטי משרדים.")}
+            </p>
           </div>
-          <div className="hx-pop3d__diff" dir="ltr">
-            <span className="is-bad">Residential</span>
-            <em>≠</em>
-            <span className="is-miss">B2B Office</span>
-          </div>
-          <p className="hx-pop3d__text">
-            {tr("AI assistants recommend 2 rivals for commercial jobs.", "עוזרי AI ממליצים על 2 מתחרים לפרויקטי משרדים.")}
-          </p>
         </div>
       </div>
 

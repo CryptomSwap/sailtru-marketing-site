@@ -7,8 +7,11 @@
 /* Brand logo in harbor header */
 .hh__logo {
   display: block;
-  width: 146px;
+  width: 150px;
   height: auto;
+  max-height: 40px;
+  object-fit: contain;
+  filter: brightness(0);
 }
 
 /* Scroll cues inside the 3D harbor story */
