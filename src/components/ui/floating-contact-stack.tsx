@@ -1,7 +1,9 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { WHATSAPP_URL } from "@/components/ui/whatsapp-cta";
+import { EASE_SILK } from "@/components/ui/motion-primitives";
 import "./floating-contact-stack.css";
 
 const TELEGRAM_URL = "https://t.me/Tom_Iram";
@@ -68,8 +70,13 @@ export function FloatingContactStack() {
 
   return (
     <ul className="floating-contact" aria-label={t("groupLabel")}>
-      {items.map((item) => (
-        <li key={item.id}>
+      {items.map((item, idx) => (
+        <motion.li
+          key={item.id}
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.52, delay: 0.35 + idx * 0.06, ease: EASE_SILK }}
+        >
           <a
             href={item.href}
             target="_blank"
@@ -79,7 +86,7 @@ export function FloatingContactStack() {
           >
             {item.icon}
           </a>
-        </li>
+        </motion.li>
       ))}
     </ul>
   );

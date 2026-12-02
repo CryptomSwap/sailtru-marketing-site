@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { PageHero } from "@/components/sections/site-page/page-hero";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion-primitives";
 import "@/components/sections/site-page/site-page.css";
 
 export function TestimonialsPageSection() {
@@ -15,26 +16,26 @@ export function TestimonialsPageSection() {
       <div className="sp-below">
         <section className="sp-section">
           <div className="sp-shell sp-shell--narrow">
-            <div className="sp-blocks">
+            <StaggerGroup className="sp-blocks" stagger={0.11} delayChildren={0.04}>
               {items.map((item) => (
-                <blockquote key={item.attribution} className="sp-quote">
+                <StaggerItem key={item.attribution} as="blockquote" className="sp-quote">
                   <p>&ldquo;{item.quote}&rdquo;</p>
                   <cite>{item.attribution}</cite>
-                </blockquote>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         </section>
 
         <section className="sp-section sp-close">
           <div className="sp-shell sp-shell--narrow">
-            <div className="sp-close__panel">
+            <Reveal className="sp-close__panel" y={22} scale={0.99} duration={0.76}>
               <div className="sp-close__actions">
                 <Link href="/contact" className="sp-btn">
                   {t("cta")}
                 </Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </div>

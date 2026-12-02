@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
+import { EASE_SILK, SPRING_INDICATOR } from "@/components/ui/motion-primitives";
 import { WorkspaceShell } from "./workspace-shell";
 import {
   CheckIcon,
@@ -230,15 +232,25 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
     >
       <div className="sw-tools">
         <nav aria-label={tr("Studio outputs", "תוצרי Studio")}>
-          <button type="button" aria-pressed={tab === "video"} onClick={() => setTab("video")}>
-            {tr("Video ad", "מודעת וידאו")}
-          </button>
-          <button type="button" aria-pressed={tab === "plan"} onClick={() => setTab("plan")}>
-            {tr("Social content", "תוכן לרשתות")}
-          </button>
-          <button type="button" aria-pressed={tab === "brief"} onClick={() => setTab("brief")}>
-            {tr("Brand context", "קונטקסט מותג")}
-          </button>
+          {(
+            [
+              ["video", tr("Video ad", "מודעת וידאו")],
+              ["plan", tr("Social content", "תוכן לרשתות")],
+              ["brief", tr("Brand context", "קונטקסט מותג")],
+            ] as const
+          ).map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}>
+              {label}
+              {tab === id ? (
+                <motion.span
+                  layoutId="stu-tab-indicator"
+                  className="sw-tools__tab-indicator"
+                  transition={SPRING_INDICATOR}
+                  aria-hidden="true"
+                />
+              ) : null}
+            </button>
+          ))}
         </nav>
         <div className="sw-tools__right stw-sources-strip" aria-label={tr("Connected sources", "מקורות מחוברים")}>
           <span className="stw-source-pill">
@@ -362,25 +374,34 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
                   </button>
                 ))}
               </div>
-              <article className="sw-proof" key={beat}>
-                <span className="sw-proof__eyebrow">
-                  <SparkleIcon className="sw-ico-xs" />
-                  {tr("Why the agent chose this", "למה הסוכן בחר בכך")} · {activeBeat.time}
-                </span>
-                <blockquote>{activeBeat.title}</blockquote>
-                <p className="sw-proof__desc">{activeBeat.reason}</p>
-                <div className="sw-source">
-                  <LinkIcon className="sw-ico-xs" />
-                  <span>{activeBeat.source}</span>
-                </div>
-                <footer className="sw-action-bar">
-                  <span className="sw-action-bar__tag">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.article
+                  className="sw-proof"
+                  key={beat}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.24, ease: EASE_SILK }}
+                >
+                  <span className="sw-proof__eyebrow">
                     <SparkleIcon className="sw-ico-xs" />
-                    {tr("Creative note", "הערת קריאייטיב")}
+                    {tr("Why the agent chose this", "למה הסוכן בחר בכך")} · {activeBeat.time}
                   </span>
-                  <span className="sw-action-bar__text">{activeBeat.next}</span>
-                </footer>
-              </article>
+                  <blockquote>{activeBeat.title}</blockquote>
+                  <p className="sw-proof__desc">{activeBeat.reason}</p>
+                  <div className="sw-source">
+                    <LinkIcon className="sw-ico-xs" />
+                    <span>{activeBeat.source}</span>
+                  </div>
+                  <footer className="sw-action-bar">
+                    <span className="sw-action-bar__tag">
+                      <SparkleIcon className="sw-ico-xs" />
+                      {tr("Creative note", "הערת קריאייטיב")}
+                    </span>
+                    <span className="sw-action-bar__text">{activeBeat.next}</span>
+                  </footer>
+                </motion.article>
+              </AnimatePresence>
             </div>
           </section>
         </>

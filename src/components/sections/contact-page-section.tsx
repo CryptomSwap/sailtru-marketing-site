@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { PageHero } from "@/components/sections/site-page/page-hero";
 import { WHATSAPP_URL } from "@/components/ui/whatsapp-cta";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion-primitives";
 import "@/components/sections/site-page/site-page.css";
 
 const CALENDLY_URL = "https://calendly.com/sailtrue";
@@ -19,22 +20,22 @@ export function ContactPageSection() {
       <div className="sp-below">
         <section className="sp-section">
           <div className="sp-shell">
-            <ol className="sp-method__steps">
+            <StaggerGroup as="ol" className="sp-method__steps" stagger={0.09} delayChildren={0.04}>
               {steps.map((step, index) => (
-                <li key={step} className="sp-method__step">
+                <StaggerItem key={step} as="li" className="sp-method__step">
                   <span className="sp-method__index" aria-hidden>
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <p className="sp-method__body">{step}</p>
-                </li>
+                </StaggerItem>
               ))}
-            </ol>
+            </StaggerGroup>
           </div>
         </section>
 
         <section className="sp-section sp-close">
           <div className="sp-shell sp-shell--narrow">
-            <div className="sp-close__panel">
+            <Reveal className="sp-close__panel" y={22} scale={0.99} duration={0.76}>
               <h2 className="sp-close__title">{t("panelTitle")}</h2>
               <div className="sp-close__actions">
                 <a
@@ -57,7 +58,7 @@ export function ContactPageSection() {
                   {tServicesContact("whatsappCta")}
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </div>

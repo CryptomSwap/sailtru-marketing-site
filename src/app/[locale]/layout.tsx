@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { fraunces, heebo } from "@/lib/fonts";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
+import { MotionProvider } from "@/components/ui/motion-primitives";
 import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { routing, type Locale } from "@/i18n/routing";
@@ -77,9 +78,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
         <OrganizationJsonLd />
         <NextIntlClientProvider locale={locale} messages={messages}>
-          {children}
-          <AnalyticsBeacon />
-          <FloatingContactStack />
+          <MotionProvider>
+            {children}
+            <AnalyticsBeacon />
+            <FloatingContactStack />
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

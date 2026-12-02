@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   Sitewide Motion Polish — Refined Architectural Micro-Interactions
+   Scoped to everything around the harbor story (hero, headers, below-the-fold,
+   inner pages, floating chrome). Honors prefers-reduced-motion throughout.
+   ========================================================================== */
+
+:root {
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth @property interpolation for CompanyHero service accent tone */
+@property --tone {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #aeffea;
+}
+
+/* ==========================================================================
+   1. Harbor Header — Silk Reveal, Active Pill & Hairline Reading Progress
+   ========================================================================== */
+.hh {
+  transition:
+    transform 0.52s var(--ease-silk),
+    opacity 0.42s var(--ease-silk),
+    box-shadow 0.42s var(--ease-silk),
+    visibility 0s;
+}
+
+.hh.is-scrolled {
+  box-shadow: 0 10px 30px -22px rgba(20, 24, 34, 0.24);
+}
+
+.hh.is-parked {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.42s var(--ease-silk),
+    opacity 0.3s ease,
+    visibility 0s 0.42s;
+}
+
+.hh__progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cobalt) 0%, #5b8cff 70%, #7ee7ff 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+[dir="rtl"] .hh__progress {
+  transform-origin: right center;
+}
+
+.hh__brand {
+  transition: transform 0.38s var(--ease-silk), opacity 0.28s ease;
+}
+
+.hh__brand:hover {
+  transform: translateY(-1px);
+  opacity: 0.86;
+}
+
+.hh__nav li {
+  position: relative;
+}
+
+.hh__nav a {
+  position: relative;
+  z-index: 1;
+  transition:
+    color 0.28s var(--ease-silk),
+    background 0.28s var(--ease-silk),
+    transform 0.34s var(--ease-silk);
+}
+
+.hh__nav a.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hh__active-pill {
+  position: absolute;
+  inset: 2px 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: rgba(36, 72, 224, 0.09);
+  pointer-events: none;
+}
+
+.hh__nav .hh__cta {
+  transition:
+    background 0.32s var(--ease-silk),
+    color 0.28s ease,
+    transform 0.38s var(--ease-silk),
+    box-shadow 0.38s var(--ease-silk);
+}
+
+.hh__nav .hh__cta:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.45);
+}
+
+.hh__nav .hh__cta:active {
+  transform: translateY(0) scale(0.975);
+}
+
+@media (max-width: 959px) {
+  .hh__nav {
+    transform: translateY(-12px);
+    transition:
+      opacity 0.34s var(--ease-silk),
+      transform 0.42s var(--ease-silk),
+      visibility 0s 0.36s;
+  }
+
+  .hh.is-open .hh__nav {
+    transition:
+      opacity 0.34s var(--ease-silk),
+      transform 0.42s var(--ease-silk),
+      visibility 0s;
+  }
+
+  .hh__nav li {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.32s var(--ease-silk), transform 0.38s var(--ease-silk);
+  }
+
+  .hh.is-open .hh__nav li {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hh.is-open .hh__nav li:nth-child(1) { transition-delay: 0.04s; }
+  .hh.is-open .hh__nav li:nth-child(2) { transition-delay: 0.08s; }
+  .hh.is-open .hh__nav li:nth-child(3) { transition-delay: 0.12s; }
+  .hh.is-open .hh__nav li:nth-child(4) { transition-delay: 0.16s; }
+  .hh.is-open .hh__nav li:nth-child(5) { transition-delay: 0.2s; }
+  .hh.is-open .hh__nav li:nth-child(6) { transition-delay: 0.24s; }
+}
+
+/* ==========================================================================
+   2. SiteHeader (Cobalt Hero & Inner Pages) — Hairline Underline Sweeps
+   ========================================================================== */
+.site-header--v2 .site-header__brand {
+  transition: transform 0.38s var(--ease-silk), opacity 0.3s ease;
+}
+
+.site-header--v2 .site-header__brand:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.site-header--v2 .site-header__link {
+  position: relative;
+  transition: color 0.28s var(--ease-silk);
+}
+
+@media (min-width: 900px) {
+  .site-header--v2 .site-header__link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 0.72;
+    transition: transform 0.4s var(--ease-silk), opacity 0.28s ease;
+  }
+
+  [dir="rtl"] .site-header--v2 .site-header__link::after {
+    transform-origin: left center;
+  }
+
+  .site-header--v2 .site-header__link:hover::after,
+  .site-header--v2 .site-header__link--active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    opacity: 1;
+  }
+
+  [dir="rtl"] .site-header--v2 .site-header__link:hover::after,
+  [dir="rtl"] .site-header--v2 .site-header__link--active::after {
+    transform-origin: right center;
+  }
+}
+
+.site-header--v2 .site-header__locale {
+  transition: opacity 0.26s ease, transform 0.32s var(--ease-silk);
+}
+
+.site-header--v2 .site-header__locale:hover {
+  opacity: 0.82;
+  transform: translateY(-1px);
+}
+
+.sp-hero .site-header__cta {
+  transition:
+    transform 0.4s var(--ease-silk),
+    box-shadow 0.4s var(--ease-silk),
+    background 0.28s ease;
+}
+
+.sp-hero .site-header__cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 28px rgba(126, 231, 255, 0.38),
+    0 14px 32px rgba(8, 20, 70, 0.34);
+}
+
+.sp-hero .site-header__cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ==========================================================================
+   3. CompanyHero & ServicePreview Polish
+   ========================================================================== */
+.company-tabs button {
+  transition: color 0.32s var(--ease-silk);
+}
+
+.company-tab-dot {
+  transition:
+    background-color 0.38s var(--ease-silk),
+    border-color 0.38s var(--ease-silk),
+    transform 0.38s var(--ease-silk),
+    box-shadow 0.38s var(--ease-silk);
+}
+
+.company-tabs button:hover .company-tab-dot {
+  transform: scale(1.18);
+}
+
+.company-tabs button[aria-selected="true"] .company-tab-dot {
+  box-shadow: 0 0 10px var(--tone);
+}
+
+.company-tabs__glider {
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tone) 65%, transparent);
+  transition: background-color 0.48s var(--ease-silk), box-shadow 0.48s var(--ease-silk);
+}
+
+.company-copy h1 em {
+  transition: color 0.5s var(--ease-silk);
+}
+
+.company-hero .company-action {
+  transition:
+    transform 0.42s var(--ease-silk),
+    box-shadow 0.42s var(--ease-silk),
+    background-color 0.28s ease;
+}
+
+.company-hero .company-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgb(8 18 73 / 0.32);
+}
+
+.company-hero .company-action:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.company-report {
+  transition: color 0.26s ease, opacity 0.26s ease, transform 0.34s var(--ease-silk);
+}
+
+.company-report:hover {
+  opacity: 0.88;
+  transform: translateX(2px);
+}
+
+[dir="rtl"] .company-report:hover {
+  transform: translateX(-2px);
+}
+
+/* Ambient ServicePreview bloom tints per active module */
+.preview-bloom {
+  transition: background 0.7s var(--ease-silk), opacity 0.6s var(--ease-silk);
+  animation: preview-bloom-breathe 7.5s ease-in-out infinite alternate;
+}
+
+.service-preview[data-service="solutions"] .preview-bloom {
+  background: radial-gradient(circle, rgb(196 175 255 / 0.38), transparent 70%);
+}
+
+.service-preview[data-service="studio"] .preview-bloom {
+  background: radial-gradient(circle, rgb(255 204 176 / 0.36), transparent 70%);
+}
+
+@keyframes preview-bloom-breathe {
+  from {
+    transform: scale(0.97) translateY(0);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.03) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.preview-device {
+  transition:
+    transform 0.55s var(--ease-silk),
+    box-shadow 0.55s var(--ease-silk);
+}
+
+.preview-chrome__url-slot {
+  position: relative;
+  margin-inline: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  overflow: hidden;
+  min-width: 11.5rem;
+}
+
+.preview-chrome__url-slot b {
+  margin-inline: 0;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Smooth chart cursor glide inside VisibilityWorkspace */
+.vw-tip {
+  transition:
+    left 0.38s var(--ease-silk),
+    transform 0.32s var(--ease-silk),
+    box-shadow 0.32s var(--ease-silk);
+}
+
+.vw-tip:hover {
+  transform: translateX(-42%) translateY(-2px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.3);
+}
+
+.vw-crosshair-line,
+.vw-crosshair-halo,
+.vw-crosshair-dot {
+  transition: transform 0.34s var(--ease-silk);
+}
+
+.sw-tools nav button {
+  transition: color 0.24s var(--ease-silk), background 0.24s var(--ease-silk);
+}
+
+.sw-tools nav button[aria-pressed="true"]::after {
+  display: none;
+}
+
+.sw-tools__tab-indicator {
+  position: absolute;
+  inset-inline: 0.25em;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--sw-cobalt);
+}
+
+.sw-row {
+  transition:
+    background 0.24s var(--ease-silk),
+    border-color 0.24s var(--ease-silk),
+    transform 0.26s var(--ease-silk);
+}
+
+/* ==========================================================================
+   4. Shared Below-the-Fold Buttons & Editorial Links
+   ========================================================================== */
+.hb-sec .hs-btn,
+.hb-close .hs-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.34s var(--ease-silk),
+    color 0.28s ease,
+    border-color 0.32s ease,
+    transform 0.42s var(--ease-silk),
+    box-shadow 0.42s var(--ease-silk);
+}
+
+.hb-sec .hs-btn--primary:hover {
+  transform: translate(-1.5px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+[dir="rtl"] .hb-sec .hs-btn--primary:hover {
+  transform: translate(1.5px, -2px);
+  box-shadow: -5px 5px 0 var(--ink);
+}
+
+.hb-sec .hs-btn:active,
+.hb-close .hs-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hb-sec .hs-btn span[aria-hidden],
+.hb-proof__link span[aria-hidden],
+.hb-faq__cta span[aria-hidden] {
+  display: inline-block;
+  transition: transform 0.36s var(--ease-silk);
+}
+
+.hb-sec .hs-btn:hover span[aria-hidden],
+.hb-proof__link:hover span[aria-hidden],
+.hb-faq__cta:hover span[aria-hidden] {
+  transform: translate(2px, -2px);
+}
+
+[dir="rtl"] .hb-sec .hs-btn:hover span[aria-hidden],
+[dir="rtl"] .hb-proof__link:hover span[aria-hidden],
+[dir="rtl"] .hb-faq__cta:hover span[aria-hidden] {
+  transform: translate(-2px, -2px);
+}
+
+/* ==========================================================================
+   5. Manifesto Band — Ambient Drift, Pillar Hover & Soft Ticker Edge Masks
+   ========================================================================== */
+.hb-manifesto__aurora {
+  position: absolute;
+  inset: -25% -15%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 48% at 82% 24%, rgba(64, 114, 255, 0.28), transparent 62%),
+    radial-gradient(ellipse 36% 44% at 18% 76%, rgba(126, 231, 255, 0.12), transparent 60%);
+  animation: hb-aurora-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hb-aurora-drift {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1.8%, 0) scale(1.05);
+  }
+}
+
+.hb-manifesto .hb-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.hb-manifesto__pillars li {
+  position: relative;
+  transition: border-color 0.32s var(--ease-silk), transform 0.4s var(--ease-silk);
+}
+
+.hb-manifesto__pillars li:hover {
+  transform: translateX(6px);
+  border-bottom-color: rgba(126, 231, 255, 0.36);
+}
+
+[dir="rtl"] .hb-manifesto__pillars li:hover {
+  transform: translateX(-6px);
+}
+
+.hb-manifesto__pillars li:hover .hb-manifesto__num {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(126, 231, 255, 0.7);
+}
+
+.hb-manifesto__num {
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.hb-ticker {
+  position: relative;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.hb-ticker:hover .hb-ticker__track {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   6. Sample Report Dossier — Gliding Active Indicator & Stage Micro-Motion
+   ========================================================================== */
+.rw-sample > span {
+  animation: hb-live-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes hb-live-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+.rw-opportunities button {
+  transition: background-color 0.28s var(--ease-silk), color 0.24s ease;
+}
+
+.rw-opportunities button.is-active,
+[dir="rtl"] .rw-opportunities button.is-active {
+  box-shadow: none;
+}
+
+.rw-active-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--cobalt);
+  pointer-events: none;
+}
+
+.rw-number {
+  transition: background-color 0.28s var(--ease-silk), color 0.28s var(--ease-silk);
+}
+
+.rw-site-shot {
+  transition:
+    transform 0.44s var(--ease-silk),
+    box-shadow 0.44s var(--ease-silk),
+    border-color 0.32s ease;
+}
+
+.rw-site-shot:hover {
+  transform: translateY(-2px);
+}
+
+.rw-site-shot.is-improved:hover {
+  box-shadow: 0 14px 32px rgba(36, 72, 224, 0.14);
+}
+
+.rw-ai-table__row,
+.rw-matrix-table tbody tr {
+  transition: background-color 0.24s var(--ease-silk);
+}
+
+.rw-ai-table__row:hover {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+.rw-matrix-table tbody tr:not(.is-you):hover td {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+.hb-sample-scope .hb-coverage li {
+  position: relative;
+  transition: transform 0.42s var(--ease-silk);
+}
+
+.hb-sample-scope .hb-coverage li::before {
+  content: "";
+  position: absolute;
+  top: -1.5px;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--cobalt);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-silk);
+}
+
+[dir="rtl"] .hb-sample-scope .hb-coverage li::before {
+  transform-origin: right center;
+}
+
+.hb-sample-scope .hb-coverage li:hover::before {
+  transform: scaleX(1);
+}
+
+.hb-sample-scope .hb-coverage li:hover .hb-coverage__num {
+  transform: translateY(-2px);
+}
+
+.hb-sample-scope .hb-coverage__num {
+  transition: transform 0.38s var(--ease-silk), color 0.3s ease;
+}
+
+/* ==========================================================================
+   7. Build Section — Fluid Accordion, Gliding Rail & Living Stage Artifacts
+   ========================================================================== */
+.hb-build__row {
+  position: relative;
+}
+
+.hb-build__row > button::before {
+  display: none;
+}
+
+.hb-build__active-bar {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  pointer-events: none;
+}
+
+/* Override the abrupt display:none so Framer Motion AnimatePresence controls height smoothly */
+.hb-build__row:not(.is-active) .hb-build__row-body {
+  display: block;
+}
+
+.hb-build__row-body-clip {
+  overflow: hidden;
+}
+
+.hb-build__row-body {
+  padding-inline-start: 34px;
+  padding-top: 12px;
+  margin-top: 0;
+}
+
+.hb-build__row-arrow {
+  transition: opacity 0.34s var(--ease-silk), transform 0.4s var(--ease-silk);
+}
+
+.hb-build__row h3 {
+  transition: color 0.3s var(--ease-silk), transform 0.38s var(--ease-silk);
+}
+
+.hb-build__row:hover h3 {
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .hb-build__row:hover h3 {
+  transform: translateX(-3px);
+}
+
+.hb-build__stage {
+  transition: box-shadow 0.5s var(--ease-silk);
+}
+
+.hb-build__stage-bar-slot {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hb-build__stage-content {
+  position: relative;
+  min-height: 368px;
+}
+
+/* Living artifact micro-motion inside BuildStageArtifact */
+.hb-stage-site__hero img {
+  transition: transform 0.9s var(--ease-silk);
+}
+
+.hb-artifact--site:hover .hb-stage-site__hero img {
+  transform: scale(1.035);
+}
+
+.hb-sync-arrow {
+  display: inline-block;
+  animation: hb-sync-nudge 2.2s var(--ease-silk) infinite;
+}
+
+@keyframes hb-sync-nudge {
+  0%, 100% { transform: translateX(0); opacity: 0.72; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+[dir="rtl"] .hb-sync-arrow {
+  animation-name: hb-sync-nudge-rtl;
+}
+
+@keyframes hb-sync-nudge-rtl {
+  0%, 100% { transform: translateX(0); opacity: 0.72; }
+  50% { transform: translateX(-4px); opacity: 1; }
+}
+
+.hb-sync-dot {
+  animation: hb-live-pulse 2.4s ease-in-out infinite;
+}
+
+.hb-ai-gate__dot {
+  animation: hb-amber-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hb-amber-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0); }
+}
+
+.hb-auto-trace li.is-active .hb-auto-node {
+  box-shadow: 0 0 0 4px rgba(36, 72, 224, 0.16);
+}
+
+@media (max-width: 980px) {
+  .hb-build__mobile-stage,
+  .hb-build__row.is-active .hb-build__mobile-stage {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .hb-build__mobile-stage-inner {
+    margin: 0 0 24px;
+    padding: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(155deg, #151a26 0%, #0d111a 100%);
+  }
+}
+
+/* ==========================================================================
+   8. FAQ — Smooth Framer Motion Hairline Accordion
+   ========================================================================== */
+.hb-faq__item {
+  border-bottom: 1px solid rgba(34, 37, 43, 0.18);
+  transition: border-color 0.34s var(--ease-silk);
+}
+
+.hb-faq__item.is-open {
+  border-bottom-color: var(--ink);
+}
+
+.hb-faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  font-family: var(--sans);
+  font-size: clamp(17.5px, 1.55vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.26s var(--ease-silk), padding-inline-start 0.36s var(--ease-silk);
+}
+
+.hb-faq__trigger:hover {
+  color: var(--cobalt-deep);
+}
+
+.hb-faq__item.is-open .hb-faq__icon::before {
+  background: var(--cobalt);
+}
+
+.hb-faq__item.is-open .hb-faq__icon::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.hb-faq__icon::before,
+.hb-faq__icon::after {
+  transition:
+    transform 0.38s var(--ease-silk),
+    opacity 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.hb-faq__panel {
+  overflow: hidden;
+}
+
+.hb-faq__panel p {
+  margin: 0;
+  padding: 0 36px 26px 0;
+  max-width: 620px;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+}
+
+[dir="rtl"] .hb-faq__panel p {
+  padding: 0 0 26px 36px;
+}
+
+.hb-faq__cta {
+  gap: 6px;
+  transition: color 0.26s ease, text-decoration-color 0.26s ease;
+}
+
+.hb-faq__cta:hover {
+  color: var(--cobalt);
+}
+
+/* ==========================================================================
+   9. Closing Cobalt Horizon & Footer Polish
+   ========================================================================== */
+.hb-close__aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 52% at 76% 24%, rgba(126, 231, 255, 0.26), transparent 60%),
+    radial-gradient(ellipse 42% 48% at 22% 78%, rgba(14, 34, 128, 0.45), transparent 62%);
+  animation: hb-aurora-drift 20s ease-in-out infinite alternate-reverse;
+  will-change: transform;
+}
+
+.hb-close__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hb-close__primary:hover {
+  background: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 42px rgba(8, 18, 73, 0.36);
+}
+
+.hb-close__secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.hb-footer ul a {
+  position: relative;
+  transition: color 0.26s ease;
+}
+
+.hb-footer ul a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.36s var(--ease-silk);
+}
+
+[dir="rtl"] .hb-footer ul a::after {
+  transform-origin: left center;
+}
+
+.hb-footer ul a:hover {
+  text-decoration: none;
+}
+
+.hb-footer ul a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+[dir="rtl"] .hb-footer ul a:hover::after {
+  transform-origin: right center;
+}
+
+/* ==========================================================================
+   10. Inner Marketing Pages (.site-page) — Architectural Motion Polish
+   ========================================================================== */
+.sp-hero__cta {
+  transition:
+    transform 0.42s var(--ease-silk),
+    box-shadow 0.42s var(--ease-silk),
+    background 0.28s ease;
+}
+
+.sp-hero__cta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 18px 36px rgba(8, 20, 70, 0.36);
+}
+
+.sp-hero__cta:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.sp-row {
+  transition: border-color 0.32s var(--ease-silk), background-color 0.32s var(--ease-silk);
+}
+
+.sp-row__num,
+.sp-row__title {
+  transition: transform 0.4s var(--ease-silk), color 0.28s ease;
+}
+
+.sp-row:hover {
+  border-top-color: rgba(47, 91, 255, 0.42);
+}
+
+.sp-row:hover .sp-row__num {
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .sp-row:hover .sp-row__num {
+  transform: translateX(-4px);
+}
+
+.sp-process__tab {
+  position: relative;
+  transition: color 0.28s var(--ease-silk), padding-inline-start 0.34s var(--ease-silk);
+}
+
+.sp-process__tab:hover {
+  color: var(--sp-ink);
+}
+
+.sp-process__tab--active {
+  box-shadow: none;
+}
+
+.sp-process__tab-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--sp-accent);
+  pointer-events: none;
+}
+
+.sp-method__step {
+  transition: transform 0.42s var(--ease-silk), border-color 0.32s ease;
+}
+
+.sp-method__step:hover {
+  transform: translateY(-3px);
+}
+
+.sp-close__panel {
+  transition: box-shadow 0.45s var(--ease-silk), border-color 0.36s ease;
+}
+
+.sp-close__panel:hover {
+  border-color: rgba(47, 91, 255, 0.28);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 24px 52px rgba(11, 22, 50, 0.09);
+}
+
+.sp-link {
+  transition: color 0.28s var(--ease-silk), border-bottom-color 0.28s var(--ease-silk);
+}
+
+/* ==========================================================================
+   11. Floating Contact Stack — Tactile Spring Hover
+   ========================================================================== */
+.floating-contact__btn {
+  transition:
+    transform 0.38s var(--ease-silk),
+    box-shadow 0.38s var(--ease-silk),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.24s ease;
+}
+
+.floating-contact__btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(8, 16, 40, 0.32);
+}
+
+.floating-contact__btn:active {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.floating-contact__btn svg {
+  transition: transform 0.36s var(--ease-silk);
+}
+
+.floating-contact__btn:hover svg {
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   Reduced Motion Guard
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .preview-bloom,
+  .hb-manifesto__aurora,
+  .hb-close__aurora,
+  .rw-sample > span,
+  .hb-sync-arrow,
+  .hb-sync-dot,
+  .hb-ai-gate__dot {
+    animation: none !important;
+  }
+
+  .hh,
+  .hh__nav,
+  .hh__nav li,
+  .vw-tip,
+  .vw-crosshair-line,
+  .vw-crosshair-halo,
+  .vw-crosshair-dot,
+  .preview-device,
+  .hb-manifesto__pillars li,
+  .hb-sample-scope .hb-coverage li,
+  .hb-sample-scope .hb-coverage li::before,
+  .hb-build__row h3,
+  .hb-faq__trigger,
+  .sp-row__num,
+  .sp-method__step,
+  .floating-contact__btn {
+    transition: none !important;
+  }
+}

@@ -1,7 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
+import { EASE_SILK, SPRING_INDICATOR } from "@/components/ui/motion-primitives";
 import { WorkspaceShell } from "./workspace-shell";
 import {
   BrandMark,
@@ -185,6 +187,14 @@ export function VisibilityWorkspace() {
           {tabs.map((name, i) => (
             <button key={name} type="button" onClick={() => setTab(i)} aria-pressed={tab === i}>
               {name}
+              {tab === i ? (
+                <motion.span
+                  layoutId="vw-tab-indicator"
+                  className="sw-tools__tab-indicator"
+                  transition={SPRING_INDICATOR}
+                  aria-hidden="true"
+                />
+              ) : null}
             </button>
           ))}
         </nav>
@@ -279,9 +289,33 @@ export function VisibilityWorkspace() {
                 </g>
               );
             })}
-            <path d={`M${x(current)} 14v202`} stroke="#2448e0" strokeOpacity="0.4" strokeDasharray="3 3" />
-            <circle cx={x(current)} cy={y(series[2][current])} r="9.5" fill="#2448e0" fillOpacity="0.14" />
-            <circle cx={x(current)} cy={y(series[2][current])} r="5" fill="#2448e0" stroke="#ffffff" strokeWidth="2" />
+            <path
+              d="M0 14v202"
+              className="vw-crosshair-line"
+              style={{ transform: `translateX(${x(current)}px)` }}
+              stroke="#2448e0"
+              strokeOpacity="0.4"
+              strokeDasharray="3 3"
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="9.5"
+              className="vw-crosshair-halo"
+              style={{ transform: `translate(${x(current)}px, ${y(series[2][current])}px)` }}
+              fill="#2448e0"
+              fillOpacity="0.14"
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="5"
+              className="vw-crosshair-dot"
+              style={{ transform: `translate(${x(current)}px, ${y(series[2][current])}px)` }}
+              fill="#2448e0"
+              stroke="#ffffff"
+              strokeWidth="2"
+            />
             {series[2].map((_, i) => (
               <rect
                 key={i}
@@ -356,29 +390,38 @@ export function VisibilityWorkspace() {
               </button>
             ))}
           </div>
-          <article className="sw-proof" key={`${row}-${model}`}>
-            <span className="sw-proof__eyebrow">
-              <BrandMark name={activeRow.brand} size={13} />
-              {tr("Sample response", "תשובה לדוגמה")} · {activeRow.provider}
-            </span>
-            <blockquote>
-              “<mark>{activeRow.missing ? labels[0] : your}</mark> {activeRow.answer}” <sup>[1]</sup>
-            </blockquote>
-            <div className="sw-source">
-              <LinkIcon className="sw-ico-xs" />
-              <span>[1]</span>
-              <u>
-                {activeRow.missing ? labels[0] : your} / {activeRow.sourcePath}
-              </u>
-            </div>
-            <footer className="sw-action-bar">
-              <span className="sw-action-bar__tag">
-                <SparkleIcon className="sw-ico-xs" />
-                {tr("Prioritized action", "פעולה מומלצת")}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              className="sw-proof"
+              key={`${row}-${model}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.24, ease: EASE_SILK }}
+            >
+              <span className="sw-proof__eyebrow">
+                <BrandMark name={activeRow.brand} size={13} />
+                {tr("Sample response", "תשובה לדוגמה")} · {activeRow.provider}
               </span>
-              <span className="sw-action-bar__text">{activeRow.action}</span>
-            </footer>
-          </article>
+              <blockquote>
+                “<mark>{activeRow.missing ? labels[0] : your}</mark> {activeRow.answer}” <sup>[1]</sup>
+              </blockquote>
+              <div className="sw-source">
+                <LinkIcon className="sw-ico-xs" />
+                <span>[1]</span>
+                <u>
+                  {activeRow.missing ? labels[0] : your} / {activeRow.sourcePath}
+                </u>
+              </div>
+              <footer className="sw-action-bar">
+                <span className="sw-action-bar__tag">
+                  <SparkleIcon className="sw-ico-xs" />
+                  {tr("Prioritized action", "פעולה מומלצת")}
+                </span>
+                <span className="sw-action-bar__text">{activeRow.action}</span>
+              </footer>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </section>
     </WorkspaceShell>

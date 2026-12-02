@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { EASE_SILK, SPRING_INDICATOR } from "@/components/ui/motion-primitives";
 import { Providers, type ProviderId } from "./providers";
 
 /**
@@ -665,6 +667,14 @@ export function SampleReport() {
                 className={selected === i ? "is-active" : undefined}
                 onClick={() => setSelected(i)}
               >
+                {selected === i ? (
+                  <motion.span
+                    layoutId="rw-active-bar"
+                    className="rw-active-bar"
+                    transition={SPRING_INDICATOR}
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <span className="rw-opportunity-meta">
                   <span className="rw-number" dir="ltr">{f.id}</span>
                   <span className="rw-area-tag">{f.area}</span>
@@ -693,197 +703,223 @@ export function SampleReport() {
 
         {/* Right Inspection Canvas — pure open editorial & visual stage */}
         <section id="rw-detail" className="rw-detail" aria-labelledby="rw-detail-title" aria-live="polite">
-          <header className="rw-detail-header">
-            <div className="rw-detail-badges">
-              <span className="rw-finding-pill" dir="ltr">{finding.id}</span>
-              <span className="rw-caption">{s("findingLabel")} 0{selected + 1} · {finding.area}</span>
-            </div>
-            <h4 id="rw-detail-title">{titles[selected]}</h4>
-          </header>
-
-          {/* Hero Visual Evidence & Before/After Stage */}
-          <div className="rw-stage">
-            {selected === 0 && (
-              <div className="rw-visual-split" aria-hidden="true">
-                <div className="rw-split-pane rw-split-pane--before">
-                  <div className="rw-split-head">
-                    <span className="rw-caption">{s("today")}</span>
-                    <span className="rw-comp-tag rw-comp-tag--before">{tr("Current friction", "חיכוך קיים")}</span>
-                  </div>
-                  <div className="rw-site-shot">
-                    <div className="rw-site-shot__photo">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- static optimized architectural photo */}
-                      <img src="/images/example-studio-office.jpg" alt="" width={480} height={268} loading="lazy" />
-                      <span className="rw-site-shot__url" dir="ltr">/services/office-interiors</span>
-                    </div>
-                    <div className="rw-site-shot__body">
-                      <div className="rw-site-shot__copy">
-                        <b>{tr("Office interiors", "עיצוב משרדים")}</b>
-                        <i /><i className="short" />
-                      </div>
-                      <div className="rw-site-shot__empty">
-                        <span>{tr("No CTA beside service", "אין כפתור פנייה")}</span>
-                      </div>
-                    </div>
-                    <div className="rw-site-shot__foot">
-                      <span>{tr("About · Journal ·", "אודות · יומן ·")}</span>
-                      <em>{tr("Contact", "צור קשר")}</em>
-                    </div>
-                  </div>
-                  <p className="rw-split-caption">{preview.before}</p>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={finding.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.34, ease: EASE_SILK }}
+            >
+              <header className="rw-detail-header">
+                <div className="rw-detail-badges">
+                  <span className="rw-finding-pill" dir="ltr">{finding.id}</span>
+                  <span className="rw-caption">{s("findingLabel")} 0{selected + 1} · {finding.area}</span>
                 </div>
+                <h4 id="rw-detail-title">{titles[selected]}</h4>
+              </header>
 
-                <div className="rw-split-pane rw-split-pane--after">
-                  <div className="rw-split-head">
-                    <span className="rw-caption">{s("proposed")}</span>
-                    <span className="rw-comp-tag rw-comp-tag--after">{tr("Recommended action", "פעולה מומלצת")}</span>
-                  </div>
-                  <div className="rw-site-shot is-improved">
-                    <div className="rw-site-shot__photo">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- static optimized architectural photo */}
-                      <img src="/images/example-studio-office.jpg" alt="" width={480} height={268} loading="lazy" />
-                      <span className="rw-site-shot__url" dir="ltr">/services/office-interiors</span>
-                    </div>
-                    <div className="rw-site-shot__body">
-                      <div className="rw-site-shot__copy">
-                        <b>{tr("Office interiors", "עיצוב משרדים")}</b>
-                        <i /><i className="short" />
+              {/* Hero Visual Evidence & Before/After Stage */}
+              <div className="rw-stage">
+                {selected === 0 && (
+                  <div className="rw-visual-split" aria-hidden="true">
+                    <motion.div
+                      className="rw-split-pane rw-split-pane--before"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.42, delay: 0.04, ease: EASE_SILK }}
+                    >
+                      <div className="rw-split-head">
+                        <span className="rw-caption">{s("today")}</span>
+                        <span className="rw-comp-tag rw-comp-tag--before">{tr("Current friction", "חיכוך קיים")}</span>
                       </div>
-                      <div className="rw-site-shot__cta-card">
-                        <strong>{tr("Project scoping", "אפיון פרויקט")}</strong>
-                        <span className="rw-site-shot__btn">
-                          {tr("Book a 15-min scoping call →", "תאמו שיחת אפיון ←")}
+                      <div className="rw-site-shot">
+                        <div className="rw-site-shot__photo">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static optimized architectural photo */}
+                          <img src="/images/example-studio-office.jpg" alt="" width={480} height={268} loading="lazy" />
+                          <span className="rw-site-shot__url" dir="ltr">/services/office-interiors</span>
+                        </div>
+                        <div className="rw-site-shot__body">
+                          <div className="rw-site-shot__copy">
+                            <b>{tr("Office interiors", "עיצוב משרדים")}</b>
+                            <i /><i className="short" />
+                          </div>
+                          <div className="rw-site-shot__empty">
+                            <span>{tr("No CTA beside service", "אין כפתור פנייה")}</span>
+                          </div>
+                        </div>
+                        <div className="rw-site-shot__foot">
+                          <span>{tr("About · Journal ·", "אודות · יומן ·")}</span>
+                          <em>{tr("Contact", "צור קשר")}</em>
+                        </div>
+                      </div>
+                      <p className="rw-split-caption">{preview.before}</p>
+                    </motion.div>
+
+                    <motion.div
+                      className="rw-split-pane rw-split-pane--after"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.44, delay: 0.12, ease: EASE_SILK }}
+                    >
+                      <div className="rw-split-head">
+                        <span className="rw-caption">{s("proposed")}</span>
+                        <span className="rw-comp-tag rw-comp-tag--after">{tr("Recommended action", "פעולה מומלצת")}</span>
+                      </div>
+                      <div className="rw-site-shot is-improved">
+                        <div className="rw-site-shot__photo">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- static optimized architectural photo */}
+                          <img src="/images/example-studio-office.jpg" alt="" width={480} height={268} loading="lazy" />
+                          <span className="rw-site-shot__url" dir="ltr">/services/office-interiors</span>
+                        </div>
+                        <div className="rw-site-shot__body">
+                          <div className="rw-site-shot__copy">
+                            <b>{tr("Office interiors", "עיצוב משרדים")}</b>
+                            <i /><i className="short" />
+                          </div>
+                          <div className="rw-site-shot__cta-card">
+                            <strong>{tr("Project scoping", "אפיון פרויקט")}</strong>
+                            <span className="rw-site-shot__btn">
+                              {tr("Book a 15-min scoping call →", "תאמו שיחת אפיון ←")}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="rw-site-shot__foot is-clean">
+                          <span>{tr("About · Journal · Contact", "אודות · יומן · צור קשר")}</span>
+                        </div>
+                      </div>
+                      <p className="rw-split-caption">{preview.note}</p>
+                    </motion.div>
+                  </div>
+                )}
+
+                {selected === 1 && (
+                  <div className="rw-ai-stage" aria-hidden="true">
+                    <div className="rw-ai-prompt">
+                      <span className="rw-ai-prompt__tag">{tr("Tracked prompt", "פרומפט במעקב")}</span>
+                      <p>“{tr("Who are the best office interior designers in the city?", "מי מעצבי הפנים המומלצים ביותר למשרדים בעיר?")}”</p>
+                    </div>
+                    <div className="rw-ai-table">
+                      {[
+                        { id: "chatgpt" as const, name: "ChatGPT", quote: tr("“Example Studio focuses on residential homes.”", "״Example Studio מתמקד בעיצוב מגורים בלבד.״"), status: tr("Inaccurate claim", "טענה שגויה") },
+                        { id: "perplexity" as const, name: "Perplexity", quote: tr("Cites Northfield Studio & Harbor & Pine for offices.", "מצטט את Northfield ו־Harbor & Pine למשרדים."), status: tr("Rivals cited", "מתחרים צוטטו") },
+                        { id: "google" as const, name: "Google AI Overviews", quote: tr("Commercial office portfolio not cited in overview.", "תיק פרויקטי המשרדים לא צוטט בסקירת ה-AI."), status: tr("Not cited", "לא צוטט") },
+                      ].map((engine, idx) => (
+                        <motion.div
+                          key={engine.id}
+                          className="rw-ai-table__row"
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.36, delay: 0.05 + idx * 0.06, ease: EASE_SILK }}
+                        >
+                          <span className="rw-ai-table__engine">
+                            <ProviderMark id={engine.id} size={16} />
+                            <b>{engine.name}</b>
+                          </span>
+                          <span className="rw-ai-table__quote">{engine.quote}</span>
+                          <span className="rw-ai-table__status">{engine.status}</span>
+                        </motion.div>
+                      ))}
+                    </div>
+                    <div className="rw-ai-target">
+                      <span className="rw-comp-tag rw-comp-tag--after">{tr("Target AEO framing", "מיצוב AEO רצוי")}</span>
+                      <p>{preview.after} — {preview.note}</p>
+                    </div>
+                  </div>
+                )}
+
+                {selected === 2 && (
+                  <div className="rw-rival-stage" aria-hidden="true">
+                    <table className="rw-matrix-table">
+                      <thead>
+                        <tr>
+                          <th>{tr("Studio", "סטודיו")}</th>
+                          <th>{tr("Process stages", "שלבי עבודה")}</th>
+                          <th>{tr("Timeline shown", "לוח זמנים")}</th>
+                          <th>{tr("First call explained", "שיחה ראשונה")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><b>Northfield Studio</b></td>
+                          <td className="is-yes">✓ {tr("3 stages", "3 שלבים")}</td>
+                          <td className="is-yes">✓ {tr("6–10 weeks", "6–10 שבועות")}</td>
+                          <td className="is-yes">✓ {tr("Shown", "מוסבר")}</td>
+                        </tr>
+                        <tr>
+                          <td><b>Harbor &amp; Pine</b></td>
+                          <td className="is-yes">✓ {tr("4 stages", "4 שלבים")}</td>
+                          <td className="is-yes">✓ {tr("By scope", "לפי היקף")}</td>
+                          <td className="is-yes">✓ {tr("Shown", "מוסבר")}</td>
+                        </tr>
+                        <tr className="is-you">
+                          <td><b>Example Studio</b></td>
+                          <td className="is-no">✕ {tr("Missing", "חסר")}</td>
+                          <td className="is-no">✕ {tr("Missing", "חסר")}</td>
+                          <td className="is-no">✕ {tr("Missing", "חסר")}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div className="rw-process-target">
+                      <span className="rw-comp-tag rw-comp-tag--after">{tr("Proposed on service pages", "מוצע בעמודי השירות")}</span>
+                      <div className="rw-process-steps">
+                        <span><b>01</b> {tr("Discovery call", "שיחת היכרות")}</span>
+                        <em>{he ? "←" : "→"}</em>
+                        <span><b>02</b> {tr("Design proposal", "הצעת עיצוב")}</span>
+                        <em>{he ? "←" : "→"}</em>
+                        <span><b>03</b> {tr("Project delivery", "מסירת הפרויקט")}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Open 2-column Editorial Analysis — zero nested boxes */}
+              <div className="rw-editorial-grid">
+                <dl className="rw-prose">
+                  <div>
+                    <dt>{fields("observed")}</dt>
+                    <dd>{finding.observed}</dd>
+                  </div>
+                  <div>
+                    <dt>{fields("why")}</dt>
+                    <dd>{finding.why}</dd>
+                  </div>
+                  <div>
+                    <dt>{fields("evidence")}</dt>
+                    <dd>
+                      {finding.evidence}
+                      {selected === 0 && (
+                        <span className="rw-inline-paths" dir="ltr" aria-hidden="true">
+                          <span>/services/office-interiors</span>
+                          <span>/services/workspace-design</span>
+                          <span>/services/fit-out</span>
+                          <span>/services/lighting</span>
                         </span>
-                      </div>
-                    </div>
-                    <div className="rw-site-shot__foot is-clean">
-                      <span>{tr("About · Journal · Contact", "אודות · יומן · צור קשר")}</span>
-                    </div>
+                      )}
+                    </dd>
                   </div>
-                  <p className="rw-split-caption">{preview.note}</p>
-                </div>
-              </div>
-            )}
+                </dl>
 
-            {selected === 1 && (
-              <div className="rw-ai-stage" aria-hidden="true">
-                <div className="rw-ai-prompt">
-                  <span className="rw-ai-prompt__tag">{tr("Tracked prompt", "פרומפט במעקב")}</span>
-                  <p>“{tr("Who are the best office interior designers in the city?", "מי מעצבי הפנים המומלצים ביותר למשרדים בעיר?")}”</p>
-                </div>
-                <div className="rw-ai-table">
-                  {[
-                    { id: "chatgpt" as const, name: "ChatGPT", quote: tr("“Example Studio focuses on residential homes.”", "״Example Studio מתמקד בעיצוב מגורים בלבד.״"), status: tr("Inaccurate claim", "טענה שגויה") },
-                    { id: "perplexity" as const, name: "Perplexity", quote: tr("Cites Northfield Studio & Harbor & Pine for offices.", "מצטט את Northfield ו־Harbor & Pine למשרדים."), status: tr("Rivals cited", "מתחרים צוטטו") },
-                    { id: "google" as const, name: "Google AI Overviews", quote: tr("Commercial office portfolio not cited in overview.", "תיק פרויקטי המשרדים לא צוטט בסקירת ה-AI."), status: tr("Not cited", "לא צוטט") },
-                  ].map((engine) => (
-                    <div key={engine.id} className="rw-ai-table__row">
-                      <span className="rw-ai-table__engine">
-                        <ProviderMark id={engine.id} size={16} />
-                        <b>{engine.name}</b>
-                      </span>
-                      <span className="rw-ai-table__quote">{engine.quote}</span>
-                      <span className="rw-ai-table__status">{engine.status}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="rw-ai-target">
-                  <span className="rw-comp-tag rw-comp-tag--after">{tr("Target AEO framing", "מיצוב AEO רצוי")}</span>
-                  <p>{preview.after} — {preview.note}</p>
-                </div>
-              </div>
-            )}
+                <div className="rw-action-col">
+                  <div className="rw-next-action">
+                    <h5>
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                      </svg>
+                      {fields("action")}
+                    </h5>
+                    <p>{finding.action}</p>
+                  </div>
 
-            {selected === 2 && (
-              <div className="rw-rival-stage" aria-hidden="true">
-                <table className="rw-matrix-table">
-                  <thead>
-                    <tr>
-                      <th>{tr("Studio", "סטודיו")}</th>
-                      <th>{tr("Process stages", "שלבי עבודה")}</th>
-                      <th>{tr("Timeline shown", "לוח זמנים")}</th>
-                      <th>{tr("First call explained", "שיחה ראשונה")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><b>Northfield Studio</b></td>
-                      <td className="is-yes">✓ {tr("3 stages", "3 שלבים")}</td>
-                      <td className="is-yes">✓ {tr("6–10 weeks", "6–10 שבועות")}</td>
-                      <td className="is-yes">✓ {tr("Shown", "מוסבר")}</td>
-                    </tr>
-                    <tr>
-                      <td><b>Harbor &amp; Pine</b></td>
-                      <td className="is-yes">✓ {tr("4 stages", "4 שלבים")}</td>
-                      <td className="is-yes">✓ {tr("By scope", "לפי היקף")}</td>
-                      <td className="is-yes">✓ {tr("Shown", "מוסבר")}</td>
-                    </tr>
-                    <tr className="is-you">
-                      <td><b>Example Studio</b></td>
-                      <td className="is-no">✕ {tr("Missing", "חסר")}</td>
-                      <td className="is-no">✕ {tr("Missing", "חסר")}</td>
-                      <td className="is-no">✕ {tr("Missing", "חסר")}</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <div className="rw-process-target">
-                  <span className="rw-comp-tag rw-comp-tag--after">{tr("Proposed on service pages", "מוצע בעמודי השירות")}</span>
-                  <div className="rw-process-steps">
-                    <span><b>01</b> {tr("Discovery call", "שיחת היכרות")}</span>
-                    <em>{he ? "←" : "→"}</em>
-                    <span><b>02</b> {tr("Design proposal", "הצעת עיצוב")}</span>
-                    <em>{he ? "←" : "→"}</em>
-                    <span><b>03</b> {tr("Project delivery", "מסירת הפרויקט")}</span>
+                  <div className="rw-validation">
+                    <h5>{fields("uncertainty")}</h5>
+                    <p>{finding.uncertainty}</p>
                   </div>
                 </div>
               </div>
-            )}
-          </div>
-
-          {/* Open 2-column Editorial Analysis — zero nested boxes */}
-          <div className="rw-editorial-grid">
-            <dl className="rw-prose">
-              <div>
-                <dt>{fields("observed")}</dt>
-                <dd>{finding.observed}</dd>
-              </div>
-              <div>
-                <dt>{fields("why")}</dt>
-                <dd>{finding.why}</dd>
-              </div>
-              <div>
-                <dt>{fields("evidence")}</dt>
-                <dd>
-                  {finding.evidence}
-                  {selected === 0 && (
-                    <span className="rw-inline-paths" dir="ltr" aria-hidden="true">
-                      <span>/services/office-interiors</span>
-                      <span>/services/workspace-design</span>
-                      <span>/services/fit-out</span>
-                      <span>/services/lighting</span>
-                    </span>
-                  )}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="rw-action-col">
-              <div className="rw-next-action">
-                <h5>
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
-                  </svg>
-                  {fields("action")}
-                </h5>
-                <p>{finding.action}</p>
-              </div>
-
-              <div className="rw-validation">
-                <h5>{fields("uncertainty")}</h5>
-                <p>{finding.uncertainty}</p>
-              </div>
-            </div>
-          </div>
+            </motion.div>
+          </AnimatePresence>
         </section>
       </div>
 

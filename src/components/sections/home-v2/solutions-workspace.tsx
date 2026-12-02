@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
+import { EASE_SILK, SPRING_INDICATOR } from "@/components/ui/motion-primitives";
 import { WorkspaceShell } from "./workspace-shell";
 import {
   AlertIcon,
@@ -459,6 +461,14 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
               }}
             >
               {workflows[key].tab}
+              {workflowKey === key ? (
+                <motion.span
+                  layoutId="sol-tab-indicator"
+                  className="sw-tools__tab-indicator"
+                  transition={SPRING_INDICATOR}
+                  aria-hidden="true"
+                />
+              ) : null}
             </button>
           ))}
         </nav>
@@ -577,61 +587,70 @@ export function SolutionsWorkspace({ playing }: { playing: boolean }) {
             ))}
           </div>
 
-          <article className="sw-proof" key={workflowKey}>
-            <div className="aiw-deal-head">
-              <span className="aiw-deal-badge">{wf.monogram}</span>
-              <div>
-                <h4>{wf.draftTitle}</h4>
-                <span>{wf.draftSub}</span>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.article
+              className="sw-proof"
+              key={workflowKey}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.24, ease: EASE_SILK }}
+            >
+              <div className="aiw-deal-head">
+                <span className="aiw-deal-badge">{wf.monogram}</span>
+                <div>
+                  <h4>{wf.draftTitle}</h4>
+                  <span>{wf.draftSub}</span>
+                </div>
               </div>
-            </div>
-            <p className="sw-proof__desc">{wf.draftBody}</p>
-            <div className="aiw-fields">
-              <div className="aiw-field">
-                <small>{wf.fieldOneLabel}</small>
-                <b>{wf.fieldOneValue}</b>
+              <p className="sw-proof__desc">{wf.draftBody}</p>
+              <div className="aiw-fields">
+                <div className="aiw-field">
+                  <small>{wf.fieldOneLabel}</small>
+                  <b>{wf.fieldOneValue}</b>
+                </div>
+                <div className={`aiw-field${wf.fieldTwoFlagged ? " aiw-field--flag" : ""}`}>
+                  <small>
+                    {wf.fieldTwoFlagged && <AlertIcon className="sw-ico-xs" />}
+                    {wf.fieldTwoLabel}
+                  </small>
+                  <b>{wf.fieldTwoValue}</b>
+                </div>
               </div>
-              <div className={`aiw-field${wf.fieldTwoFlagged ? " aiw-field--flag" : ""}`}>
-                <small>
-                  {wf.fieldTwoFlagged && <AlertIcon className="sw-ico-xs" />}
-                  {wf.fieldTwoLabel}
-                </small>
-                <b>{wf.fieldTwoValue}</b>
-              </div>
-            </div>
-            <footer className={`sw-action-bar sw-action-bar--interactive${approved ? " sw-action-bar--approved" : ""}`}>
-              {approved ? (
-                <>
-                  <span className="sw-action-bar__tag">
-                    <CheckIcon className="sw-ico-xs" />
-                    {wf.approvedLabel}
-                  </span>
-                  <button
-                    type="button"
-                    className="sw-approve-btn sw-approve-btn--reset"
-                    onClick={() => setApprovedMap((prev) => ({ ...prev, [workflowKey]: false }))}
-                  >
-                    {tr("Reset", "איפוס")}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <span>{tr("Your team reviews before updating.", "הצוות מאשר לפני העדכון.")}</span>
-                  <button
-                    type="button"
-                    className="sw-approve-btn"
-                    onClick={() => {
-                      setApprovedMap((prev) => ({ ...prev, [workflowKey]: true }));
-                      setActiveAgent(2);
-                    }}
-                  >
-                    <CheckIcon className="sw-ico-xs" />
-                    {wf.approveLabel}
-                  </button>
-                </>
-              )}
-            </footer>
-          </article>
+              <footer className={`sw-action-bar sw-action-bar--interactive${approved ? " sw-action-bar--approved" : ""}`}>
+                {approved ? (
+                  <>
+                    <span className="sw-action-bar__tag">
+                      <CheckIcon className="sw-ico-xs" />
+                      {wf.approvedLabel}
+                    </span>
+                    <button
+                      type="button"
+                      className="sw-approve-btn sw-approve-btn--reset"
+                      onClick={() => setApprovedMap((prev) => ({ ...prev, [workflowKey]: false }))}
+                    >
+                      {tr("Reset", "איפוס")}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>{tr("Your team reviews before updating.", "הצוות מאשר לפני העדכון.")}</span>
+                    <button
+                      type="button"
+                      className="sw-approve-btn"
+                      onClick={() => {
+                        setApprovedMap((prev) => ({ ...prev, [workflowKey]: true }));
+                        setActiveAgent(2);
+                      }}
+                    >
+                      <CheckIcon className="sw-ico-xs" />
+                      {wf.approveLabel}
+                    </button>
+                  </>
+                )}
+              </footer>
+            </motion.article>
+          </AnimatePresence>
         </div>
       </section>
     </WorkspaceShell>

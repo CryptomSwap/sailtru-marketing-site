@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion-primitives";
 
 const KEYS = ["found", "ahead", "automate", "build"] as const;
 
@@ -10,15 +11,15 @@ export function TerritoryChapters() {
   return (
     <section id="territories" className="sp-section">
       <div className="sp-shell">
-        <header className="sp-intro">
+        <Reveal as="header" className="sp-intro" y={20} duration={0.74}>
           <p className="sp-eyebrow">{t("eyebrow")}</p>
           <h2 className="sp-heading">{t("title")}</h2>
           <p className="sp-lede">{t("lede")}</p>
-        </header>
+        </Reveal>
 
-        <ol className="sp-rows">
+        <StaggerGroup as="ol" className="sp-rows" stagger={0.085} delayChildren={0.04}>
           {KEYS.map((key, index) => (
-            <li key={key} className="sp-row">
+            <StaggerItem key={key} as="li" className="sp-row">
               <span className="sp-row__num" aria-hidden>
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -27,9 +28,9 @@ export function TerritoryChapters() {
                 <h3 className="sp-row__title">{t(`${key}.title`)}</h3>
                 <p className="sp-row__body">{t(`${key}.body`)}</p>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </div>
     </section>
   );

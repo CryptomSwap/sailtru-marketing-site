@@ -15,6 +15,7 @@ import "./harbor.css";
 import "./story-demos.css";
 import "./site-finish.css";
 import "./report-workspace.css";
+import "@/components/ui/motion-polish.css";
 
 /** Selector of the cobalt hero that opens /en and /he. */
 const HERO_SELECTOR = "#hero";

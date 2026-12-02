@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Link } from "@/i18n/navigation";
@@ -13,6 +13,7 @@ import { HeroScanSequence } from "./hero-scan-sequence";
 import "./home-v2.css";
 import "./field-hero-ref.css";
 import "./company-hero.css";
+import "@/components/ui/motion-polish.css";
 
 gsap.registerPlugin(useGSAP);
 
@@ -27,6 +28,7 @@ export function CompanyHero() {
   const stageRef = useRef<HTMLDivElement>(null);
   const gliderRef = useRef<HTMLSpanElement>(null);
   const previous = useRef<Service>("analysis");
+  const gliderBooted = useRef(false);
   const entranceBusy = useCobaltEntranceBusy();
 
   function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -43,48 +45,121 @@ export function CompanyHero() {
     document.getElementById(`tab-${service}`)?.focus();
   }
 
+  // Choreographed first-paint entrance for hero copy and product device (never touches [data-arrival-services])
+  useGSAP(
+    () => {
+      const stage = stageRef.current;
+      if (!stage) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const tabs = stage.querySelector<HTMLElement>(".company-tabs");
+      const firstItems = stage.querySelectorAll<HTMLElement>("#panel-analysis > *");
+      const deviceRig = stage.querySelector<HTMLElement>(".preview-rig");
+
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+      if (tabs) {
+        tl.fromTo(tabs, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, clearProps: "transform,opacity" }, 0.04);
+      }
+      if (firstItems.length) {
+        tl.fromTo(
+          firstItems,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.78, stagger: 0.075, clearProps: "transform,opacity" },
+          0.1
+        );
+      }
+      if (deviceRig) {
+        tl.fromTo(
+          deviceRig,
+          { opacity: 0, y: 24, scale: 0.982 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.9, clearProps: "transform,opacity" },
+          0.18
+        );
+      }
+    },
+    { scope: stageRef }
+  );
+
+  // Keep the tab glider locked to the active button on resize without animating
+  useEffect(() => {
+    const stage = stageRef.current;
+    const glider = gliderRef.current;
+    if (!stage || !glider) return;
+    const tablist = stage.querySelector<HTMLElement>(".company-tabs");
+    if (!tablist) return;
+
+    const syncInstant = () => {
+      const tab = stage.querySelector<HTMLButtonElement>(`#tab-${active}`);
+      if (!tab) return;
+      const box = tab.getBoundingClientRect();
+      const frame = tablist.getBoundingClientRect();
+      gsap.set(glider, { x: box.left - frame.left, width: box.width });
+    };
+
+    const ro = new ResizeObserver(syncInstant);
+    ro.observe(tablist);
+    return () => ro.disconnect();
+  }, [active, rtl]);
+
   useGSAP(
     () => {
       const stage = stageRef.current;
       const glider = gliderRef.current;
       if (!stage) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const tab = stage.querySelector<HTMLButtonElement>(`#tab-${active}`);
       if (tab && glider) {
         const parent = tab.parentElement;
         if (parent) {
           const box = tab.getBoundingClientRect();
           const frame = parent.getBoundingClientRect();
-          gsap.to(glider, {
-            x: box.left - frame.left,
-            width: box.width,
-            duration: 0.45,
-            ease: "power3.out"
-          });
+          const pos = { x: box.left - frame.left, width: box.width };
+          if (!gliderBooted.current || reduced) {
+            gsap.set(glider, pos);
+          } else {
+            gsap.to(glider, {
+              ...pos,
+              duration: 0.52,
+              ease: "power4.out"
+            });
+          }
+          gliderBooted.current = true;
         }
       }
 
       const from = previous.current;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const panes = services.map((service) => stage.querySelector<HTMLElement>(`#panel-${service}`));
       const going = services.indexOf(active) - services.indexOf(from);
       const dir = (rtl ? -1 : 1) * (going === 0 ? 1 : Math.sign(going));
 
       panes.forEach((pane, i) => {
         if (!pane) return;
-        gsap.killTweensOf(pane);
+        const children = Array.from(pane.children) as HTMLElement[];
+        gsap.killTweensOf([pane, ...children]);
         const on = services[i] === active;
         if (from === active || reduced) {
           gsap.set(pane, { autoAlpha: on ? 1 : 0, y: 0 });
+          gsap.set(children, { clearProps: "transform,opacity,filter" });
           return;
         }
         if (on) {
+          gsap.set(pane, { autoAlpha: 1, y: 0 });
           gsap.fromTo(
-            pane,
-            { autoAlpha: 0, y: 22 * dir },
-            { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.08 }
+            children,
+            { opacity: 0, y: 18 * dir, filter: "blur(3px)" },
+            {
+              opacity: 1,
+              y: 0,
+              filter: "blur(0px)",
+              duration: 0.62,
+              stagger: 0.055,
+              ease: "power4.out",
+              delay: 0.09,
+              clearProps: "filter"
+            }
           );
         } else if (services[i] === from) {
-          gsap.to(pane, { autoAlpha: 0, y: -14 * dir, duration: 0.22, ease: "power2.in" });
+          gsap.to(pane, { autoAlpha: 0, y: -12 * dir, duration: 0.22, ease: "power2.in" });
         } else {
           gsap.set(pane, { autoAlpha: 0, y: 0 });
         }

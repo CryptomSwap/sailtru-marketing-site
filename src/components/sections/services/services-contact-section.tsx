@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Reveal } from "@/components/ui/motion-primitives";
 
 const WHATSAPP_URL = "https://wa.me/972547634464";
 const CONTACT_EMAIL = "team@sailtru.com";
@@ -11,7 +12,7 @@ export function ServicesContactSection() {
   return (
     <section id="services-contact" className="sp-section sp-close">
       <div className="sp-shell sp-shell--narrow">
-        <div className="sp-close__panel">
+        <Reveal className="sp-close__panel" y={22} scale={0.99} duration={0.76}>
           <p className="sp-eyebrow">{t("kicker")}</p>
           <h2 className="sp-close__title">{t("title")}</h2>
           <p className="sp-close__body">{t("body")}</p>
@@ -29,7 +30,7 @@ export function ServicesContactSection() {
             </a>
           </div>
           <p className="sp-close__note">{t("note")}</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion-primitives";
 
 type OutcomeCard = {
   title: string;
@@ -16,15 +17,15 @@ export function ServicesOutcomesSection() {
   return (
     <section id="services-outcomes" className="sp-section">
       <div className="sp-shell">
-        <header className="sp-intro">
+        <Reveal as="header" className="sp-intro" y={20} duration={0.74}>
           <p className="sp-eyebrow">{t("kicker")}</p>
           <h2 className="sp-heading">{t("title")}</h2>
           <p className="sp-lede">{t("description")}</p>
-        </header>
+        </Reveal>
 
-        <ol className="sp-rows">
+        <StaggerGroup as="ol" className="sp-rows" stagger={0.085} delayChildren={0.04}>
           {cards.map((card, index) => (
-            <li key={card.title} className="sp-row">
+            <StaggerItem key={card.title} as="li" className="sp-row">
               <span className="sp-row__num" aria-hidden>
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -41,9 +42,9 @@ export function ServicesOutcomesSection() {
                   ))}
                 </ul>
               </div>
-            </li>
+            </StaggerItem>
           ))}
-        </ol>
+        </StaggerGroup>
       </div>
     </section>
   );

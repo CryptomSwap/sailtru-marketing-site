@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { SPRING_INDICATOR } from "@/components/ui/motion-primitives";
 import { CobaltArrival, HeaderReveal } from "./story-model";
+
+const SECTION_IDS = ["#find", "#sample-report", "#build-examples", "#work"] as const;
 
 /**
  * `afterHero` is a selector for a hero above the story. While that hero (which
@@ -16,6 +20,9 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(!afterHero);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
   const alternate = routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
 
   useEffect(() => {
@@ -30,6 +37,79 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
       document.body.classList.remove("nav-open");
     };
   }, [open]);
+
+  // Hairline GPU reading progress bar (reads cached maxScroll measured on resize)
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+    let maxScroll = 1;
+    let raf = 0;
+
+    const measureDoc = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      paint();
+    };
+
+    const paint = () => {
+      raf = 0;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      setScrolled(window.scrollY > 24);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+
+    measureDoc();
+    const ro = new ResizeObserver(measureDoc);
+    ro.observe(document.documentElement);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureDoc);
+    return () => {
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measureDoc);
+    };
+  }, []);
+
+  // Track which major section is currently in view for the gliding nav highlight
+  useEffect(() => {
+    const targets = SECTION_IDS.map((href) => ({
+      href,
+      el: document.querySelector<HTMLElement>(href)
+    })).filter((entry): entry is { href: (typeof SECTION_IDS)[number]; el: HTMLElement } => Boolean(entry.el));
+
+    if (!targets.length) return;
+    const visible = new Map<string, number>();
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const href = `#${entry.target.id}`;
+          if (entry.isIntersecting) {
+            visible.set(href, entry.intersectionRatio);
+          } else {
+            visible.delete(href);
+          }
+        }
+        let best: string | null = null;
+        let bestScore = -1;
+        for (const [href, ratio] of visible.entries()) {
+          if (ratio > bestScore) {
+            bestScore = ratio;
+            best = href;
+          }
+        }
+        if (best) setActiveHref(best);
+      },
+      { rootMargin: "-25% 0px -45% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+    );
+
+    targets.forEach(({ el }) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!afterHero) return;
@@ -75,7 +155,7 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
   ];
 
   return (
-    <header className={`hh${open ? " is-open" : ""}${shown ? "" : " is-parked"}`}>
+    <header className={`hh${open ? " is-open" : ""}${shown ? "" : " is-parked"}${scrolled ? " is-scrolled" : ""}`}>
       <div className="hh__bar">
         <Link href="/" className="hh__brand" aria-label={t("home")} onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,13 +164,24 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
         {/* The open sheet scrolls natively (Lenis skips it); the closed bar doesn't interrupt smooth wheel scrolling. */}
         <nav id="hh-nav" className="hh__nav" aria-label={t("nav")} data-lenis-prevent={open ? "" : undefined}>
           <ul>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={close}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {links.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.href}>
+                  {isActive ? (
+                    <motion.span
+                      layoutId="hh-active-pill"
+                      className="hh__active-pill"
+                      transition={SPRING_INDICATOR}
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                  <a href={link.href} className={isActive ? "is-active" : undefined} onClick={close}>
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
             <li className="hh__locale-item">
               <Link href={pathname} locale={alternate} className="hh__locale" aria-label={t("localeLabel")} onClick={close}>
                 {t("locale")}
@@ -114,6 +205,7 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
           <span className="hh__bars" aria-hidden />
         </button>
       </div>
+      <span ref={progressRef} className="hh__progress" aria-hidden="true" />
     </header>
   );
 }

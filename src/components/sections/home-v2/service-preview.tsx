@@ -1,9 +1,11 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
+import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { useRef } from "react";
 import { useLocale } from "next-intl";
+import { EASE_SILK } from "@/components/ui/motion-primitives";
 
 import { VisibilityWorkspace } from "./visibility-workspace";
 import { SolutionsWorkspace } from "./solutions-workspace";
@@ -38,16 +40,16 @@ export function ServicePreview({ service, pauseMotion = false }: { service: Serv
         } else if (on) {
           gsap.fromTo(
             pane,
-            { autoAlpha: 0, xPercent: rtl ? -3.5 : 3.5, scale: 0.99, pointerEvents: "auto" },
-            { autoAlpha: 1, xPercent: 0, scale: 1, duration: 0.45, ease: "power3.out", delay: 0.05 }
+            { autoAlpha: 0, xPercent: rtl ? -2.8 : 2.8, scale: 0.986, pointerEvents: "auto" },
+            { autoAlpha: 1, xPercent: 0, scale: 1, duration: 0.56, ease: "power4.out", delay: 0.06 }
           );
         } else {
           gsap.to(pane, {
             autoAlpha: 0,
-            xPercent: rtl ? 3 : -3,
-            scale: 0.992,
+            xPercent: rtl ? 2.4 : -2.4,
+            scale: 0.99,
             pointerEvents: "none",
-            duration: 0.2,
+            duration: 0.22,
             ease: "power2.in",
           });
         }
@@ -69,7 +71,19 @@ export function ServicePreview({ service, pauseMotion = false }: { service: Serv
             <i />
             <i />
             <span>SailTru</span>
-            <b>{serviceUrls[service]}</b>
+            <span className="preview-chrome__url-slot">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.b
+                  key={service}
+                  initial={{ opacity: 0, y: 7 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -7 }}
+                  transition={{ duration: 0.26, ease: EASE_SILK }}
+                >
+                  {serviceUrls[service]}
+                </motion.b>
+              </AnimatePresence>
+            </span>
           </div>
           <div ref={viewport} className="preview-viewport product-viewport">
             <div data-pane="analysis" inert={service !== "analysis"} aria-hidden={service !== "analysis"} className="preview-pane">
