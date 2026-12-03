@@ -1,14 +1,13 @@
 /* Shared inner-page language — mirrors homepage cobalt ATF + cool off-white body */
 
 .site-page {
-  --font-mono: var(--font-sans);
   --sp-bg: #f4f6fb;
   --sp-panel: #ffffff;
   --sp-ink: #0b1632;
   --sp-mute: #4a5878;
   --sp-line: rgba(11, 22, 50, 0.12);
   --sp-accent: #2f5bff;
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-family: var(--font-sans);
   background: var(--sp-bg);
   color: var(--sp-ink);
 }
@@ -215,7 +214,8 @@
   text-decoration: none;
 }
 
-.sp-hero .site-header__link--cta {
+.sp-hero .site-header__link--cta,
+.sp-hero .site-header__link--locale {
   display: none;
 }
 
@@ -284,19 +284,29 @@
 .sp-hero__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 5.5vw, 4rem);
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
   font-weight: 400;
-  letter-spacing: -0.038em;
-  line-height: 1.02;
+  letter-spacing: -0.024em;
+  line-height: 1.06;
   color: #fff;
+}
+
+.sp-hero__title em {
+  color: #aeffea;
+  font-style: italic;
+}
+
+[dir="rtl"] .sp-hero__title em,
+.locale-he .sp-hero__title em {
+  font-style: normal;
 }
 
 .sp-hero__body {
   margin: 1.15rem 0 0;
   max-width: 36rem;
   font-size: 1.05rem;
-  line-height: 1.55;
-  color: rgba(220, 236, 255, 0.78);
+  line-height: 1.6;
+  color: rgba(220, 236, 255, 0.84);
 }
 
 .sp-hero__actions {
@@ -374,7 +384,7 @@
 
 .sp-eyebrow {
   margin: 0 0 0.85rem;
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -385,10 +395,10 @@
 .sp-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
   font-weight: 400;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
+  letter-spacing: -0.022em;
+  line-height: 1.09;
   color: var(--sp-ink);
 }
 

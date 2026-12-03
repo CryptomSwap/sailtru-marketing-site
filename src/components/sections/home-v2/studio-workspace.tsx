@@ -584,9 +584,9 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
               <article className="sw-proof">
                 <span className="sw-proof__eyebrow">
                   <SparkleIcon className="sw-ico-xs" />
-                  {tr("Core positioning angle", "זווית המיצוב המרכזית")}
+                  {tr("Campaign angle", "כיוון הקמפיין")}
                 </span>
-                <blockquote>{tr("Own evening light and finished space — not floor plans.", "להוביל באור הטבעי ובחלל המוגמר — לא בתוכניות קומה.")}</blockquote>
+                <blockquote>{tr("Lead with warm evening light and real rooms instead of floor plans.", "לפתוח באור הערב הטבעי ובחללים המוגמרים במקום בתוכניות קומה.")}</blockquote>
                 <footer className="sw-action-bar">
                   <span className="sw-action-bar__tag">
                     <SparkleIcon className="sw-ico-xs" />

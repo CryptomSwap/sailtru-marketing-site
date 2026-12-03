@@ -111,12 +111,12 @@
 .field-headline--ref {
   font-family: var(--font-display);
   /* Longer question than the old two-beat line — size for ~2+1 lines, not word-stack */
-  font-size: clamp(2.65rem, 4.8vw, 3.85rem);
+  font-size: clamp(2.65rem, 4.6vw, 3.75rem);
   font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.024em;
   color: #fff;
-  max-width: 11.5ch;
+  max-width: 12ch;
 }
 
 .field-headline--ref .field-headline__line--lead,
@@ -125,7 +125,7 @@
   font-style: normal;
   font-weight: 400;
   font-size: 1em;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.024em;
   text-transform: none;
   text-wrap: balance;
   color: #fff;
@@ -136,8 +136,8 @@
   font-family: var(--font-display) !important;
   font-style: italic !important;
   font-weight: 400 !important;
-  font-size: 1.05em !important;
-  letter-spacing: -0.04em;
+  font-size: 1.04em !important;
+  letter-spacing: -0.024em;
   color: #7ee7ff !important;
   text-shadow:
     0 0 34px rgba(126, 231, 255, 0.45),

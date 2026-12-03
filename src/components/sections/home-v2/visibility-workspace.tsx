@@ -56,13 +56,13 @@ export function VisibilityWorkspace() {
   const rival = tr("Comp", "מתחרה");
   const labels = [`${rival} A`, `${rival} B`, your, `${rival} C`];
   const tabs = he
-    ? ["סקירה", "מנועי תשובות", "חיפוש בגוגל", "מתחרים"]
-    : ["Overview", "Answer Engines", "Google Search", "Competitors"];
+    ? ["סקירה", "חיפוש AI", "גוגל", "מתחרים"]
+    : ["Overview", "AI Search", "Google", "Competitors"];
   const metric = [
-    tr("Visibility Score", "ציון נראות"),
+    tr("Visibility", "נראות"),
     tr("Mention Rate", "שיעור אזכורים"),
-    tr("Google Visibility", "נראות בגוגל"),
-    tr("Share of Voice", "נתח נוכחות"),
+    tr("Google Search", "חיפוש בגוגל"),
+    tr("Share of Voice", "נוכחות בשוק"),
   ][tab];
 
   const rows: { question: string; provider: string; brand: BrandKey; missing: boolean; answer: string; action: string; sourcePath: string }[] = he
@@ -82,7 +82,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "ChatGPT" ? "chatgpt" : "perplexity",
           missing: false,
           answer: "מוזכרת לצד החלופות בזכות עמוד ההשוואה שלה.",
-          action: "עדכנו את עמוד ההשוואה כשההצעה מתעדכנת כדי למנוע שחיקת ציטוטים.",
+          action: "עדכנו את עמוד ההשוואה כשהמחירים או השירותים משתנים כדי שהתשובות יישארו מעודכנות.",
           sourcePath: "השוואה",
         },
         {
@@ -91,7 +91,7 @@ export function VisibilityWorkspace() {
           brand: model === "ChatGPT" ? "chatgpt" : model === "Perplexity" ? "perplexity" : "google",
           missing: false,
           answer: "מציגה תוצאות מדידות בסיפור לקוח.",
-          action: "קשרו לסיפור הלקוח מעמוד השירות כדי לחזק סמכות מקור.",
+          action: "קשרו לסיפור הלקוח מעמוד השירות כדי שלקוחות וכלי AI ימצאו אותו מיד.",
           sourcePath: "תוצאות לקוחות",
         },
       ]
@@ -102,7 +102,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "Perplexity" ? "perplexity" : "chatgpt",
           missing: true,
           answer: "and Comp B publish customer results that buyers can compare.",
-          action: "Add a quantified customer result to your comparison page to win the citation.",
+          action: "Add a real client result to your comparison page so AI tools mention you too.",
           sourcePath: "Customer results",
         },
         {
@@ -111,7 +111,7 @@ export function VisibilityWorkspace() {
           brand: model === "Gemini" ? "google" : model === "ChatGPT" ? "chatgpt" : "perplexity",
           missing: false,
           answer: "appears alongside the alternatives through its comparison page.",
-          action: "Refresh the comparison page when offers change to prevent citation decay.",
+          action: "Keep the comparison page up to date whenever your services change.",
           sourcePath: "Comparison",
         },
         {
@@ -367,14 +367,14 @@ export function VisibilityWorkspace() {
 
       <section className="sw-evidence">
         <header>
-          <strong>{tr("Prompt & citation evidence", "ראיות מפרומפטים וציטוטים")}</strong>
+          <strong>{tr("Real buyer questions", "שאלות אמיתיות של לקוחות")}</strong>
           <span className="sw-evidence__pill">{date(current)}</span>
         </header>
         <div className="sw-split">
           <div className="sw-list">
             <div className="sw-columns">
-              <b>{tr("Tracked prompt", "פרומפט במעקב")}</b>
-              <b>{tr("Answer Engine", "מנוע תשובות")}</b>
+              <b>{tr("Question", "שאלה")}</b>
+              <b>{tr("AI tool", "כלי AI")}</b>
               <b>{tr("Status", "מצב")}</b>
             </div>
             {rows.map((item, i) => (

@@ -18,11 +18,10 @@
   --gutter: clamp(20px, 4vw, 56px);
   --header-h: 64px;
   --hs-col: clamp(380px, 35vw, 540px);
-  --display: var(--font-display, var(--font-serif), "Fraunces", serif);
+  --display: var(--font-display, var(--font-serif), "Newsreader", Georgia, serif);
   --serif: var(--display);
-  --sans: var(--font-sans), "Heebo", system-ui, sans-serif;
-  --mono: var(--sans);
-  --font-mono: var(--sans);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
 
   position: relative;
   z-index: 2;
@@ -35,8 +34,6 @@
 .locale-he .harbor {
   --display: var(--sans);
   --serif: var(--sans);
-  --mono: var(--sans);
-  --font-mono: var(--sans);
 }
 
 /* The global page chrome (code-wave video, floating social stack) belongs to
@@ -57,8 +54,7 @@ body:has(.harbor)::before {
   position: relative;
   z-index: 2;
   /* The hero's share of the cobalt field the old homepage painted on <main>. */
-  --font-mono: var(--font-sans);
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-family: var(--font-sans);
   background: linear-gradient(180deg, #4f78ff 0%, #3d6cff 45%, #2f5bff 100%);
 }
 
@@ -413,9 +409,9 @@ html.lenis.lenis-stopped {
   margin: 0 0 20px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(42px, 5.6vw, 80px);
-  line-height: 0.99;
-  letter-spacing: -0.038em;
+  font-size: clamp(40px, 5.2vw, 74px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -423,15 +419,16 @@ html.lenis.lenis-stopped {
 .locale-he .hs-hero__title {
   font-family: var(--sans);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.028em;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
 }
 
-.hs-hero__title span {
+.hs-hero__line {
   display: block;
 }
 
 .hs-hero__accent {
+  display: inline;
   color: var(--cobalt);
   font-style: italic;
 }
@@ -443,8 +440,8 @@ html.lenis.lenis-stopped {
 .hs-hero__support {
   margin: 0 0 28px;
   max-width: 34em;
-  font-size: clamp(17px, 1.3vw, 19px);
-  line-height: 1.6;
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
+  line-height: 1.62;
   color: var(--ink-2);
 }
 
@@ -506,10 +503,10 @@ html.lenis.lenis-stopped {
   padding: 0 6px;
   border: 1.5px solid var(--cobalt);
   border-radius: 6px;
-  font-family: var(--sans);
+  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.02em;
 }
 
@@ -517,9 +514,9 @@ html.lenis.lenis-stopped {
   margin: 0 0 16px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(32px, 3.2vw, 48px);
-  line-height: 1.04;
-  letter-spacing: -0.032em;
+  font-size: clamp(32px, 3.1vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
   text-wrap: balance;
   color: var(--ink);
 }
@@ -527,8 +524,8 @@ html.lenis.lenis-stopped {
 .locale-he .hs-step__title {
   font-family: var(--sans);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.026em;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
 }
 
 .hs-word {
@@ -545,8 +542,8 @@ html.lenis.lenis-stopped {
   position: relative;
   margin: 0;
   padding-inline-start: 22px;
-  font-size: clamp(17px, 1.3vw, 20px);
-  line-height: 1.45;
+  font-size: clamp(16.5px, 1.25vw, 19px);
+  line-height: 1.48;
   color: var(--ink);
 }
 
