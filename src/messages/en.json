@@ -320,43 +320,43 @@
       "postTitle": "After dusk.",
       "postCopy": "Step inside a Northline home designed around the last light of the day."
     },
-    "title": "Win AI Search.",
-    "accent": "Ship custom AI.",
-    "intro": "Track AI Visibility and AEO across Answer Engines, deploy supervised agent workflows, and launch campaigns with SailTru Studio.",
-    "services": "Choose a pillar",
+    "title": "Be the one AI recommends.",
+    "accent": "Build what actually works.",
+    "intro": "See how ChatGPT, Perplexity, and Google describe your business, build custom AI workflows your team trusts, and launch campaigns with SailTru Studio.",
+    "services": "Choose an area",
     "meta": {
-      "title": "SailTru | AI Visibility (AEO), Custom AI & Studio",
-      "description": "Track your Visibility, Position, Sentiment, and Citations across Google and Answer Engines—then ship custom AI agent workflows and campaigns with SailTru Studio."
+      "title": "SailTru | AI Search, Custom AI & Studio",
+      "description": "See how buyers find you in Google and AI search, fix what slows your site down, and build custom AI workflows and campaigns that actually ship."
     },
     "analysis": {
-      "label": "AI Visibility & AEO",
-      "lead": "Win the answers",
-      "accent": "buyers trust.",
-      "line": "Track your Visibility, Position, Sentiment, and Citations across Google and Answer Engines—then get a prioritized action plan to outrank competitors.",
-      "report": "View sample AEO audit"
+      "label": "Search & AI",
+      "lead": "Be the one\n[[AI recommends.]]",
+      "accent": "",
+      "line": "See how ChatGPT, Perplexity, and Google describe your business today, where competitors beat you, and what to fix first.",
+      "report": "See a sample report"
     },
     "solutions": {
       "label": "Custom AI",
-      "lead": "Turn real workflows into",
-      "accent": "supervised AI agents.",
-      "line": "Pick one high-friction workflow. We wire specialist agents into your CRM, inbox, and company context—they research, draft, and stage updates; your team approves before anything ships.",
-      "cta": "Scope a workflow",
-      "subject": "Custom AI workflow scope",
-      "brief": "The workflow we want to automate with specialist agents is: "
+      "lead": "Hand off the\n[[repetitive work.]]",
+      "accent": "",
+      "line": "Pick one slow process your team repeats every day. We connect AI to your CRM, inbox, and docs so it prepares the drafts, and your team approves before anything goes out.",
+      "cta": "Tell us your workflow",
+      "subject": "Custom AI workflow",
+      "brief": "The workflow we want help automating is: "
     },
     "studio": {
       "label": "SailTru Studio",
-      "lead": "An AI campaign agent",
-      "accent": "trained on your market.",
-      "line": "Grounded in your AEO scan, social channels, and competitor benchmarks—SailTru Studio turns market gaps into video ads, social content, and campaign pages staged for your review.",
-      "cta": "Launch your Studio",
+      "lead": "Campaigns that actually\n[[sound like you.]]",
+      "accent": "",
+      "line": "Using your website, social channels, and competitor research, SailTru Studio turns what sets you apart into video ads, social posts, and landing pages ready for your review.",
+      "cta": "Start a Studio setup",
       "subject": "SailTru Studio setup",
-      "brief": "Our website, social channels, and target campaign output (video ads, social content, or campaign pages): "
+      "brief": "Our website, social channels, and what we want to create (video ads, social content, or landing pages): "
     }
   },
   "metadata": {
-    "title": "SailTru | AI Visibility (AEO), Custom AI & Studio",
-    "description": "SailTru tracks your AI Visibility, Citations, and conversion leaks across Google and Answer Engines—then ships the fixes, custom AI agent workflows, and Studio campaigns."
+    "title": "SailTru | AI Search, Custom AI & Studio",
+    "description": "SailTru shows where you lose buyers in Google, ChatGPT, and on your own site, then builds the fixes, custom AI workflows, and campaigns."
   },
   "common": {
     "skipToContent": "Skip to main content",
@@ -370,41 +370,41 @@
   },
   "nav": {
     "home": "Home",
-    "services": "Capabilities",
+    "services": "What we do",
     "howItWorks": "How we work",
-    "capabilities": "Capabilities",
+    "capabilities": "What we do",
     "approach": "Approach",
     "proof": "Work",
     "about": "How we work",
-    "beginDiagnosis": "Run AEO scan",
+    "beginDiagnosis": "Check my site",
     "work": "Work",
     "contact": "Contact"
   },
   "hero": {
-    "railLabel": "AI Visibility (AEO) · Custom AI · SailTru Studio",
-    "headlineAria": "Win the answers buyers trust.",
-    "headlineLineA": "Win the answers",
-    "headlineLineB": "buyers trust.",
+    "railLabel": "Search & AI · Custom AI · SailTru Studio",
+    "headlineAria": "Be the one AI recommends.",
+    "headlineLineA": "Be the one",
+    "headlineLineB": "AI recommends.",
     "headlineLineC": "",
     "headlineLineD": "",
-    "subtitle": "SailTru tracks your Visibility, Citations, and conversion leaks across Google and Answer Engines—then ships the fixes, custom AI workflows, and campaigns that compound.",
+    "subtitle": "See how ChatGPT, Perplexity, and Google talk about your business, where your site loses visitors, and what to fix first.",
     "methodology": "How we work",
     "mobile": {
-      "headline": "Win the answers buyers trust.",
-      "headlineLead": "Win the answers",
-      "headlineLoud": "buyers trust.",
-      "subtitle": "SailTru tracks your Visibility, Citations, and conversion leaks across Google and Answer Engines—then ships the fixes, custom AI workflows, and campaigns.",
-      "cta": "Run AEO scan",
+      "headline": "Be the one AI recommends.",
+      "headlineLead": "Be the one",
+      "headlineLoud": "AI recommends.",
+      "subtitle": "See how ChatGPT, Perplexity, and Google talk about your business, where your site loses visitors, and what to fix first.",
+      "cta": "Check my site",
       "credibility": {
-        "stem": "Tracked across",
-        "aria": "Tracked across {brands}"
+        "stem": "Checked across",
+        "aria": "Checked across {brands}"
       }
     },
     "urlScan": {
       "label": "Website URL",
       "placeholder": "yourcompany.com",
-      "runScan": "Run AEO scan →",
-      "analyze": "Analyze my site"
+      "runScan": "Check my site →",
+      "analyze": "Check my site"
     }
   },
   "problem": {
@@ -563,70 +563,70 @@
   },
   "servicesPage": {
     "metadata": {
-      "title": "Capabilities | SailTru",
-      "description": "AI Visibility (AEO), competitor benchmarking, Custom AI agent workflows, and SailTru Studio—one partner from audit to shipped execution."
+      "title": "What we do | SailTru",
+      "description": "Search and AI visibility, website and conversion fixes, custom AI workflows, and SailTru Studio. One team from audit to launch."
     },
     "hero": {
-      "kicker": "Capabilities",
-      "title": "From AEO visibility to shipped AI systems.",
-      "body": "SailTru helps teams win externally—across Google, Answer Engines, and conversion—and scale internally with supervised AI agents and SailTru Studio.",
-      "cta": "Book a demo"
+      "kicker": "What we do",
+      "title": "From search clarity to [[working AI systems.]]",
+      "body": "We help teams show up where buyers search, turn more visits into real conversations, and automate the repetitive work slowing the business down.",
+      "cta": "Book a call"
     },
     "philosophy": {
       "kicker": "How we work",
-      "title": "You hire us for measurable movement. Evidence is how we get there.",
-      "paragraph1": "Shipped systems move metrics—static decks don't.",
-      "paragraph2": "AEO prompt tracking, citation analysis, technical audits, and workflow scoping aren't padded line items—they're how we make sure every build hits the right bottleneck.",
-      "paragraph3": "Whether we fix citation gaps, wire a supervised agent team, or launch a Studio campaign, every move is backed by evidence."
+      "title": "You hire us for real progress. Evidence is how we get there.",
+      "paragraph1": "Live improvements move the business. Slide decks rarely do.",
+      "paragraph2": "Prompt checks, site audits, and workflow reviews are not extra filler. They keep us from building the wrong thing.",
+      "paragraph3": "Whether we are fixing how AI describes you, connecting an internal workflow, or launching a campaign, every step starts from what we actually observed."
     },
     "services": {
       "index": "01",
-      "kicker": "Capabilities",
-      "title": "WIN AI SEARCH · OUTPACE RIVALS · AUTOMATE · SHIP",
-      "description": "Each capability maps to measurable outcomes—not disconnected agency deliverables.",
+      "kicker": "What we do",
+      "title": "SEARCH & AI · CONVERSION · CUSTOM AI · STUDIO",
+      "description": "Four practical areas that connect together, instead of scattered agency tasks.",
       "items": [
         {
-          "title": "AEO & conversion audits",
-          "body": "Evidence-backed audits across Answer Engine citations, technical SEO, page speed, proof, and conversion paths—with baseline tracking.",
+          "title": "Search, AI & site audits",
+          "body": "A grounded review of how Google and AI tools describe you, how your pages load and convert, and what competitors do better.",
           "features": [
-            "Prompt & citation audit",
-            "UX & conversion flow",
+            "Real buyer prompt checks",
+            "UX & booking flow review",
             "Brand accuracy check",
-            "Competitor benchmark",
-            "Baseline metrics"
+            "Competitor comparison",
+            "Starting baseline"
           ]
         },
         {
-          "title": "SEO & AEO",
-          "body": "Visibility across Google Search and Answer Engines built for real buyer prompts—not vanity traffic.",
+          "title": "SEO & AI Search (AEO)",
+          "body": "Clearer pages, structured data, and technical cleanup so Google, ChatGPT, and Perplexity understand what you sell and recommend you.",
           "features": [
-            "Tracked prompt strategy",
-            "AI crawler access & schema",
-            "Citation-ready pages",
+            "Buyer question mapping",
+            "Crawler access & schema",
+            "Clearer service pages",
             "Answer Engine Optimization",
-            "Earned source roadmap"
+            "Proof & citation plan"
           ]
         },
         {
-          "title": "Custom AI & agent workflows",
-          "body": "Specialist agents connected to your CRM, inbox, and company context—drafting work with human approval gates.",
+          "title": "Custom AI workflows",
+          "body": "Focused AI tools connected to your CRM, inbox, and internal docs so your team spends less time on prep and still approves every output.",
           "features": [
-            "Lead qualification agents",
-            "Support & knowledge agents",
-            "Competitor watch briefs",
-            "Stack integrations",
-            "Human approval gates"
+            "Lead research & briefs",
+            "Support reply drafts",
+            "Weekly competitor notes",
+            "CRM & Slack connections",
+            "Human sign-off built in"
           ]
         },
         {
-          "title": "Websites, apps & SailTru Studio",
-          "body": "High-converting campaign pages, internal tools, and AI-powered creative built from your brand context.",
+          "title": "Websites & SailTru Studio",
+          "body": "Fast, clear landing pages, internal tools, and video or social campaigns grounded in how your business actually sounds.",
           "features": [
-            "Conversion-first pages",
-            "Campaign video & social",
+            "Focused service pages",
+            "Video ads & social posts",
             "Internal dashboards",
-            "API integrations",
-            "Scale-ready builds"
+            "API & tool integrations",
+            "Built to grow cleanly"
           ]
         }
       ]
@@ -638,31 +638,31 @@
       "railLabel": "Engagement process",
       "steps": [
         {
-          "label": "Benchmark",
-          "title": "Map the real baseline before building",
-          "body": "We audit your Visibility Score, citations, competitors, conversion leaks, and operational bottlenecks—then rank the highest-impact actions first."
+          "label": "Check",
+          "title": "See where things actually stand",
+          "body": "We review your live site, search and AI answers, competitors, and daily bottlenecks, then rank what is worth fixing first."
         },
         {
-          "label": "Build & optimize",
-          "title": "Ship with evidence behind every move",
-          "body": "SEO & AEO upgrades, conversion fixes, supervised agent workflows, or Studio campaigns—prioritized by impact and shipped with clear ownership."
+          "label": "Build",
+          "title": "Ship the highest-value fixes",
+          "body": "Updated pages, technical SEO and schema fixes, custom AI workflows, or Studio campaigns. Clear scope, one owner, real launch dates."
         },
         {
-          "label": "Integrate",
-          "title": "Wire into your stack with approval gates",
-          "body": "We don't ship and vanish. Workflows connect cleanly into your CRM, Slack, and CMS, with clear review steps your team trusts."
+          "label": "Connect",
+          "title": "Fit cleanly into your tools",
+          "body": "We do not build isolated demos. Everything plugs into your CRM, Slack, inbox, and CMS with clear review steps your team trusts."
         },
         {
-          "label": "Measure",
-          "title": "Track impact and compound what works",
-          "body": "We compare before and after against your baseline, double down on what moved, and queue the next highest-leverage action."
+          "label": "Follow up",
+          "title": "Compare results against day one",
+          "body": "We check real numbers against the baseline we saved, keep what worked, adjust what did not, and pick the next move."
         }
       ]
     },
     "outcomes": {
       "index": "03",
-      "kicker": "Outcomes",
-      "title": "Evidence over claims.",
+      "kicker": "Results",
+      "title": "Real work, honestly reported.",
       "description": "Verified client outcomes we have permission to share. We never publish numbers we cannot stand behind.",
       "cards": [
         {
@@ -679,19 +679,19 @@
     "contact": {
       "index": "04",
       "kicker": "Contact",
-      "title": "Tell us what you want to win next.",
-      "body": "Share your website and goal—an AEO audit, SEO & conversion fixes, a Custom AI workflow, or SailTru Studio. We'll return a focused scope and practical next step.",
+      "title": "Tell us what you’re trying to fix.",
+      "body": "Send over your website and what you want help with: a search and AI audit, site updates, a custom AI workflow, or SailTru Studio. We will reply with a straight answer and a practical next step.",
       "emailCta": "Email us",
       "whatsappCta": "WhatsApp",
       "note": "Typical response · within 2 business days"
     }
   },
   "diagnostics": {
-    "hudStatus": "AEO audit complete",
-    "hudLabel": "AEO Diagnostic",
+    "hudStatus": "Site check complete",
+    "hudLabel": "Site Check",
     "hudSignals": "{count} findings",
     "chromeUrl": "preview.local",
-    "chromeSignalLabel": "AEO & Site Scan",
+    "chromeSignalLabel": "Search & Site Check",
     "severity": {
       "low": "low",
       "medium": "medium",
@@ -700,43 +700,43 @@
     "cards": [
       {
         "id": "trust",
-        "eyebrow": "TRUST & PROOF",
-        "title": "Proof below category benchmark",
-        "body": "−34% vs category median",
+        "eyebrow": "PROOF",
+        "title": "Little proof near the offer",
+        "body": "−34% vs local competitors",
         "severity": "high"
       },
       {
         "id": "conversion",
-        "eyebrow": "CONVERSION",
-        "title": "Booking flow missing",
-        "body": "CTA hierarchy conflict",
+        "eyebrow": "BOOKING",
+        "title": "No direct way to book",
+        "body": "Contact buried in footer",
         "severity": "medium"
       },
       {
         "id": "visibility",
-        "eyebrow": "AI VISIBILITY",
-        "title": "AEO schema incomplete",
+        "eyebrow": "AI SEARCH",
+        "title": "Schema markup incomplete",
         "body": "Schema coverage ≈ 41%",
         "severity": "medium"
       },
       {
         "id": "lcp",
-        "eyebrow": "PERFORMANCE",
-        "title": "Largest contentful paint slow",
+        "eyebrow": "SPEED",
+        "title": "Slow mobile load time",
         "body": "3.8s · target < 2.5s",
         "severity": "high"
       },
       {
         "id": "ttfb",
-        "eyebrow": "SPEED",
-        "title": "Server response delayed",
+        "eyebrow": "SERVER",
+        "title": "Slow initial response",
         "body": "TTFB 846ms · p75 628ms",
         "severity": "medium"
       },
       {
         "id": "assets",
-        "eyebrow": "TECHNICAL",
-        "title": "Render-blocking payload",
+        "eyebrow": "CODE",
+        "title": "Heavy blocking scripts",
         "body": "1.2MB JS · 4 blocking scripts",
         "severity": "medium"
       }
@@ -756,65 +756,65 @@
   "howWeWorkPage": {
     "metadata": {
       "title": "How we work | SailTru",
-      "description": "How SailTru benchmarks AI Visibility (AEO), ships prioritized fixes and Custom AI workflows, and measures before-and-after impact."
+      "description": "How SailTru checks your search and AI presence, builds fixes and custom AI workflows, and checks what actually improved."
     },
     "index": "01",
     "kicker": "How we work",
-    "title": "We don't stop at the audit.",
-    "intro": "SailTru benchmarks where you lose citations and conversions, prioritizes the highest-impact actions, and ships the fixes and AI systems to move them.",
+    "title": "We find what’s broken, then [[help you fix it.]]",
+    "intro": "First we check where you lose buyers in Google, AI tools, and on your own site. Then we rank the fixes and build them with your team.",
     "sections": {
       "loop": {
-        "title": "Benchmark, prioritize, ship",
-        "body": "See where you stand in Google and Answer Engines. Rank what matters most. Ship the fix and track impact."
+        "title": "Check, prioritize, build",
+        "body": "See how buyers find you today. Pick the highest-value fixes first. Launch the updates and check the results."
       },
       "diagnosis": {
-        "title": "Evidence-backed AEO & site audits",
-        "body": "We audit tracked prompts, citations, brand accuracy, competitors, and conversion leaks—using live evidence, never guesswork."
+        "title": "Audits backed by real screenshots",
+        "body": "We test real buyer questions, review your live pages, and compare local competitors so every recommendation comes with proof."
       },
       "implementation": {
-        "title": "Shipped systems with approval gates",
-        "body": "We deliver AEO upgrades, high-converting pages, supervised AI agent workflows, and Studio campaigns—with human sign-off built in."
+        "title": "Working systems with human review",
+        "body": "We build updated web pages, cleaner schema, custom AI workflows, and Studio campaigns, with your team approving before anything goes out."
       },
       "verification": {
-        "title": "Measured impact, honestly reported",
-        "body": "We compare before and after against an agreed baseline—reporting verified gains and honest inconclusive outcomes alike."
+        "title": "Honest follow-up after launch",
+        "body": "We compare before and after against the starting numbers we agreed on, sharing clear wins and honest flat results alike."
       }
     },
-    "cta": "Book a demo"
+    "cta": "Book a call"
   },
   "contactPage": {
     "metadata": {
       "title": "Contact | SailTru",
-      "description": "Book a demo or email SailTru to run an AEO audit, scope a Custom AI workflow, or launch SailTru Studio."
+      "description": "Book a call or email SailTru to review your site, scope a custom AI workflow, or set up SailTru Studio."
     },
     "index": "01",
     "kicker": "Contact",
-    "title": "Let's pinpoint what to win next.",
-    "intro": "Share your website and goal—an AEO audit, Custom AI agent workflow, or SailTru Studio. We'll return a focused scope and practical next step.",
+    "title": "Tell us what you’re [[trying to fix.]]",
+    "intro": "Share your website and what you have in mind: a search and AI audit, a custom AI workflow, or SailTru Studio. We will get back to you with a clear, practical next step.",
     "steps": [
-      "Share your site, market, and primary goal",
-      "We run an initial AEO & conversion read",
-      "You get a prioritized scope and clear next step"
+      "Share your site and what you want to improve",
+      "We take a first look at your pages and search presence",
+      "We send back a short scope and a sensible next step"
     ],
-    "calendlyCta": "Book on Calendly",
-    "panelTitle": "Book a demo or write us."
+    "calendlyCta": "Book a time on Calendly",
+    "panelTitle": "Book a call or send a note."
   },
   "workPage": {
     "metadata": {
       "title": "Work | SailTru",
-      "description": "Verified client outcomes and testimonials from SailTru delivery work."
+      "description": "Client stories and verified outcomes from SailTru projects."
     },
     "index": "01",
     "kicker": "Work",
-    "title": "What clients say",
-    "intro": "Verified testimonials from teams we've partnered with. Metrics only when we have permission to share them.",
+    "title": "What [[clients]] say about working with us.",
+    "intro": "Real words from teams we have worked with. We only share numbers when clients give us permission.",
     "testimonials": [
       {
         "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
         "attribution": "Laba Records"
       }
     ],
-    "cta": "Book a demo"
+    "cta": "Book a call"
   },
   "homeV2": {
     "productStage": {
@@ -1105,39 +1105,39 @@
   },
   "servicesV2": {
     "chapters": {
-      "eyebrow": "Capabilities",
-      "title": "What we ship",
-      "lede": "Measurable capabilities from AEO visibility to supervised AI agents—not disconnected agency tasks.",
+      "eyebrow": "What we do",
+      "title": "Four ways we help",
+      "lede": "Practical work across search, websites, custom AI, and campaigns, all under one roof.",
       "found": {
-        "name": "AI Visibility & AEO",
-        "title": "Win the answers buyers trust.",
-        "body": "Answer Engine Optimization (AEO), Google SEO, AI crawler access, schema, and citation-ready pages tuned to real buyer prompts."
+        "name": "Search & AI (SEO / AEO)",
+        "title": "Show up when buyers ask Google or AI.",
+        "body": "Clearer service pages, technical SEO, schema markup, and proof that Google, ChatGPT, and Perplexity can actually read and recommend."
       },
       "ahead": {
-        "name": "Competitor Benchmark",
-        "title": "See where rivals win citations—and outpace them.",
-        "body": "Prompt-level competitive benchmarks, brand accuracy checks, and live conversion audits that surface the highest-impact move."
+        "name": "Competitor review",
+        "title": "See why competitors get picked first.",
+        "body": "Side-by-side checks of buyer prompts, brand accuracy, and live site experience so you see exactly where you fall behind."
       },
       "automate": {
-        "name": "Custom AI",
-        "title": "Turn repetitive workflows into supervised agent teams.",
-        "body": "Lead qualification, support drafting, competitor watch, and ops workflows wired into your stack with approval gates."
+        "name": "Custom AI workflows",
+        "title": "Hand off the repetitive prep work.",
+        "body": "Lead research, support drafts, competitor notes, and internal ops connected to your CRM and inbox, with human approval before anything sends."
       },
       "build": {
         "name": "Websites & SailTru Studio",
-        "title": "Ship pages, tools, and campaigns grounded in your market.",
-        "body": "Conversion-first sites, custom internal software, and SailTru Studio creative campaigns built from live brand context."
+        "title": "Pages, tools, and campaigns that sound like you.",
+        "body": "Fast landing pages, custom internal tools, and video or social campaigns grounded in your real work and market."
       }
     }
   },
   "freemium": {
     "gate": {
       "metadataTitle": "Log in | SailTru",
-      "metadataDescription": "Log in or create a free SailTru account to view your first AEO finding.",
+      "metadataDescription": "Log in or create a free SailTru account to view your first site finding.",
       "kicker": "Free preview",
       "title": "Log in or create an account.",
-      "body": "View the first finding for {host}. Full prompt tracking and action plans unlock when you start a project.",
-      "bodyNoHost": "Log in to open your workspace. New here? This creates your free preview account.",
+      "body": "See the first finding for {host}. Full prompt checks and action plans open up when you start a project.",
+      "bodyNoHost": "Log in to open your workspace. New here? This creates a free preview account.",
       "emailLabel": "Work email",
       "emailPlaceholder": "you@company.com",
       "submit": "Continue",
@@ -1147,32 +1147,32 @@
     },
     "dashboard": {
       "metadataTitle": "Workspace | SailTru",
-      "metadataDescription": "A free SailTru preview with one open finding. Live prompt tracking stays off until you start a project.",
+      "metadataDescription": "A free SailTru preview with one open finding. Live tracking starts when you launch a project.",
       "kicker": "Preview",
-      "title": "One finding is unlocked.",
-      "lede": "Free preview accounts show a single sample finding for {host}. Full AEO tracking starts when you launch an audit.",
+      "title": "One finding is open.",
+      "lede": "Free preview accounts show a single sample finding for {host}. Full checks start when you kick off an audit.",
       "sample": "Sample",
-      "openLabel": "Unlocked",
+      "openLabel": "Open",
       "lockedLabel": "Locked",
       "lockedNote": "Included when you start an audit",
       "upgrade": "Start an audit",
       "signOut": "Log out",
-      "emptyTitle": "Run an AEO scan, then log in.",
-      "emptyBody": "The preview workspace opens from the homepage AEO scan.",
-      "emptyCta": "Back to scan"
+      "emptyTitle": "Run a site check, then log in.",
+      "emptyBody": "The preview workspace opens from the homepage site check.",
+      "emptyCta": "Back to check"
     }
   },
   "harbor": {
     "meta": {
-      "title": "SailTru — Win AI Search. Ship what matters.",
-      "description": "SailTru audits your AI Visibility (AEO), Google SEO, competitors, and conversion leaks—then ships the pages, Custom AI agent workflows, and Studio campaigns that move metrics."
+      "title": "SailTru — Be the one AI recommends. Build what works.",
+      "description": "SailTru shows how buyers find you in Google and AI search, where your site loses them, and then builds the fixes, custom AI workflows, and campaigns."
     },
     "header": {
       "how": "How it works",
-      "report": "Sample AEO audit",
-      "build": "What we ship",
+      "report": "Sample report",
+      "build": "What we build",
       "work": "Client work",
-      "contact": "Book a demo",
+      "contact": "Book a call",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "locale": "עברית",
@@ -1181,128 +1181,128 @@
       "nav": "Primary navigation"
     },
     "hero": {
-      "titleA": "Win AI Search.",
-      "titleB": "Ship what matters.",
-      "support": "See where Answer Engines and slow pages cost you pipeline—and fix it. We turn AEO benchmarks and conversion audits into high-converting pages, Custom AI agents, and SailTru Studio campaigns.",
-      "primary": "View sample AEO audit",
-      "secondary": "Book a demo",
-      "note": "Already know what you need built? Bring us the workflow directly—no audit required.",
+      "titleA": "See how buyers [[really find you.]]",
+      "titleB": "Then build what’s missing.",
+      "support": "We check how people find you on Google and AI tools, where your website loses them, and which tasks your team still does by hand. Then we build the pages, workflows, and campaigns to fix it.",
+      "primary": "See a sample report",
+      "secondary": "Book a call",
+      "note": "Already know what you want built? Skip the audit and bring us the project directly.",
       "cue": "See how it works"
     },
     "story": {
-      "badge": "Illustrative example",
+      "badge": "Example walkthrough",
       "find": {
-        "label": "AI Visibility & AEO",
-        "title": "See what Answer Engines say about you.",
+        "label": "Search & AI",
+        "title": "See who [[AI recommends]] instead of you.",
         "lines": [
-          "A buyer prompts ChatGPT for a recommendation.",
-          "The answer cites two rivals and misclassifies the studio as residential-only.",
-          "That inaccurate brand claim and citation gap become a prioritized finding."
+          "A buyer asks ChatGPT who to hire for an office redesign.",
+          "It names two competitors and calls the studio residential-only.",
+          "We log the exact question, the reply, and why they were missed."
         ],
-        "titleLead": "See what Answer Engines",
-        "titleAccent": "say about you.",
-        "summary": "We monitor buyer prompts across ChatGPT, Perplexity, and Google—surfacing missed citations, inaccurate brand claims, and where competitors win the recommendation.",
+        "titleLead": "See who",
+        "titleAccent": "AI recommends",
+        "summary": "We test real questions your buyers ask in ChatGPT, Perplexity, and Google. You see where you are missing, where you are described wrong, and who gets picked instead.",
         "stages": [
-          "Prompt",
-          "Response",
-          "Citation gap"
+          "Question",
+          "Answer",
+          "What’s missed"
         ]
       },
       "evidence": {
-        "label": "Live AEO & site audit",
-        "title": "Find what’s silently costing you deals.",
+        "label": "Live site review",
+        "title": "Spot where your site [[loses buyers.]]",
         "lines": [
-          "SailTru scans the live page like a buyer, a search crawler, and an Answer Engine.",
-          "4 leaks surface at once: 4.2s mobile LCP, zero inline proof, missing AEO schema, and no instant booking.",
-          "Every issue ties to live evidence—zero guesswork."
+          "We open the live office page like a real visitor and a search crawler.",
+          "Four issues stand out: a 4.2s mobile load, no project proof, missing schema, and no easy way to book a call.",
+          "Every finding comes with a screenshot and a clear source."
         ],
-        "titleLead": "Find what’s silently",
-        "titleAccent": "costing you deals.",
-        "summary": "We audit the live experience from first click to booked call—surfacing speed, proof, AEO schema, and conversion leaks your analytics alone miss.",
+        "titleLead": "Spot where your site",
+        "titleAccent": "loses buyers.",
+        "summary": "We review your live pages from first click to booked call, catching slow loads, missing proof, broken schema, and friction that analytics alone misses.",
         "stages": [
-          "Scan",
-          "4 Leaks",
-          "Evidence"
+          "Check",
+          "4 Issues",
+          "Proof"
         ]
       },
       "report": {
-        "label": "Prioritized Action Plan",
-        "title": "Know what to fix first.",
+        "label": "Priority plan",
+        "title": "Know what to [[fix first.]]",
         "lines": [
-          "AEO citations, competitor benchmarks, speed, and conversion findings converge.",
-          "The commercial conversion leak ranks #1 by relative impact.",
-          "Every action ties directly to captured prompt and page evidence."
+          "Search, AI answers, competitor notes, and page issues come together in one list.",
+          "The missing booking flow on office pages lands at #1.",
+          "Every item explains what we saw, why it matters, and what to change."
         ],
         "titleLead": "Know what to",
         "titleAccent": "fix first.",
-        "summary": "Get a prioritized action plan with captured evidence, relative impact, and exact technical and content moves to ship next.",
+        "summary": "Instead of a huge PDF that collects dust, you get a short ranked list of fixes backed by real screenshots and prompt captures.",
         "stages": [
           "Findings",
           "Priority",
-          "Action"
+          "Plan"
         ]
       },
       "build": {
-        "label": "Website & AEO delivery",
-        "title": "Turn the audit into a shipped fix.",
+        "label": "Design & build",
+        "title": "Turn findings into [[live changes.]]",
         "lines": [
-          "All four audited leaks become one sharp build brief.",
-          "Fast media, inline proof, AEO schema, and instant booking go live together.",
-          "The upgraded page ships—ready to track against baseline."
+          "The four issues on the office page become one clean update.",
+          "Faster photos, real project proof, clean schema, and a quick call booking form go live together.",
+          "Your team can build from our brief, or we ship it for you."
         ],
-        "titleLead": "Turn the audit into",
-        "titleAccent": "a shipped fix.",
-        "summary": "We ship the citation-ready pages, schema fixes, and conversion upgrades your site needs—with clear scope and measurable outcomes.",
+        "titleLead": "Turn findings into",
+        "titleAccent": "live changes.",
+        "summary": "We do not hand over a checklist and disappear. We redesign the page, fix the code and schema, and get the updated experience live.",
         "stages": [
-          "Scope",
+          "Brief",
           "Build",
-          "Ship"
+          "Launch"
         ]
       },
       "workflow": {
-        "label": "Custom AI & agents",
-        "title": "Your real workflow. Supervised AI agents.",
+        "label": "Custom AI",
+        "title": "AI drafts the work. [[Your team]] approves.",
         "lines": [
-          "Research the company behind every new inbound lead.",
-          "Draft a sales brief grounded in your brand context and past projects.",
-          "Your team reviews at the approval gate before anything moves on.",
-          "Sync the approved brief straight into the right HubSpot deal."
+          "A new lead comes in, and the workflow researches the company automatically.",
+          "It writes a short call brief using your past projects and pricing notes.",
+          "Your team reviews and edits the brief before anything moves forward.",
+          "Once approved, the deal and notes land neatly in HubSpot."
         ],
-        "titleLead": "Your real workflow.",
-        "titleAccent": "Supervised AI agents.",
-        "summary": "We wire specialist agents into your CRM, inbox, and company context—they research, draft, and stage updates; your team approves before anything ships.",
+        "titleLead": "AI drafts the work.",
+        "titleAccent": "Your team approves.",
+        "summary": "We connect AI to your CRM, inbox, and past projects. It handles the research and first drafts, then pauses for your team to sign off before anything goes out.",
         "stages": [
           "Research",
           "Brief",
-          "Approval",
+          "Review",
           "CRM Sync"
         ]
       },
       "review": {
-        "label": "Impact & iteration",
-        "title": "Track what moved. Ship what’s next.",
+        "label": "Follow-through",
+        "title": "Check what [[actually worked.]]",
         "lines": [
-          "For this release, track Visibility, citations, and booked scoping calls.",
-          "Compare before and after against your agreed baseline.",
-          "Keep, refine, or move straight to the next prioritized action."
+          "For this update, we watch AI mentions and booked scoping calls.",
+          "We compare before and after over the same window using the baseline we saved.",
+          "Keep what worked, tweak what did not, and move on to the next priority."
         ],
-        "titleLead": "Track what moved.",
-        "titleAccent": "Ship what’s next.",
-        "summary": "We agree on baseline metrics before launch, compare before and after, and use real impact data to queue the next move.",
+        "titleLead": "Check what",
+        "titleAccent": "actually worked.",
+        "summary": "Before we launch, we agree on what success looks like. Afterward, we compare real numbers against that baseline and decide what to tackle next.",
         "stages": [
           "Baseline",
           "Compare",
-          "Next action"
+          "Next step"
         ]
       },
       "close": {
-        "titleA": "Start with an AEO audit.",
-        "titleB": "Or scope your build directly.",
-        "body": "Get a prioritized plan to win AI Search and conversion—or bring us the Custom AI workflow or Studio setup you're ready to ship.",
-        "reportTitle": "Run an AEO & growth audit",
-        "reportBody": "Your tracked prompts, Answer Engine citations, competitors, and live site leaks—ranked by impact.",
-        "projectTitle": "Ship a Custom AI or Studio build",
-        "projectBody": "Supervised agent teams, conversion-first pages, and SailTru Studio campaigns. Scoped directly—no audit required."
+        "titleA": "Start with a [[clear audit.]]",
+        "titleB": "Or bring us the [[project.]]",
+        "body": "Want to see where you lose search, AI mentions, and leads? Start with an audit. Already know what you want built? We can jump straight into scoping.",
+        "reportTitle": "Start with a site & AI audit",
+        "reportBody": "Your real buyer prompts, AI answers, competitor notes, and live site issues, ranked by what matters most.",
+        "projectTitle": "Build a Custom AI or Studio project",
+        "projectBody": "Custom AI workflows, sharper web pages, and SailTru Studio campaigns. Scoped directly, no audit needed."
       }
     },
     "site": {
@@ -1314,7 +1314,7 @@
         "Journal"
       ],
       "title": "Office interiors",
-      "lead": "We design workplaces people want to come back to—from first layout to final furniture.",
+      "lead": "We design workplaces people want to come back to, from first layout to final furniture.",
       "bullets": [
         "Space planning and layouts",
         "Furniture and lighting",
@@ -1326,95 +1326,95 @@
         "Careers",
         "Contact"
       ],
-      "observed": "Live AEO & DOM scan",
-      "caveat": "4 leaks detected in live DOM, speed, and AEO schema scan. Revenue impact verified with analytics.",
+      "observed": "Live page check",
+      "caveat": "Four issues spotted in a live page, speed, and schema check. Exact lead impact is verified with analytics.",
       "serviceOk": "Offer copy is readable",
-      "footerOnly": "Dead-end contact link",
-      "missing": "No scope, proof, or instant booking",
-      "where": "Scanned on"
+      "footerOnly": "Contact link buried in footer",
+      "missing": "No proof, timeline, or quick way to book",
+      "where": "Checked on"
     },
     "report": {
-      "title": "AEO & Growth Audit",
+      "title": "Search & Site Audit",
       "business": "Example Studio",
-      "coverageLabel": "What we audited",
+      "coverageLabel": "What we checked",
       "coverage": [
-        "Conversion & UX",
-        "Competitor benchmark",
+        "Site & booking flow",
+        "Competitors",
         "Google SEO",
-        "AI Visibility (AEO)"
+        "AI search"
       ],
       "findings": [
         {
           "id": "F01",
-          "area": "Conversion & UX",
-          "title": "No scope, proof, or instant booking beside the offer",
-          "observed": "On all four commercial service pages, buyers hit a 4.2s mobile LCP, zero case proof near the offer, missing AEO schema, and no instant way to scope or book a call.",
-          "evidence": "Live scan of /services/office-interiors and three other service pages: 4.8 MB hero media, 0 trust signals above the fold, and no direct booking flow. Two local rivals let buyers scope and book in under a minute.",
-          "why": "High-intent B2B buyers comparing studios won’t hunt through menus or wait on blind forms—they shortlist the provider that proves fit and lets them book immediately.",
-          "action": "Embed client proof, a clear timeline anchor, and an instant 15-minute scoping call widget beside each service—and compress hero media for sub-1.5s mobile load.",
-          "uncertainty": "We measure layout, speed, and schema publicly. Analytics access verifies exact mobile drop-off and booked-call lift."
+          "area": "Site & booking",
+          "title": "No proof, timeline, or way to book beside the service",
+          "observed": "Across all four office service pages, visitors hit a 4.2s mobile load, zero project examples near the offer, missing schema, and no direct way to ask for a quote or book a call.",
+          "evidence": "Live check of /services/office-interiors and three other service pages: a 4.8 MB hero image, no project proof near the top, and no booking form. Two local competitors let visitors book a call in under a minute.",
+          "why": "Busy B2B buyers comparing studios will not hunt through footer links or fill out vague forms. They call the studio that shows relevant work and makes booking effortless.",
+          "action": "Add two office project examples, a realistic timeline, and a quick 15-minute call booking box beside each service, and compress the hero photo so mobile loads under 1.5s.",
+          "uncertainty": "We can measure speed, layout, and schema publicly. Analytics access confirms exact mobile drop-off and booked-call lift."
         },
         {
           "id": "F02",
-          "area": "AI Visibility (AEO)",
-          "title": "Inaccurate AI framing: Answer Engines list the studio as residential-only",
-          "observed": "Across tracked commercial office prompts, ChatGPT and Perplexity misclassified Example Studio as a residential designer while citing two local rivals.",
-          "evidence": "Captured responses and citation sources from ChatGPT, Perplexity, and Google AI Overviews, logged with exact prompts and run date.",
-          "why": "When Answer Engines repeat outdated positioning, commercial buyers prompting AI for office studios never see you on the shortlist.",
-          "action": "Publish dedicated commercial office pages with structured AEO schema, align third-party profiles, and ship office case studies engines can cite.",
-          "uncertainty": "AI answers shift by prompt, model version, and region. We benchmark observed responses and citations—never guaranteed rankings."
+          "area": "AI search",
+          "title": "AI tools describe the studio as residential-only",
+          "observed": "When asked about local office interior designers, ChatGPT and Perplexity described Example Studio as a home designer while recommending two local competitors.",
+          "evidence": "Saved answers and sources from ChatGPT, Perplexity, and Google AI Overviews, logged with the exact questions and date.",
+          "why": "When AI assistants repeat outdated positioning, office buyers asking for recommendations never even see your name on the shortlist.",
+          "action": "Publish dedicated office-design pages with clean schema, update outside directory profiles, and add office case studies that search and AI tools can clearly read.",
+          "uncertainty": "AI answers vary by wording, model version, and location. We document what we actually observed and never promise guaranteed AI placements."
         },
         {
           "id": "F03",
           "area": "Competitors",
-          "title": "Rivals publish clear delivery timelines; Example Studio doesn’t",
-          "observed": "Two of three benchmarked competitors display stage-by-stage timelines from discovery call to handover. Example Studio’s pages omit process details entirely.",
-          "evidence": "Side-by-side capture of competitor service pages and Example Studio's service and about pages taken on the same audit date.",
-          "why": "Both human buyers and Answer Engines favor providers who state clear scope, timelines, and deliverables up front.",
-          "action": "Add a structured “How a project works” block with typical stages, timelines, and deliverables on every commercial service page.",
-          "uncertainty": "Competitor pages reflect public claims, not delivery reality. Typical timelines should reflect Example Studio's actual completed projects."
+          "title": "Competitors explain their process; Example Studio doesn’t",
+          "observed": "Two of the three local competitors walk visitors through clear project stages from first call to handover. Example Studio’s pages leave the process completely blank.",
+          "evidence": "Side-by-side screenshots of competitor service pages and Example Studio’s service and about pages captured on the same day.",
+          "why": "Both people and AI search tools trust businesses that explain timelines, stages, and what happens after the first call.",
+          "action": "Add a plain “How a project works” section with typical stages, rough timelines, and deliverables on each commercial service page.",
+          "uncertainty": "Competitor pages only show what they claim publicly. Your timelines should reflect how Example Studio actually delivers projects."
         }
       ],
       "fields": {
         "observed": "What we found",
-        "evidence": "Supporting evidence",
+        "evidence": "Supporting proof",
         "why": "Why it matters",
-        "action": "Prioritized action",
-        "uncertainty": "Verification & access"
+        "action": "What to do next",
+        "uncertainty": "What still needs verifying"
       },
-      "priorities": "Prioritized actions",
-      "selected": "Top priority",
-      "collected": "Findings captured",
-      "full": "Explore the full interactive AEO audit below.",
+      "priorities": "Top priorities",
+      "selected": "Start here",
+      "collected": "Findings logged",
+      "full": "Explore the full interactive sample report below.",
       "brief": {
-        "observed": "4.2s mobile LCP, zero inline proof, missing AEO schema, and no instant booking.",
-        "evidence": "Live DOM, speed, and AEO schema scan across 4 service pages vs. two local rivals.",
-        "action": "Compress hero media, ship inline proof + AEO schema, and add 15-min instant booking."
+        "observed": "4.2s mobile load, no project proof near the offer, missing schema, and no direct way to book.",
+        "evidence": "Live page, speed, and schema check across 4 service pages compared with two local competitors.",
+        "action": "Compress the hero image, add office proof and schema, and place a 15-min call booking form beside the service."
       }
     },
     "dock": {
       "before": "Before",
       "after": "After",
-      "panelTitle": "Scope your office project",
-      "panelBody": "Pick team size & timeline—book a 15-min scoping call with a senior designer.",
+      "panelTitle": "Plan your office project",
+      "panelBody": "Share your team size and rough timeline, and book a quick 15-min call with a senior designer.",
       "fields": [
         "Team size · 40–120 people",
         "Work email",
         "Target move-in quarter"
       ],
-      "submit": "Book 15-min scoping call",
-      "slot": "Scoping & booking flow ships here",
+      "submit": "Book a 15-min call",
+      "slot": "Booking form goes here",
       "crate": "F01 · booking & schema",
-      "shipped": "Shipped",
-      "handover": "Built from F01. Your team can ship it—or we ship it for you."
+      "shipped": "Live",
+      "handover": "Built from F01. Your team can ship it, or we can build and launch it for you."
     },
     "workflow": {
-      "title": "Inbound lead qualification",
-      "origin": "Wired from workflow scoping, connected to the studio’s stack",
-      "notScan": "Public scans can't see internal workflows.",
-      "outputLabel": "Staged output",
-      "waiting": "Approval gate",
-      "approved": "Approved & synced by studio lead",
+      "title": "Inbound lead prep",
+      "origin": "Built around your real sales process and connected to your tools",
+      "notScan": "Public site checks cannot see internal workflows.",
+      "outputLabel": "Draft ready",
+      "waiting": "Waiting for approval",
+      "approved": "Approved and synced by studio lead",
       "flow": [
         {
           "label": "Inbound",
@@ -1422,15 +1422,15 @@
         },
         {
           "label": "Research",
-          "out": "Northwind Logistics: freight forwarder, ~120 staff, opening a second HQ. Sources: company site, recent press."
+          "out": "Northwind Logistics: freight forwarder, ~120 staff, opening a second office. Sources: company site, recent press."
         },
         {
           "label": "Brief",
-          "out": "Account profile · scope & timing · two matching office case studies · discovery questions for call one."
+          "out": "Company summary · project size & timing · two similar office projects · key questions for call one."
         },
         {
-          "label": "Approval",
-          "out": "The studio lead reviews and edits the staged brief. Nothing syncs to HubSpot without approval."
+          "label": "Review",
+          "out": "The studio lead reviews and edits the draft brief. Nothing goes into HubSpot without sign-off."
         },
         {
           "label": "CRM Sync",
@@ -1439,168 +1439,168 @@
       ]
     },
     "measure": {
-      "delivered": "From shipped fix to impact",
-      "change": "The booking flow and AEO schema are live. Next, we track citations and booked calls against baseline.",
-      "measureLabel": "Impact question",
-      "metric": "Are more high-intent buyers booking scoping calls?",
-      "baselineLabel": "Baseline",
-      "baseline": "Track conversion rate & AI citations before launch.",
-      "afterLabel": "After release",
-      "after": "Compare the same metrics over an agreed window.",
-      "noNumbers": "An impact tracking plan—never invented results.",
-      "decideLabel": "Let impact guide the next action",
+      "delivered": "After launch",
+      "change": "The booking form and updated schema are live. Now we watch AI mentions and booked calls against our starting point.",
+      "measureLabel": "What we check",
+      "metric": "Are more office buyers actually booking scoping calls?",
+      "baselineLabel": "Before",
+      "baseline": "Record current conversion rate and AI mentions before launch.",
+      "afterLabel": "After",
+      "after": "Compare the same numbers over an agreed window.",
+      "noNumbers": "A real tracking plan, never made-up projections.",
+      "decideLabel": "Let the numbers decide what’s next",
       "options": [
         "Keep",
-        "Refine",
-        "Next action"
+        "Tweak",
+        "Next priority"
       ],
       "client": "Example Studio",
       "next": "Next: F02",
-      "headline": "Shipped the fix.",
-      "headlineAccent": "Did it move the needle?",
-      "baselineStatus": "Baseline locked",
-      "afterStatus": "Tracking lift"
+      "headline": "The update is live. Did it [[make a difference?]]",
+      "headlineAccent": "",
+      "baselineStatus": "Baseline saved",
+      "afterStatus": "Watching results"
     },
     "sample": {
-      "eyebrow": "Sample AEO & Growth Audit",
-      "title": "Spot what’s costing you citations.",
-      "intro": "While passive competitors leave their AEO presence and conversion flow on autopilot, see what an active SailTru audit surfaces—and what to ship first.",
+      "eyebrow": "Sample report",
+      "title": "What an audit [[actually shows you.]]",
+      "intro": "Walk through a sample report for a fictional interior design studio. Click through the three priorities to see the screenshots, AI answers, and recommended fixes.",
       "coverage": [
         {
-          "title": "Conversion & UX",
-          "body": "How clearly your pages present the offer, how fast they load on mobile, and how smoothly buyers book."
+          "title": "Site & booking flow",
+          "body": "How clearly your pages explain what you do, how fast they load on mobile, and how easily visitors can reach you."
         },
         {
-          "title": "Competitor benchmark",
-          "body": "Which rivals get cited on your target prompts—and how their proof, pricing, and process compare."
+          "title": "Competitor check",
+          "body": "Which competitors get recommended for your core searches, and how their proof, pricing, and process compare."
         },
         {
-          "title": "Google SEO & crawler access",
-          "body": "Whether search and AI crawlers can read your pages cleanly, and the technical or schema gaps holding rankings back."
+          "title": "Google SEO & site health",
+          "body": "Whether search and AI crawlers can read your pages cleanly, plus any speed or schema issues holding you back."
         },
         {
-          "title": "AI Visibility (AEO)",
-          "body": "Your Visibility, Position, Sentiment, Citations, and brand accuracy across ChatGPT, Perplexity, Gemini, and Google AI Overviews."
+          "title": "AI search (AEO)",
+          "body": "How ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business and whether they recommend you."
         }
       ],
-      "anatomyTitle": "Every action includes",
-      "sampleTitle": "Sample AEO audit — Example Studio",
-      "sampleIntro": "A closer look at the gaps between Answer Engine discovery and a booked call.",
-      "limits": "A public audit examines your live site, search rankings, and Answer Engine responses. Internal workflows, CRM pipelines, and Custom AI agents start with direct scoping.",
-      "request": "Run an AEO audit on your site",
-      "titleAccent": "Move before your rivals do.",
-      "scopeTitle": "Full audit coverage across four layers.",
-      "documentType": "AEO & Growth Audit",
-      "preparedFor": "Example Studio · Commercial Interiors",
-      "documentTitle": "From AI Search to booked call",
-      "edition": "Interactive demo",
-      "editionNote": "AEO · Conversion · Competitor benchmark",
-      "summaryLabel": "Executive read",
-      "summaryTitle": "You lose buyers both in Answer Engines and on the page.",
-      "summaryBody": "High-intent commercial buyers prompt AI and see competitors cited instead. Even when they land on your service page, a 4.2s load, missing proof, and a buried contact link stall them before booking.",
-      "firstMove": "Prioritized first move",
-      "firstMoveBody": "Ship an instant scoping & booking flow beside each service, then roll out commercial AEO schema and office case studies.",
-      "selectHint": "Three prioritized actions to inspect.",
-      "readFinding": "Inspect action",
+      "anatomyTitle": "Every priority includes",
+      "sampleTitle": "Sample report — Example Studio",
+      "sampleIntro": "A closer look at the gap between how buyers search and how easily they can book a call.",
+      "limits": "A public audit covers your live website, search rankings, and AI answers. Internal workflows, CRM integrations, and Custom AI start with a quick scoping call.",
+      "request": "Get an audit of your site",
+      "titleAccent": "",
+      "scopeTitle": "Four areas checked together.",
+      "documentType": "Search & Site Audit",
+      "preparedFor": "Example Studio · Office Interiors",
+      "documentTitle": "From AI search to booked calls",
+      "edition": "Interactive sample",
+      "editionNote": "AI Search · Site UX · Competitors",
+      "summaryLabel": "Summary",
+      "summaryTitle": "Buyers are slipping away both in AI search and on the page.",
+      "summaryBody": "Office buyers asking AI tools for recommendations see competitors named first. When they do reach your site, a 4.2s load, missing proof, and a buried contact link make it easy to leave.",
+      "firstMove": "Where to start",
+      "firstMoveBody": "Put a quick scoping and booking box beside each office service, then update your schema and add completed office case studies.",
+      "selectHint": "Three priorities to click through.",
+      "readFinding": "View priority",
       "findingLabel": "Priority",
-      "sampleFooter": "Illustrative brand and audit data. Sample recommendations.",
-      "coverTitle": "High-intent demand.",
-      "coverAccent": "Missed citations & calls.",
+      "sampleFooter": "Fictional studio and sample audit data for demonstration.",
+      "coverTitle": "Real demand.",
+      "coverAccent": "Missed calls.",
       "findingTitles": [
-        "Ship an instant booking flow beside the offer",
-        "Fix inaccurate AI framing & win office citations",
-        "Publish clear delivery stages to match rivals"
+        "Put a quick booking form beside the service",
+        "Fix how ChatGPT & Perplexity describe the studio",
+        "Show how a project works from call to handover"
       ],
       "journey": [
         {
-          "title": "Prompt & discovery",
-          "body": "Do Answer Engines cite the right offer?"
+          "title": "Search & AI",
+          "body": "Do AI tools recommend you for the right work?"
         },
         {
-          "title": "Proof & comparison",
-          "body": "Can buyers trust your process vs. rivals?"
+          "title": "Proof & trust",
+          "body": "Can visitors see your real work and process?"
         },
         {
-          "title": "Conversion",
-          "body": "Can they scope and book in under a minute?"
+          "title": "Booking",
+          "body": "Can they book a first call in under a minute?"
         }
       ],
-      "workspaceLabel": "AEO Audit",
-      "overview": "Three prioritized actions across conversion, AI Visibility (AEO), and competitor positioning. Start with the booking flow, then fix citations.",
-      "countLabel": "prioritized actions",
-      "startHere": "Highest-impact starting point",
-      "today": "Current baseline",
-      "proposed": "Prioritized action",
+      "workspaceLabel": "Site Report",
+      "overview": "Three clear priorities across your website, AI search, and competitor positioning. Start with the booking form, then fix how AI describes your office work.",
+      "countLabel": "priorities",
+      "startHere": "Best place to start",
+      "today": "Today",
+      "proposed": "Recommended fix",
       "previews": [
         {
-          "before": "Interested in office design? Hunt for “Contact” in the footer.",
-          "after": "“Scope your office project & book a 15-min call.”",
-          "note": "Instant scoping and booking beside every commercial service."
+          "before": "Want to talk about an office project? Hunt for “Contact” in the footer.",
+          "after": "“Plan your office project & book a 15-min call.”",
+          "note": "A clear booking form right next to every office service."
         },
         {
-          "before": "ChatGPT & Perplexity frame the studio as residential-only.",
-          "after": "Commercial office expertise backed by AEO schema and case proof.",
-          "note": "Aligned homepage, service pages, and structured case studies."
+          "before": "ChatGPT & Perplexity describe the studio as residential-only.",
+          "after": "Dedicated office pages backed by clean schema and real project proof.",
+          "note": "Consistent copy across the homepage, service pages, and case studies."
         },
         {
-          "before": "Services are listed, but timeline and delivery stages are missing.",
-          "after": "Discovery call → Design proposal → Project handover",
-          "note": "Clear stages and timelines both buyers and Answer Engines trust."
+          "before": "Services are listed, but there is no timeline or explanation of the process.",
+          "after": "First call → Design proposal → Project handover",
+          "note": "Simple stages and timelines both visitors and AI tools can follow."
         }
       ]
     },
     "build": {
-      "eyebrow": "Built to outpace",
-      "title": "Audits don’t win markets.",
-      "intro": "AEO-ready pages, wired-up CRMs, supervised Custom AI agent teams, and SailTru Studio campaigns built for teams that refuse to stand still.",
+      "eyebrow": "What we build",
+      "title": "What we [[actually build]] for teams.",
+      "intro": "Updated web pages, CRM connections, custom AI workflows, and SailTru Studio campaigns. Here is what the finished work looks like.",
       "items": [
         {
-          "title": "AEO & conversion pages",
-          "body": "Citation-ready service pages, AEO schema, instant booking flows, and fast multilingual sites engineered to rank and convert.",
-          "example": "Example: office service pages with inline proof, AEO schema, and 15-min scoping."
+          "title": "Websites & landing pages",
+          "body": "Clear service pages, clean schema markup, simple booking flows, and fast English or Hebrew sites built to rank and convert.",
+          "example": "Example: an office-design page with real project proof, clean schema, and a 15-min booking box."
         },
         {
-          "title": "Stack integrations & tools",
-          "body": "Direct connections across the stack you already run—website forms, HubSpot/Salesforce, Slack, calendars, and internal dashboards.",
-          "example": "Example: qualified website leads synced straight into HubSpot deals with owner alerts."
+          "title": "CRM & tool integrations",
+          "body": "Direct connections between the tools you already use: website forms, HubSpot or Salesforce, Slack, calendars, and internal dashboards.",
+          "example": "Example: qualified website enquiries creating HubSpot deals automatically with a Slack ping."
         },
         {
           "title": "Workflow automation",
-          "body": "Reliable triggers and automated handoffs—lead routing, follow-ups, alerts, and weekly AEO reporting.",
-          "example": "Example: automatic check-in staged when a commercial proposal sits idle for 48 hours."
+          "body": "Reliable background steps for lead routing, gentle follow-ups, team alerts, and weekly search check-ins.",
+          "example": "Example: a reminder drafted automatically when a proposal has gone quiet for 48 hours."
         },
         {
           "title": "Custom AI & SailTru Studio",
-          "body": "Supervised specialist agent teams and AI campaign agents grounded in your brand context—researching, drafting, and staging work for approval.",
-          "example": "Example: a lead-research agent that drafts call briefs, plus a Studio agent shipping ads and social content."
+          "body": "Focused AI helpers built on your own company docs and past projects, drafting call briefs, replies, and campaigns for your team to approve.",
+          "example": "Example: a lead-prep helper that writes call briefs, paired with Studio ads and social posts."
         }
       ],
-      "discovery": "Custom AI and workflow builds start with direct scoping: we map how the process runs today, connect your stack, and set clear approval gates.",
-      "cta": "Book a demo",
-      "titleAccent": "Shipped systems do.",
+      "discovery": "Custom AI and automation projects start with a plain scoping call: we map how the work happens today, connect your tools, and put human sign-off in the right spot.",
+      "cta": "Book a call",
+      "titleAccent": "",
       "visuals": [
         [
-          "Your AEO page",
+          "Updated service page",
           "Services",
-          "Book scoping call"
+          "Book a 15-min call"
         ],
         [
-          "Connected to your stack",
+          "Connected to your tools",
           "Website",
           "CRM",
           "Team"
         ],
         [
-          "Automated handoff",
-          "Inbound lead",
-          "Route to owner",
+          "Automatic handoff",
+          "New lead",
+          "Assign owner",
           "Follow up"
         ],
         [
-          "Brand context at work",
-          "Brand context",
-          "Specialist agent",
-          "Approval gate"
+          "Grounded in your docs",
+          "Your docs",
+          "AI helper",
+          "Human review"
         ]
       ]
     },
@@ -1612,62 +1612,62 @@
       "link": "Read the client story"
     },
     "faq": {
-      "title": "Questions",
+      "title": "Common questions",
       "items": [
         {
-          "q": "What does a SailTru AEO audit cover?",
-          "a": "We audit your live site, Google SEO, competitor benchmarks, and Answer Engine visibility (ChatGPT, Perplexity, Gemini, Google AI Overviews)—tracking Visibility, Position, Sentiment, Citations, brand accuracy, and conversion leaks."
+          "q": "What do you actually check in an audit?",
+          "a": "We review your live website, Google SEO, local competitors, and how ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business. You get a ranked list of what is holding back visibility and enquiries, with screenshots for every point."
         },
         {
           "q": "What’s the difference between AEO and SEO?",
-          "a": "SEO earns rankings in traditional search like Google. AEO (Answer Engine Optimization) ensures AI platforms like ChatGPT, Perplexity, Claude, and Google AI Overviews cite your pages and recommend your brand accurately. SailTru optimizes both together."
+          "a": "SEO helps your pages show up in Google search results. AEO (Answer Engine Optimization) helps AI tools like ChatGPT, Perplexity, and Google AI Overviews understand your business and recommend you accurately. We work on both together because they reinforce each other."
         },
         {
-          "q": "Do I need an AEO audit before scoping Custom AI or SailTru Studio?",
-          "a": "No. If you already know the workflow you want to automate or the campaign system you want in SailTru Studio, bring it to us directly and we’ll scope the build."
+          "q": "Do we have to do an audit before building Custom AI or Studio?",
+          "a": "Not at all. If you already know the workflow you want automated or the campaign system you need in SailTru Studio, tell us what you have in mind and we will scope the project directly."
         },
         {
-          "q": "How do you keep Custom AI agents safe and on-brand?",
-          "a": "Every agent team is grounded in your approved Brand & Company Context and built with explicit approval gates. Agents research, draft, and stage updates in your CRM or inbox—nothing sends or publishes without human sign-off."
+          "q": "How do you make sure custom AI doesn’t send something off-brand?",
+          "a": "Every workflow pulls from your approved company docs and past work, and stops at a human review step. The AI handles the research and first draft, and your team approves before anything reaches a client or updates your CRM."
         },
         {
-          "q": "What does SailTru actually ship?",
-          "a": "Three connected pillars: AEO & conversion-ready web pages, supervised Custom AI agent workflows wired into your stack, and SailTru Studio campaigns (video ads, social content, and landing pages)."
+          "q": "What does SailTru actually build?",
+          "a": "Three things that work well together: faster, clearer web pages built for search and AI, custom AI workflows wired into your CRM and inbox, and SailTru Studio campaigns (video ads, social content, and landing pages)."
         },
         {
-          "q": "How do you measure whether a shipped change worked?",
-          "a": "We lock baseline metrics—Visibility Score, Citations, and conversion rate—before launch, then track before-and-after impact over an agreed window. We report verified movement honestly and never promise guaranteed AI rankings."
+          "q": "How do we know if the work actually paid off?",
+          "a": "Before launching anything, we record your starting numbers: search and AI visibility, page speed, and enquiries. Then we compare before and after over an agreed window and report what moved honestly, without guaranteeing AI rankings."
         }
       ]
     },
     "closing": {
-      "title": "Stop waiting for the wind. Set the course.",
-      "body": "Start with a sharp AEO & conversion audit—or bring us the Custom AI workflow or Studio setup you’re ready to ship.",
+      "title": "Let’s see what’s [[worth fixing]] first.",
+      "body": "Start with a review of your website and AI search presence, or tell us about the workflow or campaign you want to build.",
       "direct": "Or reach us directly",
-      "calendly": "Book a demo",
+      "calendly": "Book a call",
       "whatsapp": "WhatsApp"
     },
     "footer": {
-      "tagline": "AI Visibility (AEO), Custom AI & Studio.",
-      "services": "Capabilities",
+      "tagline": "Search & AI, Custom AI & Studio.",
+      "services": "What we do",
       "how": "How we work",
       "work": "Work",
       "contact": "Contact",
       "rights": "© SailTru"
     },
     "ask": {
-      "questionLabel": "Tracked prompt",
+      "questionLabel": "Question tested",
       "question": "Who designs offices for growing teams?",
-      "answerLabel": "Answer Engine response",
+      "answerLabel": "AI answer",
       "answerA": "For a growing team, I’d look at Northfield Studio or Harbor & Pine. Both focus on workplace design. ",
       "answerB": "Example Studio is another option, though its focus appears to be residential interiors.",
-      "issue": "Inaccurate claim: your commercial office work isn’t cited.",
-      "capture": "SAILTRU DETECTS THE CITATION GAP",
-      "note": "Illustrative prompt simulation. Not a live ChatGPT response; no affiliation.",
+      "issue": "Described wrong: your office work isn’t mentioned.",
+      "capture": "SAILTRU LOGS THE GAP",
+      "note": "Illustrative example. Not a live ChatGPT response; no affiliation.",
       "areas": [
-        "Conversion UX",
+        "Site & booking",
         "Competitors",
-        "AI Visibility (AEO)"
+        "AI search"
       ],
       "boat": "SailTru",
       "providers": [
@@ -1679,8 +1679,8 @@
     },
     "guide": {
       "enter": "Scroll to see how SailTru works",
-      "finish": "Explore the sample AEO audit and what we ship",
-      "continue": "Scroll to follow the next step"
+      "finish": "See the sample report and what we build",
+      "continue": "Scroll for the next step"
     }
   }
 }

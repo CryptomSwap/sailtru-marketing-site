@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { fraunces, heebo } from "@/lib/fonts";
+import { heebo, newsreader, plexMono, plusJakartaSans } from "@/lib/fonts";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { MotionProvider } from "@/components/ui/motion-primitives";
 import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
@@ -73,7 +73,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <html
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
-      className={`${heebo.variable} ${fraunces.variable}`}
+      className={`${plusJakartaSans.variable} ${heebo.variable} ${newsreader.variable} ${plexMono.variable}`}
     >
       <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
         <OrganizationJsonLd />

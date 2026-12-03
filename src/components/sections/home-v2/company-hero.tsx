@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Link } from "@/i18n/navigation";
+import { AccentText } from "@/components/ui/accent-text";
 import { ServicePreview } from "./service-preview";
 import { HeroDotField } from "./hero-dot-field";
 import { useCobaltEntranceBusy } from "./use-cobalt-arrival";
@@ -218,7 +219,13 @@ export function CompanyHero() {
                   inert={active !== service ? true : undefined}
                 >
                   <h1 data-hero-stagger="">
-                    {t(`${service}.lead`)} <em>{t(`${service}.accent`)}</em>
+                    {t(`${service}.lead`).includes("[[") ? (
+                      <AccentText text={t(`${service}.lead`)} as="em" />
+                    ) : (
+                      <>
+                        {t(`${service}.lead`)} <em>{t(`${service}.accent`)}</em>
+                      </>
+                    )}
                   </h1>
                   <p data-hero-stagger="">{t(`${service}.line`)}</p>
                   {service === "analysis" ? (

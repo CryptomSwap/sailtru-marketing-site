@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HeroDotField } from "@/components/sections/home-v2/hero-dot-field";
+import { AccentText } from "@/components/ui/accent-text";
 import { EASE_SILK, SiteSmoothScroll } from "@/components/ui/motion-primitives";
 import "@/components/ui/motion-polish.css";
 
@@ -48,7 +49,7 @@ export function PageHero({ kicker, title, body, actions, variant }: PageHeroProp
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.1, ease: EASE_SILK }}
           >
-            {title}
+            <AccentText text={title} as="em" />
           </motion.h1>
           {body ? (
             <motion.p

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AccentText } from "@/components/ui/accent-text";
 import { WHATSAPP_URL } from "@/components/ui/whatsapp-cta";
 import {
   AnimatedMetric,
@@ -27,30 +28,30 @@ export function ManifestoBand() {
 
   const pillars = he
     ? [
-        { num: "01", head: "די לנחש מה שבור.", body: "מאתרים את פערי הציטוטים ודליפות ההמרה ומתקנים אותם לפני שהמתחרים זזים." },
-        { num: "02", head: "קחו בעלות על ה-AEO שלכם.", body: "אל תיתנו לעמודים מיושנים להכתיב איך ChatGPT, Perplexity ו-Google מדרגים אתכם." },
-        { num: "03", head: "בונים, לא נתקעים במצגות.", body: "דוח סטטי לא מזיז מחט — עמודים חדים, צוותי סוכנים ומערכות AI חיות כן." },
+        { num: "01", head: "בודקים לפני שמנחשים.", body: "מוצאים בדיוק אילו עמודים, שאלות וצווארי בקבוק עוצרים אתכם לפני שמוציאים זמן ותקציב." },
+        { num: "02", head: "מדייקים איך AI מציג אתכם.", body: "לא משאירים ל-ChatGPT, Perplexity וגוגל לנחש מעמודים ישנים או פרופילים לא מעודכנים." },
+        { num: "03", head: "בונים דברים שעולים לאוויר.", body: "המלצות במצגת לא משנות הרבה לבד. עמודים חיים, אוטומציות שעובדות ומעקב אמיתי כן." },
       ]
     : [
-        { num: "01", head: "Stop guessing what’s broken.", body: "Pinpoint the exact citation gaps and conversion leaks—and fix them before rivals react." },
-        { num: "02", head: "Own how Answer Engines rank you.", body: "Don’t let outdated pages decide whether ChatGPT, Perplexity, and Google cite you." },
-        { num: "03", head: "Ship, don’t stall.", body: "A static slide deck changes nothing—shipped pages, agent workflows, and live systems compound." },
+        { num: "01", head: "Check before guessing.", body: "Find the exact pages, prompts, and friction points holding you back before spending time or budget." },
+        { num: "02", head: "Shape how AI describes you.", body: "Don’t leave ChatGPT, Perplexity, and Google guessing from outdated pages and old listings." },
+        { num: "03", head: "Build what actually goes live.", body: "Advice in a slide deck rarely changes much on its own. Updated pages, working automations, and real follow-through do." },
       ];
 
   const ticker = he
     ? [
-        "תהיו אקטיביים",
-        "לנצח במנועי התשובות",
-        "אל תחכו לרוח",
-        "הופכים AEO למערכות שעובדות",
-        "שולטים בנראות ב־AI",
+        "בודקים את האתר האמיתי",
+        "מופיעים בחיפוש AI",
+        "מתקנים מה שעוצר לקוחות",
+        "שומרים על אישור אנושי",
+        "מודדים מה באמת עבד",
       ]
     : [
-        "Be active",
-        "Win Answer Engines",
-        "Stop waiting for the wind",
-        "Turn AEO insights into shipped systems",
-        "Own your AI Visibility",
+        "Check the real site",
+        "Show up in AI search",
+        "Fix what slows buyers down",
+        "Keep humans in the loop",
+        "Measure what actually worked",
       ];
 
   return (
@@ -58,7 +59,7 @@ export function ManifestoBand() {
       <div className="hb-manifesto__aurora" aria-hidden="true" />
       <div className="hb-shell">
         <Reveal className="hb-manifesto__top" y={14} duration={0.62}>
-          <p className="hb-manifesto__eyebrow">{tr("The SailTru mindset", "הגישה של SailTru")}</p>
+          <p className="hb-manifesto__eyebrow">{tr("How we think", "איך אנחנו חושבים")}</p>
           <span className="hb-manifesto__mark" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand mark */}
             <img src="/images/sailtrue-mark.svg" alt="" width={16} height={16} />
@@ -68,8 +69,10 @@ export function ManifestoBand() {
 
         <Reveal delay={0.07} y={26} duration={0.82}>
           <h2 id="hb-manifesto-title" className="hb-manifesto__title">
-            {tr("Be active, and leave", "תהיו אקטיביים, ותשאירו")}{" "}
-            <em>{tr("the passives behind.", "את הפסיביים מאחור.")}</em>
+            <AccentText
+              text={tr("[[Move first,]] while everyone else waits to see.", "[[תזוזו ראשונים,]] בזמן שכולם מחכים לראות מה יקרה.")}
+              as="em"
+            />
           </h2>
         </Reveal>
 
@@ -77,8 +80,8 @@ export function ManifestoBand() {
           <Reveal delay={0.14} y={20} duration={0.74}>
             <p className="hb-manifesto__lede">
               {tr(
-                "Most companies sit dead in the water—hoping their site converts, hoping Answer Engines cite them, hoping inbound leads get followed up. Waiting isn’t a strategy.",
-                "רוב העסקים עומדים במקום — מקווים שהאתר ימיר, מקווים שמנועי התשובות יצטטו אותם, מקווים שהצוות יספיק לחזור ללידים. לחכות זו לא אסטרטגיה."
+                "Most companies leave their site, their search presence, and their follow-ups running on autopilot, hoping things work out. We’d rather look at what is really happening and fix it.",
+                "רוב העסקים משאירים את האתר, הנראות בחיפוש והחזרה ללידים על אוטומט, ומקווים שזה יסתדר. אנחנו מעדיפים לבדוק מה באמת קורה ולתקן."
               )}
             </p>
           </Reveal>
@@ -126,7 +129,7 @@ export function SampleReportSection() {
         <Reveal as="header" className="hb-head" y={20} duration={0.74}>
           <p className="hb-eyebrow">{t("eyebrow")}</p>
           <h2 id="hb-sample-title" className="hb-title">
-            {t("title")} <span className="hb-title__accent">{t("titleAccent")}</span>
+            <AccentText text={t("title")} accentClassName="hb-title__accent" as="span" />
           </h2>
           <p className="hb-lede">{t("intro")}</p>
         </Reveal>
@@ -358,7 +361,7 @@ function BuildStageArtifact({ index, labels, he }: { index: number; labels: stri
           >
             <span className="hb-auto-preview__tag">{tr("Scheduled message preview", "תצוגת ההודעה המתוזמנת")}</span>
             <p>
-              “{tr("Hi Daniel — checking in on the office design proposal we sent Tuesday. Happy to walk through the layout options on a quick 15-minute call.", "היי דניאל — רק בודקת לגבי הצעת עיצוב המשרד ששלחנו בשלישי. אשמח לעבור יחד על אפשרויות הפריסה בשיחה קצרה של 15 דקות.")}”
+              “{tr("Hi Daniel, just checking in on the office design proposal we sent Tuesday. Happy to walk through the layout options on a quick 15-minute call.", "היי דניאל, רק בודקת לגבי הצעת עיצוב המשרד ששלחנו בשלישי. אשמח לעבור יחד על אפשרויות הפריסה בשיחה קצרה של 15 דקות.")}”
             </p>
           </motion.div>
         </div>
@@ -464,7 +467,7 @@ export function BuildSection() {
         <Reveal as="header" className="hb-head hb-build__head" y={20} duration={0.74}>
           <p className="hb-eyebrow">{t("eyebrow")}</p>
           <h2 id="hb-build-title" className="hb-title">
-            {t("title")} <span className="hb-title__accent">{t("titleAccent")}</span>
+            <AccentText text={t("title")} accentClassName="hb-title__accent" as="span" />
           </h2>
           <p className="hb-lede">{t("intro")}</p>
         </Reveal>
@@ -646,8 +649,8 @@ export function FaqSection() {
           </h2>
           <p className="hb-faq__sub">
             {he
-              ? "תשובות קצרות וישירות על איך ביקורת ה-AEO, בניית המערכות ומדידת האימפקט עובדות בפועל."
-              : "Straight answers on how our AEO audits, custom AI delivery, and impact tracking work in practice."}
+              ? "תשובות קצרות וישירות על איך הבדיקה, הפיתוח והמעקב שלנו עובדים בפועל."
+              : "Straight answers on how our audits, custom builds, and follow-up tracking actually work."}
           </p>
           <Link href="/contact" className="hb-faq__cta">
             {he ? "יש שאלה אחרת? דברו איתנו" : "Have another question? Talk to us"}{" "}
@@ -710,7 +713,7 @@ export function ClosingSection() {
       <div className="hb-shell hb-close__inner">
         <Reveal y={24} duration={0.8}>
           <h2 id="hb-close-title" className="hb-title">
-            {t("title")}
+            <AccentText text={t("title")} as="em" />
           </h2>
         </Reveal>
         <Reveal delay={0.08} y={18} duration={0.74}>

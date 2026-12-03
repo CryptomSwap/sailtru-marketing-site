@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
+import { AccentText, AccentWords } from "@/components/ui/accent-text";
 import { ProviderMark, StepDemo } from "./artifacts";
 import {
   ForeLayer,
@@ -213,23 +214,6 @@ const Vignette = memo(function Vignette({ step, live, texts }: { step: number; l
 const DemoComplete = memo(function DemoComplete({ step }: { step: number }) {
   return <StepDemo step={step} sub={9} inline />;
 });
-
-/** A headline whose words rise into place when its chapter arrives. */
-function Words({ text, offset = 0 }: { text: string; offset?: number }) {
-  const words = text.split(" ");
-  return (
-    <>
-      {words.map((w, i) => (
-        <span key={i}>
-          {i > 0 ? " " : null}
-          <span className="hs-word" style={{ "--i": i + offset } as CSSProperties}>
-            {w}
-          </span>
-        </span>
-      ))}
-    </>
-  );
-}
 
 export function HarborStory({ belowHero = false, scene3d = false, hero }: { belowHero?: boolean; scene3d?: boolean; hero?: ReactNode } = {}) {
   const t = useTranslations("harbor");
@@ -1264,11 +1248,21 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
                     {/* With the cobalt hero above, that hero owns the page h1. */}
                     {belowHero ? (
                       <h2 id="hs-title-opening" className="hs-hero__title">
-                        <span>{t("hero.titleA")}</span> <span className="hs-hero__accent">{t("hero.titleB")}</span>
+                        <span className="hs-hero__line">
+                          <AccentText text={t("hero.titleA")} accentClassName="hs-hero__accent" as="span" />
+                        </span>{" "}
+                        <span className="hs-hero__line">
+                          <AccentText text={t("hero.titleB")} accentClassName="hs-hero__accent" as="span" />
+                        </span>
                       </h2>
                     ) : (
                       <h1 id="hs-title-opening" className="hs-hero__title">
-                        <span>{t("hero.titleA")}</span> <span className="hs-hero__accent">{t("hero.titleB")}</span>
+                        <span className="hs-hero__line">
+                          <AccentText text={t("hero.titleA")} accentClassName="hs-hero__accent" as="span" />
+                        </span>{" "}
+                        <span className="hs-hero__line">
+                          <AccentText text={t("hero.titleB")} accentClassName="hs-hero__accent" as="span" />
+                        </span>
                       </h1>
                     )}
                     <p className="hs-hero__support">{t("hero.support")}</p>
@@ -1290,10 +1284,14 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
                   <div className="hs-step__copy hs-narr hs-narr--close">
                     <h2 id="hs-title-close" className="hs-step__title hs-close__title">
                       <span className="hs-close__line">
-                        <Words text={t("story.close.titleA")} />
+                        <AccentWords text={t("story.close.titleA")} accentClassName="hs-close__line--accent" />
                       </span>{" "}
-                      <span className="hs-close__line hs-close__line--accent">
-                        <Words text={t("story.close.titleB")} />
+                      <span className="hs-close__line">
+                        <AccentWords
+                          text={t("story.close.titleB")}
+                          offset={t("story.close.titleA").split(/\s+/).length}
+                          accentClassName="hs-close__line--accent"
+                        />
                       </span>
                     </h2>
                     <p className="hs-close__body">{t("story.close.body")}</p>
@@ -1319,8 +1317,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
                       {t(`story.${id}.label`)}
                     </p>
                     <h2 id={`hs-title-${id}`} className="hs-step__title">
-                      <Words text={t(`story.${id}.titleLead`)} />{" "}
-                      <span className="hs-title-accent"><Words text={t(`story.${id}.titleAccent`)} offset={t(`story.${id}.titleLead`).split(" ").length} /></span>
+                      <AccentWords text={t(`story.${id}.title`)} />
                     </h2>
                     <p className="hs-narr__summary">{t(`story.${id}.summary`)}</p>
                     <div className="hs-lines hs-narr__example">

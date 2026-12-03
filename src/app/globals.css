@@ -18,11 +18,11 @@
   --paper: #f4f6fa;
   --radius-panel: 0;
   --radius-shell: 0;
-  /* Unified sitewide typography tokens: Heebo UI/metrics + Fraunces EN display */
-  --font-sans-he: var(--font-sans);
-  --font-mono: var(--font-sans), "Heebo", system-ui, sans-serif;
-  --font-serif-he: var(--font-sans), "Heebo", system-ui, sans-serif;
-  --font-display: var(--font-serif), "Fraunces", serif;
+  /* Sitewide typography tokens: Plus Jakarta Sans (EN) + Heebo (HE) + Newsreader display + IBM Plex Mono */
+  --font-sans: var(--font-sans-en), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), "IBM Plex Mono", ui-monospace, monospace;
+  --font-serif-he: var(--font-sans-he), "Heebo", system-ui, sans-serif;
+  --font-display: var(--font-serif), "Newsreader", Georgia, serif;
 }
 
 * {
@@ -49,10 +49,10 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   padding-bottom: env(safe-area-inset-bottom);
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--foreground);
   background: var(--paper, var(--background));
-  line-height: 1.45;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -76,7 +76,7 @@ body::after {
 
 .editorial {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
 }
 
 .surface-panel {
@@ -146,8 +146,9 @@ button:focus-visible {
 /* Hebrew locale — crisp modern Heebo across both UI and display headings */
 .locale-he,
 [dir="rtl"] {
-  --font-display: var(--font-sans), "Heebo", system-ui, sans-serif;
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
+  --font-sans: var(--font-sans-he), "Heebo", system-ui, sans-serif;
+  --font-display: var(--font-sans-he), "Heebo", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .locale-he .hero-intel__line {

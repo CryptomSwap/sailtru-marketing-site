@@ -9,9 +9,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "Heebo", "system-ui", "sans-serif"],
-        mono: ["var(--font-sans)", "Heebo", "system-ui", "sans-serif"],
-        serif: ["var(--font-display)", "var(--font-serif)", "Fraunces", "serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "Heebo", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "IBM Plex Mono", "ui-monospace", "monospace"],
+        serif: ["var(--font-display)", "var(--font-serif)", "Newsreader", "Georgia", "serif"],
       },
       colors: {
         background: "var(--background)",
