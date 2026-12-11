@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScanLoginGate } from "@/components/sections/home-v2/scan-login-gate";
-import { parseScanHost } from "@/lib/freemium-session";
+import { parseScanHost } from "@/lib/report-request-shared";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
@@ -19,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "freemium.gate" });
+  const t = await getTranslations({ locale, namespace: "reportRequest.gate" });
   return buildPageMetadata({
     locale,
     routePath: "/login",
