@@ -394,17 +394,17 @@
       "headlineLead": "Be the one",
       "headlineLoud": "AI recommends.",
       "subtitle": "See how ChatGPT, Perplexity, and Google talk about your business, where your site loses visitors, and what to fix first.",
-      "cta": "Check my site",
+      "cta": "Request a report",
       "credibility": {
-        "stem": "Checked across",
-        "aria": "Checked across {brands}"
+        "stem": "Report covers",
+        "aria": "Report covers {brands}"
       }
     },
     "urlScan": {
       "label": "Website URL",
       "placeholder": "yourcompany.com",
-      "runScan": "Check my site →",
-      "analyze": "Check my site"
+      "runScan": "Request a report →",
+      "analyze": "Request a report"
     }
   },
   "problem": {
@@ -1130,36 +1130,32 @@
       }
     }
   },
-  "freemium": {
+  "reportRequest": {
     "gate": {
-      "metadataTitle": "Log in | SailTru",
-      "metadataDescription": "Log in or create a free SailTru account to view your first site finding.",
-      "kicker": "Free preview",
-      "title": "Log in or create an account.",
-      "body": "See the first finding for {host}. Full prompt checks and action plans open up when you start a project.",
-      "bodyNoHost": "Log in to open your workspace. New here? This creates a free preview account.",
+      "metadataTitle": "Request a report | SailTru",
+      "metadataDescription": "Ask the SailTru team for a report on your website. We prepare it by hand and send it to you by email.",
+      "kicker": "Report request",
+      "title": "Request a report on your site.",
+      "body": "Leave your email and the SailTru team will look at {host} and prepare a report by hand. It is not instant: we email it to you when it is ready.",
+      "bodyNoHost": "Tell us which website you want a report on and where to send it. The SailTru team prepares each report by hand.",
+      "websiteLabel": "Website",
+      "websitePlaceholder": "yourcompany.com",
       "emailLabel": "Work email",
       "emailPlaceholder": "you@company.com",
-      "submit": "Continue",
-      "pending": "Opening…",
-      "note": "New here? This creates your free preview account.",
-      "error": "Enter a valid work email to continue."
-    },
-    "dashboard": {
-      "metadataTitle": "Workspace | SailTru",
-      "metadataDescription": "A free SailTru preview with one open finding. Live tracking starts when you launch a project.",
-      "kicker": "Preview",
-      "title": "One finding is open.",
-      "lede": "Free preview accounts show a single sample finding for {host}. Full checks start when you kick off an audit.",
-      "sample": "Sample",
-      "openLabel": "Open",
-      "lockedLabel": "Locked",
-      "lockedNote": "Included when you start an audit",
-      "upgrade": "Start an audit",
-      "signOut": "Log out",
-      "emptyTitle": "Run a site check, then log in.",
-      "emptyBody": "The preview workspace opens from the homepage site check.",
-      "emptyCta": "Back to check"
+      "submit": "Send request",
+      "pending": "Sending…",
+      "note": "This sends a request to our team. Nothing runs automatically, and there is no instant answer.",
+      "error": "Enter a valid website and work email.",
+      "sentKicker": "Request received",
+      "sentTitle": "Thanks, we have your request.",
+      "sentBody": "The SailTru team will prepare a report on {host} by hand and email it to {email}.",
+      "notSentKicker": "Not sent",
+      "notSentTitle": "Your request was not sent.",
+      "notSentBody": "It did not reach our team. Email us instead and we will take it from there.",
+      "mailtoCta": "Email {address}",
+      "retry": "Try again",
+      "mailtoSubject": "Report request: {host}",
+      "mailtoBody": "Hi SailTru team,\n\nPlease prepare a report on {host}.\nReply to: {email}\n"
     }
   },
   "harbor": {
