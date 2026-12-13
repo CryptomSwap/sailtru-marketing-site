@@ -3,7 +3,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CompanyHero } from "@/components/sections/home-v2/company-hero";
 import { HomeScanSurface } from "@/components/sections/home-v2/home-scan-surface";
 import { HarborHome } from "@/components/harbor/harbor-home";
+import { JsonLd } from "@/components/seo/json-ld";
 import { routing } from "@/i18n/routing";
+import { absoluteUrl } from "@/lib/business";
+import { faqPageNode, graph, localBusinessNode, organizationNode, websiteNode } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
@@ -30,5 +33,20 @@ export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "common" });
-  return <HarborHome skipLabel={t("skipToContent")} scene3d hero={<HomeScanSurface><CompanyHero /></HomeScanSurface>} />;
+  const faq = await getTranslations({ locale, namespace: "harbor.faq" });
+  const items = faq.raw("items") as Array<{ q: string; a: string }>;
+  const url = absoluteUrl(locale, "");
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          organizationNode(),
+          websiteNode(),
+          localBusinessNode(url),
+          faqPageNode(url, items)
+        ])}
+      />
+      <HarborHome skipLabel={t("skipToContent")} scene3d hero={<HomeScanSurface><CompanyHero /></HomeScanSurface>} />
+    </>
+  );
 }

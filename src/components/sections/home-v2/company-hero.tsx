@@ -240,11 +240,15 @@ export function CompanyHero() {
                       <a
                         className="company-action"
                         href={`mailto:team@sailtru.com?subject=${encodeURIComponent(t(`${service}.subject`))}&body=${encodeURIComponent(t(`${service}.brief`))}`}
+                        data-conversion="email"
                       >
                         {t(`${service}.cta`)}
                       </a>
                     </div>
                   )}
+                  <p className="company-proof" data-hero-stagger="">
+                    <Link href="/reviews">{t("proof")}</Link>
+                  </p>
                 </div>
               ))}
             </div>

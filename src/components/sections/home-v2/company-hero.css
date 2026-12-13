@@ -146,8 +146,22 @@
   max-width: 42ch;
   margin: 1.35rem 0 1.5rem;
   color: #eef2ff;
-  font-size: clamp(1rem, 1.24vw, 1.14rem);
-  line-height: 1.6;
+  font-size: clamp(1.06rem, 1.35vw, 1.22rem);
+  line-height: 1.65;
+}
+
+.company-proof {
+  margin: 1rem 0 0;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgba(238, 242, 255, 0.88);
+}
+
+.company-proof a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .company-copy .field-scan { margin: 0; width: min(100%, 28rem); }

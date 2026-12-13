@@ -31,13 +31,13 @@ function HeaderNavigation({ compact = false, company = false }: SiteHeaderProps)
   }, [menuOpen]);
 
   const navItems = company ? [
-    { label: tNav("work"), href: "/work" as const },
+    { label: tNav("work"), href: "/reviews" as const },
     { label: tNav("contact"), href: "/contact" as const }
   ] : [
     { label: tNav("home"), href: "/" as const },
     { label: tNav("services"), href: "/services" as const },
-    { label: tNav("howItWorks"), href: "/how-we-work" as const },
-    { label: tNav("work"), href: "/work" as const },
+    { label: tNav("about"), href: "/about" as const },
+    { label: tNav("work"), href: "/reviews" as const },
     { label: tNav("beginDiagnosis"), href: "/contact" as const }
   ];
 

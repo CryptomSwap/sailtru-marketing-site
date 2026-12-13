@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { PageHero } from "@/components/sections/site-page/page-hero";
+import { ProofNearCta } from "@/components/sections/proof-near-cta";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/motion-primitives";
 import "@/components/sections/site-page/site-page.css";
 
@@ -30,9 +31,13 @@ export function TestimonialsPageSection() {
         <section className="sp-section sp-close">
           <div className="sp-shell sp-shell--narrow">
             <Reveal className="sp-close__panel" y={22} scale={0.99} duration={0.76}>
+              <ProofNearCta />
               <div className="sp-close__actions">
-                <Link href="/contact" className="sp-btn">
+                <Link href="/contact" className="sp-btn" data-conversion="contact">
                   {t("cta")}
+                </Link>
+                <Link href="/reviews" className="sp-link">
+                  {t("reviewsLink")}
                 </Link>
               </div>
             </Reveal>

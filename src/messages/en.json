@@ -332,7 +332,7 @@
       "label": "Search & AI",
       "lead": "Be the one\n[[AI recommends.]]",
       "accent": "",
-      "line": "See how ChatGPT, Perplexity, and Google describe your business today, where competitors beat you, and what to fix first.",
+      "line": "See how ChatGPT, Perplexity, and Google describe you — and what to fix first.",
       "report": "See a sample report"
     },
     "solutions": {
@@ -352,7 +352,8 @@
       "cta": "Start a Studio setup",
       "subject": "SailTru Studio setup",
       "brief": "Our website, social channels, and what we want to create (video ads, social content, or landing pages): "
-    }
+    },
+    "proof": "Laba Records: +275% traffic after SailTru shipped the site work. Read the review."
   },
   "metadata": {
     "title": "SailTru | AI Search, Custom AI & Studio",
@@ -375,7 +376,7 @@
     "capabilities": "What we do",
     "approach": "Approach",
     "proof": "Work",
-    "about": "How we work",
+    "about": "About",
     "beginDiagnosis": "Check my site",
     "work": "Work",
     "contact": "Contact"
@@ -569,7 +570,7 @@
     "hero": {
       "kicker": "What we do",
       "title": "From search clarity to [[working AI systems.]]",
-      "body": "We help teams show up where buyers search, turn more visits into real conversations, and automate the repetitive work slowing the business down.",
+      "body": "SailTru helps teams show up in Google and Answer Engines, convert more of those visits, and ship Custom AI plus SailTru Studio campaigns. You get a ranked plan from live evidence, then pages, workflows, and creative that actually go live.",
       "cta": "Book a call"
     },
     "philosophy": {
@@ -814,7 +815,191 @@
         "attribution": "Laba Records"
       }
     ],
-    "cta": "Book a call"
+    "cta": "Book a call",
+    "reviewsLink": "See reviews"
+  },
+  "proofCta": {
+    "aria": "Client proof",
+    "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+    "attribution": "Laba Records",
+    "note": "Published with client permission. We do not invent ratings or extra testimonials.",
+    "more": "Read SailTru reviews"
+  },
+  "nap": {
+    "home": "Home",
+    "tagline": "AI Search, Custom AI & SailTru Studio.",
+    "navLabel": "Footer",
+    "services": "Services",
+    "coreService": "AI Search, Custom AI & Studio",
+    "about": "About",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "rights": "© SailTru"
+  },
+  "aboutPage": {
+    "metadata": {
+      "title": "About SailTru | AI Search, Custom AI & Studio",
+      "description": "SailTru is the team behind AI Visibility & AEO, supervised Custom AI workflows, and SailTru Studio. Founded by Tom. Evidence first, then shipped systems."
+    },
+    "kicker": "About",
+    "title": "SailTru connects [[intelligence to execution.]]",
+    "answer": "SailTru helps companies see where they lose buyers in Google and Answer Engines, decide what to improve next, and implement the work: page and schema fixes, supervised Custom AI workflows, and SailTru Studio campaigns. The public brand is SailTru; the company name is SailTrue.",
+    "storyKicker": "What we are",
+    "storyTitle": "Not a dashboard. Not a slide-deck agency.",
+    "storyBody": "The platform gathers evidence across a company’s digital presence, market, and competitors. On top of that, SailTru builds bespoke AI systems — automations, specialist agents, and agent teams around real workflows. The question we protect: what should this business improve next, and can we implement it?",
+    "pillars": {
+      "observe": {
+        "title": "Observe and prioritize",
+        "body": "Live site, Google, and Answer Engine checks become a ranked action plan — not a generic SEO score."
+      },
+      "understand": {
+        "title": "Explain in plain language",
+        "body": "Every recommendation comes with evidence: screenshots, citations, conversion leaks, and why it matters now."
+      },
+      "build": {
+        "title": "Ship, then measure",
+        "body": "Pages, schema, Custom AI, and Studio campaigns go live with human approval. Then we compare against the baseline."
+      }
+    },
+    "bioKicker": "Who you talk to",
+    "bioTitle": "{name} founded SailTru.",
+    "bioBody": "{name} is the founder you reach on Telegram, WhatsApp, email, and Calendly. SailTru stays a practitioner-led studio: audits, implementation, and follow-up from the same team — not a self-serve free trial.",
+    "telegram": "Message Tom on Telegram",
+    "ctaTitle": "Talk before you commit to a build.",
+    "ctaBody": "Share the website and whether you need AI Search visibility, a Custom AI workflow, or SailTru Studio.",
+    "cta": "Contact SailTru"
+  },
+  "reviewsPage": {
+    "metadata": {
+      "title": "SailTru reviews | Client proof",
+      "description": "Client-permitted outcomes from SailTru work. Laba Records: +275% traffic and roughly 10× more conversions."
+    },
+    "kicker": "Reviews",
+    "title": "Proof we have [[permission to share.]]",
+    "answer": "SailTru only publishes client numbers with permission. The review below is from Laba Records after SailTru turned their website into a growth channel: +275% traffic and roughly 10× more conversions and paying clients.",
+    "transparency": "No star aggregate is shown because we do not collect public star ratings. If a result is not listed here, we have not been given permission to publish it.",
+    "testimonials": [
+      {
+        "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+        "attribution": "Laba Records",
+        "metric": "+275% traffic"
+      }
+    ],
+    "ctaTitle": "Want the same kind of evidence on your site?",
+    "cta": "Start an enquiry"
+  },
+  "faqPage": {
+    "metadata": {
+      "title": "AI Search, Custom AI & Studio FAQ | SailTru",
+      "description": "Direct answers on SailTru audits, AEO vs SEO, Custom AI approval gates, SailTru Studio, and how impact is measured."
+    },
+    "kicker": "FAQ",
+    "title": "Straight answers [[before you book.]]",
+    "answer": "SailTru audits live sites and Answer Engines, then ships SEO/AEO fixes, supervised Custom AI, and SailTru Studio campaigns. You do not need an audit first if you already know the workflow or campaign to build. Rankings are never guaranteed.",
+    "listTitle": "High-intent questions",
+    "items": [
+      {
+        "q": "What does SailTru actually do?",
+        "a": "SailTru measures how your brand appears in Google and Answer Engines (ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews), ranks what to fix, and implements the work: pages, schema, Custom AI workflows, and SailTru Studio campaigns."
+      },
+      {
+        "q": "What do you actually check in an audit?",
+        "a": "We review your live website, Google SEO, competitors, and how ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business. You get a ranked list of what is holding back visibility and enquiries, with screenshots for every point."
+      },
+      {
+        "q": "What’s the difference between AEO and SEO?",
+        "a": "SEO helps your pages show up in Google search results. AEO (Answer Engine Optimization) helps AI tools understand your business and recommend you accurately. We work on both together because they reinforce each other."
+      },
+      {
+        "q": "Do we have to do an audit before building Custom AI or Studio?",
+        "a": "No. If you already know the workflow you want automated or the campaign system you need in SailTru Studio, tell us what you have in mind and we will scope the project directly."
+      },
+      {
+        "q": "How do you make sure custom AI doesn’t send something off-brand?",
+        "a": "Every workflow pulls from your approved company docs and past work, and stops at a human review step. The AI handles the research and first draft; your team approves before anything reaches a client or updates your CRM."
+      },
+      {
+        "q": "What does SailTru actually build?",
+        "a": "Three things that work together: clearer web pages built for search and AI, custom AI workflows wired into your CRM and inbox, and SailTru Studio campaigns (video ads, social content, and landing pages)."
+      },
+      {
+        "q": "How do we know if the work actually paid off?",
+        "a": "Before launching, we record starting numbers: search and AI visibility, page speed, and enquiries. Then we compare before and after over an agreed window and report what moved honestly, without guaranteeing AI rankings."
+      },
+      {
+        "q": "How do we contact SailTru?",
+        "a": "Email team@sailtru.com, book https://calendly.com/sailtrue, WhatsApp +972 54-763-4464, or Telegram Tom. Primary next step is a short enquiry with your website URL."
+      }
+    ],
+    "ctaTitle": "Question not listed?",
+    "ctaBody": "Send the site URL and the question. We reply with a practical next step.",
+    "cta": "Contact SailTru"
+  },
+  "serviceDetailPage": {
+    "metadata": {
+      "title": "AI Search, Custom AI & Studio | SailTru",
+      "description": "Win AI Search visibility, ship supervised Custom AI, and run SailTru Studio campaigns. One team from evidence to a live system."
+    },
+    "kicker": "AI Search, Custom AI & Studio",
+    "title": "Win AI Search. [[Ship the system.]]",
+    "answer": "SailTru is the AI Search, Custom AI, and Studio partner that measures how Answer Engines describe you, then implements the fix. You get Visibility, Position, Sentiment, and Citation gaps turned into live pages, supervised agents, and campaigns — with human approval before anything publishes.",
+    "benefitsKicker": "Outcomes",
+    "benefitsTitle": "What this engagement is for",
+    "benefits": {
+      "visibility": {
+        "title": "Be the brand Answer Engines can cite",
+        "body": "Service pages, schema, and proof that ChatGPT, Perplexity, Gemini, and Google can actually read. Competitors stop taking the recommendation by default."
+      },
+      "agents": {
+        "title": "Hand off repetitive prep work",
+        "body": "Specialist agents research, draft, and stage CRM or inbox updates. Your team keeps the approval gate."
+      },
+      "studio": {
+        "title": "Campaigns grounded in your market",
+        "body": "SailTru Studio uses the site scan and competitor research to produce video ads, social content, and landing pages ready for review."
+      }
+    },
+    "processKicker": "Process",
+    "processTitle": "Baseline, then build",
+    "process": {
+      "baseline": {
+        "title": "Baseline",
+        "body": "Benchmark AI Visibility, citations, competitors, conversion paths, and the workflow you want automated."
+      },
+      "prioritize": {
+        "title": "Prioritize",
+        "body": "Rank actions by impact and effort. You see the evidence, not a generic checklist."
+      },
+      "ship": {
+        "title": "Ship",
+        "body": "Deliver AEO and SEO upgrades, conversion fixes, Custom AI, or Studio campaigns with one owner and a real launch date."
+      },
+      "measure": {
+        "title": "Measure",
+        "body": "Compare before and after against the baseline. Keep what moved. Tackle the next highest-impact action."
+      }
+    },
+    "proofTitle": "Client-permitted proof",
+    "faqTitle": "Service questions",
+    "faq": [
+      {
+        "q": "Is this one service or three products?",
+        "a": "It is one engagement with three pillars: AI Visibility & AEO, Custom AI, and SailTru Studio. You can start on one pillar if that is the bottleneck."
+      },
+      {
+        "q": "Do you guarantee rankings in ChatGPT or Google?",
+        "a": "No. AI answers shift for many reasons. We measure Visibility, citations, and conversions against a baseline and report honestly."
+      },
+      {
+        "q": "Who is this for?",
+        "a": "Owners, founders, and growth leads who need trusted AI Search, Custom AI, and Studio work — not a monitoring-only dashboard and not a free trial."
+      }
+    ],
+    "ctaTitle": "Book a consultation",
+    "ctaBody": "Primary next step: a Calendly call or an email with your website and which pillar you need first.",
+    "cta": "Book a consultation",
+    "ctaSecondary": "Or use the contact page"
   },
   "homeV2": {
     "productStage": {
@@ -1108,6 +1293,7 @@
       "eyebrow": "What we do",
       "title": "Four ways we help",
       "lede": "Practical work across search, websites, custom AI, and campaigns, all under one roof.",
+      "detailLink": "Open the AI Search, Custom AI & Studio page",
       "found": {
         "name": "Search & AI (SEO / AEO)",
         "title": "Show up when buyers ask Google or AI.",
@@ -1645,12 +1831,16 @@
       "body": "Start with a review of your website and AI search presence, or tell us about the workflow or campaign you want to build.",
       "direct": "Or reach us directly",
       "calendly": "Book a call",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "proof": "Laba Records: +275% traffic. Read the review."
     },
     "footer": {
       "tagline": "Search & AI, Custom AI & Studio.",
       "services": "What we do",
       "how": "How we work",
+      "about": "About",
+      "reviews": "Reviews",
+      "faq": "FAQ",
       "work": "Work",
       "contact": "Contact",
       "rights": "© SailTru"

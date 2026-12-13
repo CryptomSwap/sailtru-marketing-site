@@ -5,8 +5,12 @@ import { ServicesOutcomesSection } from "@/components/sections/services/services
 import { ServicesProcessSection } from "@/components/sections/services/services-process-section";
 import { ServicesV2Hero } from "@/components/sections/services-v2/services-hero";
 import { TerritoryChapters } from "@/components/sections/services-v2/territory-chapters";
+import { SiteNapFooter } from "@/components/layout/site-nap-footer";
+import { JsonLd } from "@/components/seo/json-ld";
 import "@/components/sections/site-page/site-page.css";
 import { routing } from "@/i18n/routing";
+import { CORE_SERVICE, absoluteUrl } from "@/lib/business";
+import { breadcrumbList, graph, organizationNode, serviceItemList, serviceNode } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 
 type PageProps = {
@@ -32,9 +36,22 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function ServicesPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tNap = await getTranslations({ locale, namespace: "nap" });
+  const url = absoluteUrl(locale, "/services");
 
   return (
     <main id="main-content" className="site-page relative z-10 w-full min-w-0 pb-14">
+      <JsonLd
+        data={graph([
+          organizationNode(),
+          serviceNode(url, CORE_SERVICE.name, CORE_SERVICE.description),
+          serviceItemList(locale),
+          breadcrumbList(locale, [
+            { name: tNap("home"), path: "" },
+            { name: tNap("services"), path: "/services" }
+          ])
+        ])}
+      />
       <ServicesV2Hero />
       <div className="sp-below">
         <TerritoryChapters />
@@ -42,6 +59,7 @@ export default async function ServicesPage({ params }: PageProps) {
         <ServicesOutcomesSection />
         <ServicesContactSection />
       </div>
+      <SiteNapFooter />
     </main>
   );
 }
