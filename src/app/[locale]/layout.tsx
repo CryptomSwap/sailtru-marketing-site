@@ -7,6 +7,7 @@ import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { MotionProvider } from "@/components/ui/motion-primitives";
 import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
 import { MetaPixel } from "@/components/seo/meta-pixel";
+import { MetaPixelRouteViews } from "@/components/seo/meta-pixel-route-views";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { routing, type Locale } from "@/i18n/routing";
 import "../globals.css";
@@ -76,13 +77,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       dir={isRtl ? "rtl" : "ltr"}
       className={`${plusJakartaSans.variable} ${heebo.variable} ${newsreader.variable} ${plexMono.variable}`}
     >
+      <head>
+        <MetaPixel />
+      </head>
       <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
         <OrganizationJsonLd />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
             {children}
             <AnalyticsBeacon />
-            <MetaPixel />
+            <MetaPixelRouteViews />
             <FloatingContactStack />
           </MotionProvider>
         </NextIntlClientProvider>
