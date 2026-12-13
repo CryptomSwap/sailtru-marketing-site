@@ -6,6 +6,7 @@ import { heebo, newsreader, plexMono, plusJakartaSans } from "@/lib/fonts";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { MotionProvider } from "@/components/ui/motion-primitives";
 import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
+import { MetaPixel } from "@/components/seo/meta-pixel";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { routing, type Locale } from "@/i18n/routing";
 import "../globals.css";
@@ -81,6 +82,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           <MotionProvider>
             {children}
             <AnalyticsBeacon />
+            <MetaPixel />
             <FloatingContactStack />
           </MotionProvider>
         </NextIntlClientProvider>
