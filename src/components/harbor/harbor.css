@@ -3026,6 +3026,17 @@ html.lenis.lenis-stopped {
   text-underline-offset: 4px;
 }
 
+.hb-close__proof {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.hb-close__proof a {
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* Footer */
 
 .hb-footer {
@@ -3047,8 +3058,19 @@ html.lenis.lenis-stopped {
 }
 
 .hb-footer__tag,
-.hb-footer__rights {
+.hb-footer__rights,
+.hb-footer__nap {
   margin: 0;
+}
+
+.hb-footer__nap {
+  width: 100%;
+  font-size: 13px;
+}
+
+.hb-footer__nap a {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .hb-footer ul {

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/ui/motion-primitives";
+import { ProofNearCta } from "@/components/sections/proof-near-cta";
 
 const WHATSAPP_URL = "https://wa.me/972547634464";
 const CONTACT_EMAIL = "team@sailtru.com";
@@ -16,8 +17,9 @@ export function ServicesContactSection() {
           <p className="sp-eyebrow">{t("kicker")}</p>
           <h2 className="sp-close__title">{t("title")}</h2>
           <p className="sp-close__body">{t("body")}</p>
+          <ProofNearCta />
           <div className="sp-close__actions">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="sp-btn">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="sp-btn" data-conversion="email">
               {t("emailCta")}
             </a>
             <a
@@ -25,6 +27,7 @@ export function ServicesContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               className="sp-link"
+              data-conversion="whatsapp"
             >
               {t("whatsappCta")}
             </a>

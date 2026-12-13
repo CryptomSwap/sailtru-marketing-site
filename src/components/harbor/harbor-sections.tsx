@@ -611,7 +611,7 @@ export function ProofSection() {
           <p id="hb-proof-title" className="hb-eyebrow">
             {t("eyebrow")}
           </p>
-          <Link href="/work" className="hb-proof__link">
+          <Link href="/reviews" className="hb-proof__link">
             {t("link")} <span aria-hidden="true">↗</span>
           </Link>
         </Reveal>
@@ -732,18 +732,23 @@ export function ClosingSection() {
         <Reveal delay={0.2} y={12} duration={0.66}>
           <div className="hb-close__direct">
             <span>{t("direct")}</span>
-            <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">
+            <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr" data-conversion="email">
               {CONTACT_EMAIL}
             </a>
             <span className="hb-close__sep" aria-hidden="true">·</span>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-conversion="calendly">
               {t("calendly")} ↗
             </a>
             <span className="hb-close__sep" aria-hidden="true">·</span>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp">
               {t("whatsapp")} ↗
             </a>
           </div>
+        </Reveal>
+        <Reveal delay={0.26} y={10} duration={0.62}>
+          <p className="hb-close__proof">
+            <Link href="/reviews">{t("proof")}</Link>
+          </p>
         </Reveal>
       </div>
     </section>
@@ -760,6 +765,11 @@ export function HarborFooter() {
           <img src="/images/sailtrue-mark.svg" alt="" width={16} height={16} className="hb-footer__mark" aria-hidden="true" />
           <strong>SailTru</strong> · {t("tagline")}
         </p>
+        <p className="hb-footer__nap">
+          <a href={`mailto:${CONTACT_EMAIL}`} data-conversion="email">{CONTACT_EMAIL}</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:+972547634464" data-conversion="call" dir="ltr">+972 54-763-4464</a>
+        </p>
         <nav aria-label="Footer">
           <ul>
             <li>
@@ -767,6 +777,15 @@ export function HarborFooter() {
             </li>
             <li>
               <Link href="/how-we-work">{t("how")}</Link>
+            </li>
+            <li>
+              <Link href="/about">{t("about")}</Link>
+            </li>
+            <li>
+              <Link href="/reviews">{t("reviews")}</Link>
+            </li>
+            <li>
+              <Link href="/faq">{t("faq")}</Link>
             </li>
             <li>
               <Link href="/work">{t("work")}</Link>

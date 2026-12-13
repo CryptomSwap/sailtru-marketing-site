@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HowWeWorkSection } from "@/components/sections/how-we-work-section";
+import { SiteNapFooter } from "@/components/layout/site-nap-footer";
 import { routing } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
@@ -30,6 +31,7 @@ export default async function HowWeWorkPage({ params }: PageProps) {
   return (
     <main id="main-content" className="site-page relative z-10 w-full min-w-0">
       <HowWeWorkSection />
+      <SiteNapFooter />
     </main>
   );
 }

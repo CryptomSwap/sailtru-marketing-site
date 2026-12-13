@@ -9,6 +9,7 @@ import { AnalyticsBeacon } from "@/components/seo/analytics-beacon";
 import { MetaPixel } from "@/components/seo/meta-pixel";
 import { MetaPixelRouteViews } from "@/components/seo/meta-pixel-route-views";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { ConversionEvents } from "@/components/seo/conversion-events";
 import { routing, type Locale } from "@/i18n/routing";
 import "../globals.css";
 
@@ -86,6 +87,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           <MotionProvider>
             {children}
             <AnalyticsBeacon />
+            <ConversionEvents />
             <MetaPixelRouteViews />
             <FloatingContactStack />
           </MotionProvider>
