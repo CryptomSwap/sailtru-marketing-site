@@ -6,6 +6,7 @@ type Gtag = (command: string, eventName: string, params?: Record<string, string>
 
 declare global {
   interface Window {
+    dataLayer?: Record<string, unknown>[];
     gtag?: Gtag;
   }
 }
@@ -28,8 +29,13 @@ export function ConversionEvents() {
       if (!el) return;
       const kind = el.dataset.conversion ?? "";
       const eventName = EVENT_MAP[kind];
-      if (!eventName || typeof window.gtag !== "function") return;
-      window.gtag("event", eventName, {
+      if (!eventName) return;
+      window.dataLayer = window.dataLayer ?? [];
+      window.dataLayer.push({
+        event: eventName,
+        conversion_kind: kind
+      });
+      window.gtag?.("event", eventName, {
         conversion_kind: kind,
         transport_type: "beacon"
       });
