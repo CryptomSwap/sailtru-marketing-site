@@ -5,7 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { heebo, newsreader, plexMono, plusJakartaSans } from "@/lib/fonts";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { MotionProvider } from "@/components/ui/motion-primitives";
-import { GoogleTag, GoogleTagNoscript } from "@/components/seo/google-tag";
+import { GoogleTag } from "@/components/seo/google-tag";
 import { GoogleTagRouteViews } from "@/components/seo/google-tag-route-views";
 import { MetaPixel } from "@/components/seo/meta-pixel";
 import { MetaPixelRouteViews } from "@/components/seo/meta-pixel-route-views";
@@ -84,7 +84,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         <MetaPixel />
       </head>
       <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
-        <GoogleTagNoscript />
         <OrganizationJsonLd />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <MotionProvider>
