@@ -2,15 +2,6 @@
 
 import { useEffect } from "react";
 
-type Gtag = (command: string, eventName: string, params?: Record<string, string>) => void;
-
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[];
-    gtag?: Gtag;
-  }
-}
-
 const EVENT_MAP: Record<string, string> = {
   email: "generate_lead",
   call: "click_to_call",
