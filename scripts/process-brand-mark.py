@@ -88,7 +88,7 @@ def compose_lockup(mark: Image.Image, word: Image.Image, bar_h: int = 220, gap: 
     return out
 
 
-def favicon_inset(mark: Image.Image, size: int, pad_ratio: float = 0.1) -> Image.Image:
+def favicon_inset(mark: Image.Image, size: int, pad_ratio: float = 0.05) -> Image.Image:
     """Fit boat in the square with a small inset so the tab glyph isn't edge-to-edge."""
     trimmed = trim(mark)
     inner = max(1, int(size * (1 - 2 * pad_ratio)))
