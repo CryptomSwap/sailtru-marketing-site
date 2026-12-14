@@ -202,10 +202,10 @@ export function IntelPanel({ className = "", stagger = false }: { className?: st
         <div className="hsw-intel__glow" aria-hidden />
         <div className="hsw-intel__head">
           <Image
-            src="/images/sailtru-lockup.png"
+            src="/images/sailtrue-mark.png"
             alt="SailTru"
-            width={757}
-            height={183}
+            width={512}
+            height={512}
             className="hsw-intel__logo"
             priority={false}
             unoptimized

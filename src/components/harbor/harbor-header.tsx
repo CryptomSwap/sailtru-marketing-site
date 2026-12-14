@@ -159,7 +159,7 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
       <div className="hh__bar">
         <Link href="/" className="hh__brand" aria-label={t("home")} onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sailtru-lockup.png" alt="" width="757" height="183" className="hh__logo" />
+          <img src="/images/sailtrue-mark.png" alt="" width="512" height="512" className="hh__logo" />
         </Link>
         {/* The open sheet scrolls natively (Lenis skips it); the closed bar doesn't interrupt smooth wheel scrolling. */}
         <nav id="hh-nav" className="hh__nav" aria-label={t("nav")} data-lenis-prevent={open ? "" : undefined}>
