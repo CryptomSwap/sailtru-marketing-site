@@ -12,7 +12,7 @@ export const TELEGRAM_URL = "https://t.me/Tom_Iram";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/sailtru/";
 export const INSTAGRAM_URL = "https://www.instagram.com/sailtrue/";
 export const FOUNDER_GIVEN_NAME = "Tom";
-export const LOGO_URL = `${SITE_URL}/images/sailtrue-wordmark.png`;
+export const LOGO_URL = `${SITE_URL}/images/sailtrue-logo.png`;
 export const MARK_URL = `${SITE_URL}/images/sailtrue-mark.png`;
 
 export const SAME_AS = [LINKEDIN_URL, INSTAGRAM_URL, TELEGRAM_URL] as const;

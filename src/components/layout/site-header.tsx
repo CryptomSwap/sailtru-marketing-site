@@ -47,10 +47,10 @@ function HeaderNavigation({ compact = false, company = false }: SiteHeaderProps)
     <header className={`site-header site-header--v2 ${compact ? "site-header--compact" : ""}`}>
       <Link href="/" className="site-header__brand" aria-label={tCommon("brandHome")}>
         <Image
-          src="/images/sailtru-lockup.png"
+          src="/images/sailtrue-mark.png"
           alt="SailTru"
-          width={757}
-          height={183}
+          width={512}
+          height={512}
           className="site-header__logo"
           priority
         />

@@ -54,11 +54,11 @@
   opacity: 0.07;
   background:
     radial-gradient(circle at 42% 58%, rgba(255, 255, 255, 0.55), transparent 46%);
-  mask-image: url("/images/sailtru-lockup.png");
+  mask-image: url("/images/sailtrue-mark.png");
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: left bottom;
-  -webkit-mask-image: url("/images/sailtru-lockup.png");
+  -webkit-mask-image: url("/images/sailtrue-mark.png");
   -webkit-mask-size: contain;
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: left bottom;
@@ -582,7 +582,7 @@
   display: block;
   height: 2.65rem;
   width: auto;
-  max-width: min(14rem, 52vw);
+  max-width: 2.85rem;
   object-fit: contain;
   object-position: left center;
   /* Real lockup: white wordmark + blue sail hull — do not invert */

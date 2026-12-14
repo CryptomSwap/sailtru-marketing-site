@@ -87,9 +87,7 @@ function useSvgTexture(url: string, size = 128, inset = 16) {
           return `<svg width="${size}" height="${size}"${cleaned}>`;
         })
         .replace('filter="url(#shadow)"', "");
-      const framed = url.includes("sailtrue-mark")
-        ? sized.replace(/viewBox="[^"]*"/, 'viewBox="155 120 280 320"')
-        : sized;
+      const framed = sized;
       const blob = new Blob([framed], { type: "image/svg+xml" });
       revoke = URL.createObjectURL(blob);
       const image = new Image();
@@ -136,8 +134,7 @@ function useSailDecal() {
           const cleaned = String(attrs).replace(/\s*width="[^"]*"/g, "").replace(/\s*height="[^"]*"/g, "");
           return `<svg width="512" height="512"${cleaned}>`;
         })
-        .replace('filter="url(#shadow)"', "")
-        .replace(/viewBox="[^"]*"/, 'viewBox="155 120 280 320"');
+        .replace('filter="url(#shadow)"', "");
       const blob = new Blob([svg], { type: "image/svg+xml" });
       revoke = URL.createObjectURL(blob);
       const image = new Image();
