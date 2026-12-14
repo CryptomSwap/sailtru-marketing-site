@@ -5,13 +5,10 @@
    ========================================================================== */
 
 /* Brand logo in harbor header */
-.hh__logo {
-  display: block;
-  width: auto;
-  height: 2.25rem;
-  max-width: 10rem;
-  object-fit: contain;
-  object-position: left center;
+.hh__logo.site-brand {
+  --brand-gap: 0.32rem;
+  --brand-mark-h: 2.85rem;
+  --brand-word-h: 2.1rem;
 }
 
 /* Scroll cues inside the 3D harbor story */
@@ -1608,8 +1605,9 @@
 }
 
 @media (max-width: 640px) {
-  .hh__logo {
-    width: 132px;
+  .hh__logo.site-brand {
+    --brand-mark-h: 2.4rem;
+    --brand-word-h: 1.8rem;
   }
 
   .hb-build__row > button {

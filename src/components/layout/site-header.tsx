@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
+import { SiteBrandLockup } from "@/components/brand/site-brand-lockup";
 import "./site-header-mobile.css";
 
 type SiteHeaderProps = {
@@ -46,14 +46,7 @@ function HeaderNavigation({ compact = false, company = false }: SiteHeaderProps)
   return (
     <header className={`site-header site-header--v2 ${compact ? "site-header--compact" : ""}`}>
       <Link href="/" className="site-header__brand" aria-label={tCommon("brandHome")}>
-        <Image
-          src="/images/sailtrue-mark.png"
-          alt="SailTru"
-          width={512}
-          height={512}
-          className="site-header__logo"
-          priority
-        />
+        <SiteBrandLockup className="site-header__logo" priority />
       </Link>
 
       <nav

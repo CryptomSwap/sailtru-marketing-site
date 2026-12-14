@@ -16,7 +16,7 @@
   --cobalt-deep: #1a35ad;
   --cobalt-wash: #e4e9fc;
   --gutter: clamp(20px, 4vw, 56px);
-  --header-h: 64px;
+  --header-h: 72px;
   --hs-col: clamp(380px, 35vw, 540px);
   --display: var(--font-display, var(--font-serif), "Newsreader", Georgia, serif);
   --serif: var(--display);

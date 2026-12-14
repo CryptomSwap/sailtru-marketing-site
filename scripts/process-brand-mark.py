@@ -1,4 +1,4 @@
-"""One-off: bake Gemini mark into public brand assets."""
+"""Bake Gemini mark + wordmark into public brand assets."""
 from __future__ import annotations
 
 import base64
@@ -9,32 +9,41 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = Path(
-    r"C:\Users\User\.cursor\projects\c-Users-User-SailTrueSite\assets"
-    r"\Gemini_Generated_Image_60y93160y93160y9-5c749088-639f-4c48-9b92-d8a5afc18da8.png"
-)
+ASSETS = Path(r"C:\Users\User\.cursor\projects\c-Users-User-SailTrueSite\assets")
+MARK_SRC = ASSETS / "Gemini_Generated_Image_60y93160y93160y9-5c749088-639f-4c48-9b92-d8a5afc18da8.png"
+WORD_SRC = ASSETS / "Gemini_Generated_Image_j7xztaj7xztaj7xz-fc757189-8e8d-412e-ba79-637c00a7992d.png"
 OUT = ROOT / "public" / "images"
 
 
-def key_out_black(im: Image.Image, threshold: int = 32) -> Image.Image:
+def key_out_dark(im: Image.Image, threshold: int = 36) -> Image.Image:
     im = im.convert("RGBA")
     px = im.load()
     w, h = im.size
     for y in range(h):
         for x in range(w):
             r, g, b, a = px[x, y]
+            if a < 8:
+                continue
             if r <= threshold and g <= threshold and b <= threshold:
                 px[x, y] = (0, 0, 0, 0)
     return im
 
 
-def square_pad(im: Image.Image, pad_ratio: float = 0.06) -> Image.Image:
-    bbox = im.getbbox()
-    if not bbox:
+def trim(im: Image.Image, alpha: int = 16) -> Image.Image:
+    im = im.convert("RGBA")
+    px = im.load()
+    w, h = im.size
+    rows = [y for y in range(h) if any(px[x, y][3] > alpha for x in range(w))]
+    cols = [x for x in range(w) if any(px[x, y][3] > alpha for y in range(h))]
+    if not rows or not cols:
         raise SystemExit("No opaque pixels after background removal")
-    trimmed = im.crop(bbox)
+    return im.crop((min(cols), min(rows), max(cols) + 1, max(rows) + 1))
+
+
+def square_pad(im: Image.Image, pad_ratio: float = 0.06) -> Image.Image:
+    trimmed = trim(im)
     max_dim = max(trimmed.size)
-    pad = max(4, int(max_dim * pad_ratio))
+    pad = max(2, int(max_dim * pad_ratio))
     size = max_dim + pad * 2
     square = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     ox = (size - trimmed.width) // 2
@@ -57,47 +66,92 @@ def write_svg_embed(png: Image.Image, path: Path) -> None:
     path.write_text(svg, encoding="utf-8")
 
 
-def lockup_canvas(square: Image.Image, canvas_w: int = 757, canvas_h: int = 183) -> Image.Image:
-    """Wide transparent plate with mark scaled to fit height (legacy lockup dimensions)."""
+def compose_lockup(mark: Image.Image, word: Image.Image, bar_h: int = 220, gap: float = 0.14) -> Image.Image:
+    """Mark left, wordmark right, shared vertical center."""
+    mark_scaled = mark.resize(
+        (int(mark.width * (bar_h / mark.height)), bar_h),
+        Image.Resampling.LANCZOS,
+    )
+    word_h = int(bar_h * 0.46)
+    word_scaled = word.resize(
+        (int(word.width * (word_h / word.height)), word_h),
+        Image.Resampling.LANCZOS,
+    )
+    gap_px = max(10, int(bar_h * gap))
+    canvas_w = mark_scaled.width + gap_px + word_scaled.width
+    canvas_h = bar_h
     out = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
-    scale = (canvas_h * 0.92) / square.height
-    nw, nh = int(square.width * scale), int(square.height * scale)
-    scaled = square.resize((nw, nh), Image.Resampling.LANCZOS)
-    out.paste(scaled, (0, (canvas_h - nh) // 2), scaled)
+    my = (canvas_h - mark_scaled.height) // 2
+    wy = (canvas_h - word_scaled.height) // 2
+    out.paste(mark_scaled, (0, my), mark_scaled)
+    out.paste(word_scaled, (mark_scaled.width + gap_px, wy), word_scaled)
     return out
 
 
+def favicon_inset(mark: Image.Image, size: int, pad_ratio: float = 0.1) -> Image.Image:
+    """Fit boat in the square with a small inset so the tab glyph isn't edge-to-edge."""
+    trimmed = trim(mark)
+    inner = max(1, int(size * (1 - 2 * pad_ratio)))
+    scale = min(inner / trimmed.width, inner / trimmed.height)
+    nw = max(1, int(round(trimmed.width * scale)))
+    nh = max(1, int(round(trimmed.height * scale)))
+    scaled = trimmed.resize((nw, nh), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    canvas.paste(scaled, ((size - nw) // 2, (size - nh) // 2), scaled)
+    return canvas
+
+
 def main() -> None:
-    if not SRC.is_file():
-        print(f"Missing source: {SRC}", file=sys.stderr)
-        sys.exit(1)
+    for path in (MARK_SRC, WORD_SRC):
+        if not path.is_file():
+            print(f"Missing source: {path}", file=sys.stderr)
+            sys.exit(1)
     OUT.mkdir(parents=True, exist_ok=True)
 
-    keyed = key_out_black(Image.open(SRC))
-    square = square_pad(keyed)
+    mark_trim = trim(key_out_dark(Image.open(MARK_SRC)))
+    word_trim = trim(key_out_dark(Image.open(WORD_SRC)))
 
-    mark512 = square.resize((512, 512), Image.Resampling.LANCZOS)
+    mark_square = square_pad(mark_trim, pad_ratio=0.05)
+    mark_tight_square = square_pad(mark_trim, pad_ratio=0.01)
+
+    mark512 = mark_square.resize((512, 512), Image.Resampling.LANCZOS)
     mark512.save(OUT / "sailtrue-mark.png", optimize=True)
+    mark_tight512 = mark_tight_square.resize((512, 512), Image.Resampling.LANCZOS)
 
-    logo1024 = square.resize((1024, 1024), Image.Resampling.LANCZOS)
+    logo1024 = mark_square.resize((1024, 1024), Image.Resampling.LANCZOS)
     logo1024.save(OUT / "sailtrue-logo.png", optimize=True)
-    logo1024.save(OUT / "sailtrue-wordmark.png", optimize=True)
 
-    lockup = lockup_canvas(square)
-    for name in (
-        "sailtru-lockup.png",
-        "sailtru-logo-lockup.png",
-        "sailtru-logo-lockup-transparent.png",
-    ):
-        lockup.save(OUT / name, optimize=True)
+    word_trim.save(OUT / "sailtru-wordmark-text.png", optimize=True)
 
-    write_svg_embed(mark512, OUT / "sailtrue-mark.svg")
+    ink_rgb = (14, 21, 36)
+    word_ink = Image.new("RGBA", word_trim.size, (0, 0, 0, 0))
+    wpx = word_trim.load()
+    ipx = word_ink.load()
+    for y in range(word_trim.height):
+        for x in range(word_trim.width):
+            _r, _g, _b, a = wpx[x, y]
+            if a:
+                ipx[x, y] = (*ink_rgb, a)
+    word_ink.save(OUT / "sailtru-wordmark-text-ink.png", optimize=True)
 
-    # Next.js optional static icon (32) for crawlers that probe /favicon.ico via file route
-    fav32 = mark512.resize((32, 32), Image.Resampling.LANCZOS)
+    lockup = compose_lockup(mark_trim, word_trim, bar_h=240)
+    lockup.save(OUT / "sailtru-lockup.png", optimize=True)
+    lockup.save(OUT / "sailtru-logo-lockup.png", optimize=True)
+    lockup.save(OUT / "sailtru-logo-lockup-transparent.png", optimize=True)
+    lockup.save(OUT / "sailtrue-wordmark.png", optimize=True)
+
+    write_svg_embed(mark_tight512, OUT / "sailtrue-mark.svg")
+
+    fav512 = favicon_inset(mark_trim, 512)
+    fav512.save(OUT / "sailtrue-mark-favicon.png", optimize=True)
+
     app_dir = ROOT / "src" / "app"
     app_dir.mkdir(parents=True, exist_ok=True)
-    fav32.save(app_dir / "icon.png", optimize=True)
+    fav512.save(app_dir / "icon.png", optimize=True)
+    favicon_inset(mark_trim, 180).save(app_dir / "apple-icon.png", optimize=True)
+    ico = favicon_inset(mark_trim, 48)
+    ico.save(app_dir / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+    ico.save(ROOT / "public" / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
 
     print("Wrote brand assets to", OUT)
 

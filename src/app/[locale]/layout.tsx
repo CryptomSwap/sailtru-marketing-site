@@ -51,10 +51,10 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     },
     icons: {
       icon: [
-        { url: "/images/sailtrue-mark.svg", type: "image/svg+xml" },
-        { url: "/images/sailtrue-mark.png", type: "image/png" }
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/icon.png", type: "image/png", sizes: "512x512" }
       ],
-      apple: "/images/sailtrue-mark.png"
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }]
     },
     other: {
       "facebook-domain-verification": "ffxi9cz7hrcr8v7iv7962npllol4co"

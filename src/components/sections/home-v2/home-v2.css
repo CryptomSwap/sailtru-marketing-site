@@ -1230,12 +1230,7 @@
   text-decoration: none;
 }
 
-.field-hero .site-header__logo {
-  width: auto;
-  height: clamp(1.95rem, 3vw, 2.4rem);
-  max-width: min(10.5rem, 40vw);
-  object-fit: contain;
-  object-position: left center;
+.field-hero .site-header__logo.site-brand {
   filter: drop-shadow(0 8px 18px rgba(8, 16, 60, 0.28));
 }
 
@@ -1308,11 +1303,6 @@
   .field-hero .site-header--v2 {
     flex-wrap: wrap;
     gap: 0.4rem;
-  }
-
-  .field-hero .site-header__logo {
-    height: 1.55rem;
-    max-width: 6.1rem;
   }
 
   .field-hero .site-header__cta {
@@ -1391,15 +1381,13 @@
 .site-header__brand {
   display: inline-flex;
   align-items: center;
+  flex-wrap: nowrap;
   text-decoration: none;
 }
 
-.site-header__logo {
-  width: auto;
-  height: 1.85rem;
-  max-width: 2.5rem;
-  object-fit: contain;
-  object-position: left center;
+.site-inner .site-brand {
+  --brand-mark-h: 2.7rem;
+  --brand-word-h: 2rem;
 }
 
 .site-header__mark {
@@ -1413,12 +1401,10 @@
 /* Cool-paper pages: white lockup needs a dark plate */
 .site-inner .site-header__brand {
   background: #0e1524;
-  padding: 0.4rem 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 6px;
 }
 
-.site-inner .site-header__logo {
-  height: 1.55rem;
-}
 
 .site-header__wordmark-accent {
   color: #2f5bff;
@@ -1472,9 +1458,9 @@
     padding-top: max(0.85rem, env(safe-area-inset-top));
   }
 
-  .field-hero .site-header__logo {
-    height: 1.7rem;
-    max-width: 7.25rem;
+  .field-hero .site-header__logo.site-brand {
+    height: auto;
+    max-width: none;
   }
 
   .field-hero .site-header__cta,
