@@ -54,9 +54,9 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.field-hero--ref .site-header__logo {
-  height: clamp(1.8rem, 2.7vw, 2.15rem);
-  max-width: min(9.5rem, 36vw);
+.field-hero--ref .site-header__logo.site-brand {
+  height: auto;
+  max-width: none;
 }
 
 .field-hero--ref .site-header__links {
@@ -349,10 +349,6 @@
     gap: 0.4rem;
   }
 
-  .field-hero--ref .site-header__logo {
-    height: 1.55rem;
-    max-width: 6.1rem;
-  }
 }
 
 @media (max-width: 900px) {
@@ -382,11 +378,6 @@
   .field-hero--ref .site-header--v2 {
     flex-wrap: nowrap;
     gap: 0.45rem;
-  }
-
-  .field-hero--ref .site-header__logo {
-    height: 1.7rem;
-    max-width: 7.25rem;
   }
 
   .field-hero--ref .site-header__cta {

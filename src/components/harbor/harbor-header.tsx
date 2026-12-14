@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { SPRING_INDICATOR } from "@/components/ui/motion-primitives";
+import { SiteBrandLockup } from "@/components/brand/site-brand-lockup";
 import { CobaltArrival, HeaderReveal } from "./story-model";
 
 const SECTION_IDS = ["#find", "#sample-report", "#build-examples", "#work"] as const;
@@ -159,7 +160,7 @@ export function HarborHeader({ afterHero }: { afterHero?: string }) {
       <div className="hh__bar">
         <Link href="/" className="hh__brand" aria-label={t("home")} onClick={close}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sailtrue-mark.png" alt="" width="512" height="512" className="hh__logo" />
+          <SiteBrandLockup tone="onLight" className="hh__logo" />
         </Link>
         {/* The open sheet scrolls natively (Lenis skips it); the closed bar doesn't interrupt smooth wheel scrolling. */}
         <nav id="hh-nav" className="hh__nav" aria-label={t("nav")} data-lenis-prevent={open ? "" : undefined}>

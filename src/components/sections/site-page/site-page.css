@@ -109,12 +109,7 @@
   padding: 0;
 }
 
-.sp-hero .site-header__logo {
-  width: auto;
-  height: clamp(1.8rem, 2.7vw, 2.15rem);
-  max-width: min(9.5rem, 36vw);
-  object-fit: contain;
-  object-position: left center;
+.sp-hero .site-header__logo.site-brand {
   filter: drop-shadow(0 8px 18px rgba(8, 16, 60, 0.28));
 }
 
@@ -182,11 +177,6 @@
   .sp-hero .site-header--v2 {
     flex-wrap: wrap;
     gap: 0.4rem;
-  }
-
-  .sp-hero .site-header__logo {
-    height: 1.55rem;
-    max-width: 6.1rem;
   }
 
   .sp-hero .site-header__cta {
@@ -941,9 +931,9 @@
     padding-top: max(0.85rem, env(safe-area-inset-top));
   }
 
-  .sp-hero .site-header__logo {
-    height: 1.7rem;
-    max-width: 7.25rem;
+  .sp-hero .site-header__logo.site-brand {
+    height: auto;
+    max-width: none;
   }
 
   .sp-hero .site-header__cta {

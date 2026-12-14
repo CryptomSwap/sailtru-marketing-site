@@ -1,0 +1,42 @@
+.site-brand {
+  --brand-gap: 0.4rem;
+  --brand-mark-h: 2.85rem;
+  --brand-word-h: 2.05rem;
+
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--brand-gap);
+  flex: 0 0 auto;
+  min-width: 0;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.site-brand__mark,
+.site-brand__word {
+  display: block;
+  flex-shrink: 0;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.site-brand__mark {
+  height: var(--brand-mark-h);
+  object-position: center;
+}
+
+.site-brand__word {
+  height: var(--brand-word-h);
+  object-position: left center;
+}
+
+@media (max-width: 899px) {
+  .site-brand {
+    --brand-gap: 0.3rem;
+    --brand-mark-h: 2.4rem;
+    --brand-word-h: 1.75rem;
+  }
+}

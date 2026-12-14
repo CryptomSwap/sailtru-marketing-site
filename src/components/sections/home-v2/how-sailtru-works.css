@@ -580,9 +580,9 @@
 
 .hsw-intel__logo {
   display: block;
-  height: 2.65rem;
+  height: clamp(8.25rem, 12vw, 10.05rem);
   width: auto;
-  max-width: 2.85rem;
+  max-width: min(45rem, 92vw);
   object-fit: contain;
   object-position: left center;
   /* Real lockup: white wordmark + blue sail hull — do not invert */
