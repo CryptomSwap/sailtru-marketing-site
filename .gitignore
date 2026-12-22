@@ -57,3 +57,4 @@ public/models/journey/
 # Misc
 *.pem
 .env*
+!.env.example
