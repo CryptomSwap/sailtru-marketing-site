@@ -3,14 +3,19 @@
 import { useEffect } from "react";
 
 const EVENT_MAP: Record<string, string> = {
-  email: "generate_lead",
+  email: "email_click",
   call: "click_to_call",
-  whatsapp: "click_to_call",
-  calendly: "begin_checkout",
-  contact: "generate_lead"
+  whatsapp: "whatsapp_click",
+  calendly: "booking_click",
+  contact: "contact_click",
+  review: "review_request_click",
+  project: "project_enquiry_click",
+  work: "client_work_click",
+  sample: "sample_report_click",
+  finding: "sample_finding_select"
 };
 
-/** Tracks enquiry and click-to-call when GA is present. No-ops otherwise. */
+/** Clicks express intent. Lead and booking confirmations belong to the receiving system. */
 export function ConversionEvents() {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -21,14 +26,12 @@ export function ConversionEvents() {
       const kind = el.dataset.conversion ?? "";
       const eventName = EVENT_MAP[kind];
       if (!eventName) return;
+      // GTM consumes one event per action. Never include form contents or outbound URLs.
       window.dataLayer = window.dataLayer ?? [];
       window.dataLayer.push({
         event: eventName,
-        conversion_kind: kind
-      });
-      window.gtag?.("event", eventName, {
         conversion_kind: kind,
-        transport_type: "beacon"
+        ...(el.dataset.detail ? { selection: el.dataset.detail } : {})
       });
     };
     document.addEventListener("click", onClick);

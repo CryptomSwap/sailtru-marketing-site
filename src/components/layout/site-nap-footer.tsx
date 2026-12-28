@@ -10,12 +10,15 @@ import {
   LINKEDIN_URL,
   PHONE_DISPLAY,
   PHONE_E164,
+  TELEGRAM_URL,
   WHATSAPP_URL
 } from "@/lib/business";
 import "@/components/sections/site-page/site-page.css";
 
 export function SiteNapFooter() {
   const t = useTranslations("nap");
+
+  const pages = useTranslations("harbor.footer");
 
   return (
     <footer className="sp-nap">
@@ -27,6 +30,9 @@ export function SiteNapFooter() {
         <nav className="sp-nap__nav" aria-label={t("navLabel")}>
           <Link href="/services">{t("services")}</Link>
           <Link href="/services/ai-search-custom-ai-studio">{t("coreService")}</Link>
+          <Link href="/how-we-work">{pages("how")}</Link>
+          <Link href="/analysis">{pages("sample")}</Link>
+          <Link href="/work">{pages("work")}</Link>
           <Link href="/about">{t("about")}</Link>
           <Link href="/reviews">{t("reviews")}</Link>
           <Link href="/faq">{t("faq")}</Link>
@@ -47,6 +53,9 @@ export function SiteNapFooter() {
           </a>
           <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
             LinkedIn
+          </a>
+          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+            Telegram
           </a>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
             Instagram

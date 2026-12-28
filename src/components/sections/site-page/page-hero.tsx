@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
-import { HeroDotField } from "@/components/sections/home-v2/hero-dot-field";
+import { OceanDepths } from "@/components/ui/ocean-depths";
 import { AccentText } from "@/components/ui/accent-text";
 import { EASE_SILK, SiteSmoothScroll } from "@/components/ui/motion-primitives";
 import "@/components/ui/motion-polish.css";
@@ -13,23 +13,18 @@ type PageHeroProps = {
   title: string;
   body?: string;
   actions?: ReactNode;
-  /** "field" matches the homepage's taller cobalt field hero (gradient + grain + orbit dots). */
   variant?: "field";
+  jellyfish?: boolean;
 };
 
-/**
- * Cobalt ATF for inner pages — same field language as the homepage hero,
- * shortened for page entry rather than full-viewport marketing stage.
- */
-export function PageHero({ kicker, title, body, actions, variant }: PageHeroProps) {
+export function PageHero({ kicker, title, body, actions, variant, jellyfish }: PageHeroProps) {
   const isField = variant === "field";
 
   return (
     <section className={`sp-hero${isField ? " sp-hero--field" : ""}`}>
       <SiteSmoothScroll />
-      <div className="sp-hero__wash" aria-hidden />
+      <OceanDepths jellyfish={jellyfish} />
       <div className="sp-hero__grain" aria-hidden />
-      {isField ? <HeroDotField /> : null}
       <div className="sp-hero__inner">
         <SiteHeader />
         <div className="sp-hero__content">

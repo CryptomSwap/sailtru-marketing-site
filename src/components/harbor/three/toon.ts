@@ -4,7 +4,7 @@ import { HarborTheme } from "../harbor-theme";
 /**
  * Toon shading and ink outlines for the harbor.
  *
- * Materials keep each Blender mesh's base colour and shade it in four flat
+ * Materials map Blender's named colours to the harbor palette and shade in four flat
  * bands. Outlines are inverted hulls pushed out along smoothed normals by a
  * constant number of screen pixels, so lines stay crisp at every distance.
  */
@@ -85,7 +85,7 @@ export class ToonKit {
 
   static setResolution(width: number, height: number, dpr: number) {
     ToonKit.outlineUniforms.uResolution.value.set(width * dpr, height * dpr);
-    ToonKit.outlineUniforms.uOutlinePx.value = 1.35 * dpr;
+    ToonKit.outlineUniforms.uOutlinePx.value = 0.85 * dpr;
   }
 
   /** Averaged normals per position, so the hull has no gaps at flat-shaded edges. */
@@ -144,13 +144,23 @@ export class ToonKit {
         const picked = options.pick?.(name, mesh);
         if (picked) return picked;
         if (name === "pal_glow") return ToonKit.glow(HarborTheme.LAMP);
+        if (name === "pal_ice") return ToonKit.glow("#90cfff");
+        if (name === "pal_warm") return ToonKit.glow(HarborTheme.WINDOW_LIT);
+        const tint = HarborTheme.MATERIALS[name];
+        if (tint) return ToonKit.toon(tint);
         const color = (m as THREE.MeshStandardMaterial).color ?? new THREE.Color(HarborTheme.PAPER);
         return ToonKit.toon(color);
       };
       mesh.material = Array.isArray(mesh.material) ? mesh.material.map(convert) : convert(mesh.material);
       mesh.castShadow = false;
       mesh.receiveShadow = false;
-      if (options.outline !== false) ToonKit.addOutline(mesh);
+      // An outline on both sides of a subpixel cord or seam becomes a
+      // black bar at phone sizes. Reserve inverted hulls for silhouettes.
+      const detail = /Rig|BoomSpar|Mainsail|Jib$|Canopy|Gallery|Platform|CraneJib|Quayside|CraneTower|Breakwater/;
+      const fine = detail.test(mesh.name) || detail.test(mesh.parent?.name ?? "");
+      if (options.outline !== false && !fine && !(mesh.material instanceof THREE.MeshBasicMaterial)) {
+        ToonKit.addOutline(mesh);
+      }
     }
   }
 }

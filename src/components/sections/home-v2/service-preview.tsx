@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { useLocale } from "next-intl";
 import { EASE_SILK } from "@/components/ui/motion-primitives";
 
+import "./service-preview.css";
 import { VisibilityWorkspace } from "./visibility-workspace";
 import { SolutionsWorkspace } from "./solutions-workspace";
 import { StudioWorkspace } from "./studio-workspace";
@@ -70,7 +71,7 @@ export function ServicePreview({ service, pauseMotion = false }: { service: Serv
             <i />
             <i />
             <i />
-            <span>SailTru</span>
+            <span>Sailtru</span>
             <span className="preview-chrome__url-slot">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.b

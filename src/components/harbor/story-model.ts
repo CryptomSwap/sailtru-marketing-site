@@ -19,6 +19,17 @@ export const STEP_IDS = [
 
 export type StepId = (typeof STEP_IDS)[number];
 
+/** Chapters are reading stops. The chart, workshop and final wide shot are
+ * continuations of the same chapter, not extra pages the reader has to visit. */
+export const CHAPTERS = [1, 2, 4, 6] as const;
+export type Chapter = (typeof CHAPTERS)[number];
+export function chapterFor(step: number): Chapter | 0 {
+  if (step >= 6) return 6;
+  if (step >= 4) return 4;
+  if (step >= 2) return 2;
+  return step === 1 ? 1 : 0;
+}
+
 /**
  * Supporting lines per step. Each line is one sub-beat: the narrative card
  * shows one line at a time and the scene and demonstration card act it out.
@@ -36,14 +47,14 @@ export const STEP_BEATS: Record<StepId, number> = {
 
 /** Relative scroll length of each step (in viewport heights) in the cinematic layout. */
 export const STEP_LENGTH: Record<StepId, number> = {
-  opening: 1.1,
-  find: 1.5,
-  evidence: 1.45,
-  report: 1.45,
-  build: 1.5,
-  workflow: 1.75,
-  review: 1.4,
-  close: 1.1
+  opening: 0.86,
+  find: 1.14,
+  evidence: 1.12,
+  report: 0.63,
+  build: 1.05,
+  workflow: 0.65,
+  review: 1.04,
+  close: 0.88
 };
 
 /**
@@ -101,9 +112,9 @@ export const DESKTOP_POSES: CameraPose[] = [
 
 /** Portrait vignette poses: wider and lower so the subject sits above the caption. */
 export const MOBILE_POSES: CameraPose[] = [
-  { x: 1060, y: 620, zoom: 0.5 },
+  { x: 829, y: 560, zoom: 0.55 },
   { x: SvgReach.x(1460, SvgReach.FIND), y: 650, zoom: 0.5 },
-  { x: SvgReach.x(1800, SvgReach.EVIDENCE), y: 650, zoom: 0.92 },
+  { x: SvgReach.x(1910, SvgReach.EVIDENCE), y: 650, zoom: 0.67 },
   { x: SvgReach.x(2860, SvgReach.REPORT), y: 650, zoom: 0.36 },
   { x: SvgReach.x(3170, SvgReach.SHIPYARD), y: 640, zoom: 0.66 },
   { x: SvgReach.x(3560, SvgReach.SHIPYARD), y: 640, zoom: 0.62 },
@@ -124,9 +135,9 @@ const BOAT_STATIONS = [
 ];
 
 export const SOURCE_BUOYS = [
-  { x: SvgReach.x(1300, SvgReach.FIND), y: 742 },
-  { x: SvgReach.x(1470, SvgReach.FIND), y: 770 },
-  { x: SvgReach.x(1630, SvgReach.FIND), y: 738 }
+  { x: SvgReach.x(1850, SvgReach.EVIDENCE), y: 805 },
+  { x: SvgReach.x(2030, SvgReach.EVIDENCE), y: 773 },
+  { x: SvgReach.x(2210, SvgReach.EVIDENCE), y: 746 }
 ];
 
 /** Where the boat moors alongside the pier while we build. */
@@ -157,8 +168,12 @@ export function storyFromLinear(u: number) {
   const cu = clamp(u, 0, max);
   const i = Math.min(Math.floor(cu), max - 1);
   const t = cu - i;
-  const held = clamp((t - HOLD) / (1 - 2 * HOLD));
-  return i + easeInOut(held);
+  // Keep the crane's landing locked. At sea, use most of the scroll for travel.
+  const start = i === 4 ? HOLD : 0.10;
+  const end = i === 3 ? HOLD : 0.11;
+  const held = clamp((t - start) / (1 - start - end));
+  // A smooth velocity peak avoids a lurch halfway through long passages.
+  return i + held * held * (3 - 2 * held);
 }
 
 export function cameraAt(s: number, poses: CameraPose[]): CameraPose {
@@ -196,8 +211,8 @@ export function boatAt(s: number, out: BoatState = { x: 0, y: 0, heading: 0, sai
 
 export type SceneState = {
   boat: BoatState;
-  /** 0..1 the provider boats sailing in (Find). */
-  providers: number;
+  /** 0..1 the investigation buoys becoming visible. */
+  buoyReveal: number;
   /** 0..1 how much of the recommended route is drawn. */
   route: number;
   /** 0..1 the onward route toward the next decision. */
@@ -257,7 +272,9 @@ export class StoryCues {
     const step = Math.min(max, Math.floor(cu + 0.5));
     const cues = StoryCues.CUES[STEP_IDS[step]];
     let sub = 0;
-    for (let i = 1; i < cues.length; i += 1) if (cu - step >= cues[i]) sub = i;
+    // Compare absolute cue positions, just as sceneAt does. Subtracting the
+    // step can round the exact delivery cue back into the previous beat.
+    for (let i = 1; i < cues.length; i += 1) if (cu >= step + cues[i]) sub = i;
     return { step, sub };
   }
 
@@ -267,6 +284,15 @@ export class StoryCues {
     const start = cues[sub];
     const end = sub + 1 < cues.length ? cues[sub + 1] : 0.5;
     return step + Math.max(start, Math.min(end - 0.02, start + 0.06 + (end - start) * 0.4));
+  }
+
+  /** The mobile crane works during the camera hold. Its first frame is also
+   * the still seen before the live canvas reaches this chapter. */
+  static vignette(step: number, entry = 0): number {
+    if (STEP_IDS[step] !== "build") return step;
+    const start = step - HOLD;
+    const released = StoryCues.cue("build", 1) + .14;
+    return start + (released - start) * clamp(entry);
   }
 }
 
@@ -280,13 +306,11 @@ export function sceneAt(s: number, u: number, out?: SceneState): SceneState {
   const holdIn = 4 - HOLD;
   const scene = out ?? ({ boat: { x: 0, y: 0, heading: 0, sailing: 0 } } as SceneState);
   boatAt(s, scene.boat);
-  // Provider boats sail in while the camera arrives at Find.
-  scene.providers = clamp((u - 0.42) / 0.36);
-  // Investigation areas light up with Find's third line, and fade as the story moves on.
-  scene.sources = clamp((u - cue("find", 2)) / 0.1) * (1 - clamp((s - 1.3) / 0.35));
-  // Evidence's second line locates the footer link: F01 is found and selected.
+  // Clear the field for the fleet, then light the three opportunities.
+  scene.buoyReveal = clamp((s - 1.18) / .55);
+  scene.sources = clamp((s - 1.55) / .36) * (1 - clamp((s - 2.30) / .60));
   scene.selected = clamp((u - cue("evidence", 1)) / 0.1);
-  scene.marker = clamp((u - cue("evidence", 1)) / 0.1) * (1 - clamp((s - 3.4) / 0.5));
+  scene.marker = clamp((s - 2.35) / .48) * (1 - clamp((s - 3.4) / 0.5));
   // Report's second line chooses F01: the route draws from the chart to the shipyard.
   scene.route = clamp((u - cue("report", 1)) / 0.22);
   // The crane lifts as the camera settles on the shipyard and lands on Build's second line.
@@ -298,7 +322,7 @@ export function sceneAt(s: number, u: number, out?: SceneState): SceneState {
   scene.boomOut = clamp((s - 3.72) / 0.26) * (1 - clamp((u - cue("build", 1) - 0.12) / 0.12));
   scene.workshop = clamp((s - 4.4) / 0.5) * (1 - clamp((s - 5.6) / 0.4));
   // Review's third line: the next decision.
-  scene.nextRoute = clamp((u - cue("review", 2)) / 0.24);
+  scene.nextRoute = clamp((s - 5.18) / 0.83);
   return scene;
 }
 
@@ -367,7 +391,7 @@ export class HeaderReveal {
 
 /**
  * The cobalt entrance on the cinematic stage: the first LENGTH viewport heights
- * of the story, before the opening step. As it scrolls, SailTru's boat comes in
+ * of the story, before the opening step. As it scrolls, Sailtru's boat comes in
  * over the bottom-left corner close to the viewer, seen from astern, and sails
  * away into a hole that opens in the cobalt onto the harbor, coming to rest at
  * the opening stop, where the story path continues. Every phase is a fraction
@@ -470,7 +494,7 @@ function catmull(p0: XZ, p1: XZ, p2: XZ, p3: XZ, f: number, out: XZ): XZ {
 
 /**
  * Where everything sits in the 3D harbor. The same meanings as the
- * illustrated harbor: cobalt boat = SailTru's journey, buoys = investigation areas, cobalt
+ * illustrated harbor: cobalt boat = Sailtru's journey, buoys = investigation areas, cobalt
  * marker = the selected finding, route = the recommended next action,
  * dock = implementation.
  */
@@ -491,8 +515,8 @@ export class HarborLayout3D {
     { x: spread(3, REACH.report), z: 3.2, yaw: -0.05 },
     { x: spread(22.4, REACH.shipyard), z: -1.25, yaw: 0 },
     { x: spread(26.4, REACH.shipyard), z: 2.0, yaw: -0.08 },
-    { x: spread(33.5, REACH.town), z: 3.6, yaw: -0.12 },
-    { x: spread(37.5, REACH.town), z: 3.4, yaw: -0.06 }
+    { x: 54, z: 4.5, yaw: .09 },
+    { x: 59, z: 3.4, yaw: -0.06 }
   ];
 
   /** Intermediate points for the passage between step i and i + 1. */
@@ -505,35 +529,41 @@ export class HarborLayout3D {
       // The approach to the berth belongs to the shipyard.
       { x: spread(19.6, REACH.shipyard), z: -0.7 }
     ],
-    5: [{ x: spread(27, REACH.shipyard), z: 1.8 }]
+    5: [{ x: 46.5, z: 4.5 }]
   };
 
-  /** A short diagonal line receding from the boat's bow, so all three read beside the copy. */
+  /** Three opportunities, separated in projection even on the phone camera. */
   static readonly SOURCE_BUOYS: XZ[] = [
-    { x: spread(-19.8, REACH.find), z: 2.0 },
-    { x: spread(-17.2, REACH.find), z: 0.6 },
-    { x: spread(-14.6, REACH.find), z: -0.8 }
+    { x: -3.3, z: -.2 }, { x: 1.05, z: -2.6 }, { x: 5.8, z: -4.6 }
+  ];
+  static readonly MARKER: XZ = { x: 10.4, z: 1.2 };
+  static readonly REEF: XZ = { x: 12, z: -1.6 };
+
+  /** Independent tracks in world metres. Both rivals round the outside of
+   * the shipyard. One is overtaken on the run home, one remains in reach. */
+  static readonly RIVALS = [
+    { scale: .93, track: [
+      { x: -30, z: -4.7 }, { x: -18.6, z: -8 }, { x: 21, z: -5.6 },
+      { x: 29.5, z: 3.5 }, { x: 51, z: 5.2 }, { x: 55.3, z: 2.1 },
+      { x: 60.6, z: 1.6 }, { x: 65.8, z: 3.4 }
+    ] },
+    { scale: .86, track: [
+      { x: -39.2, z: -.4 }, { x: -25.3, z: -3.2 }, { x: 15.9, z: -7.8 },
+      { x: 23, z: -.4 }, { x: 45.6, z: 3.4 }, { x: 49.2, z: 1.1 },
+      { x: 51.3, z: -.1 }, { x: 54.7, z: 1.1 }
+    ] }
   ];
 
-  /** The selected finding: a cobalt channel marker beside the reef. */
-  static readonly MARKER: XZ = { x: spread(-1.2, REACH.evidence), z: 0.6 };
-  static readonly REEF: XZ = { x: spread(1.8, REACH.evidence), z: -1.6 };
-
-  /**
-   * Provider boats in the Find view: the active provider (ChatGPT) nearest the
-   * question card, two supporting boats further off. Each sails in from `from`.
-   */
-  static readonly PROVIDERS: { x: number; z: number; yaw: number; scale: number; from: XZ }[] = [
-    { x: spread(-13.6, REACH.find), z: -6.2, yaw: 2.95, scale: 0.82, from: { x: spread(-6.5, REACH.find), z: -7.5 } },
-    { x: spread(-16.2, REACH.find), z: -12, yaw: 2.8, scale: 0.7, from: { x: spread(-10, REACH.find), z: -13.5 } },
-    { x: spread(-12.4, REACH.find), z: -18.5, yaw: 3.05, scale: 0.7, from: { x: spread(-6, REACH.find), z: -20 } }
-  ];
+  static rivalAt(index: number, s: number, out: XZ = { x: 0, z: 0 }): XZ {
+    const path = HarborLayout3D.RIVALS[index].track;
+    return HarborLayout3D.along(path, clamp(s / (path.length - 1)), out);
+  }
 
   /** Example Studio's harbor: a point among the town's houses (the client's business). */
   static readonly CLIENT = { x: spread(35.5, REACH.town), y: 6.2, z: -21 };
 
   /** The onward route toward the next decision, and the buoy that ends it. */
-  static readonly NEXT_BUOY: XZ = { x: spread(42.4, REACH.town), z: 3.4 };
+  static readonly NEXT_BUOY: XZ = { x: 70, z: 2.2 };
 
   /**
    * The cobalt entrance (CobaltArrival): the boat sails away from the viewer to
@@ -550,7 +580,7 @@ export class HarborLayout3D {
     [8, 0.3],
     [3.5, 0.15]
   ];
-  /** Yaw (degrees) of the view the entry runs along: the opening view's (CameraRig3D.DESKTOP[0]). */
+  /** Yaw of the entry course before the camera swings out toward the beacon. */
   static readonly ENTRY_VIEW_YAW = -68.9;
 
   /** A point `back` metres behind the opening stop along the entry's course and `left` metres to its left. */
@@ -583,7 +613,7 @@ export class HarborLayout3D {
 
   static nextRoute(): XZ[] {
     const s = HarborLayout3D.STATIONS[6];
-    return [{ x: s.x + 2.6, z: s.z }, { x: spread(38.4, REACH.town), z: 4.6 }, HarborLayout3D.NEXT_BUOY];
+    return [{ x: s.x + 2.6, z: s.z }, { x: 63, z: 4 }, HarborLayout3D.NEXT_BUOY];
   }
 
   /**
@@ -691,23 +721,20 @@ export class CameraRig3D {
   /** Vertical field of view (degrees). */
   static readonly FOV = 30;
 
-  /** Desktop poses: the subject is framed into the free area between the copy column and the cards. */
+  /** Desktop opening swings out from the boat's stern to frame the distant light. */
   static readonly DESKTOP: CameraPose3D[] = [
-    // Opening: a long view down the harbor — the boat in profile in front, the evidence
-    // buoys, the lighthouse and the working dock with its crane across the water.
-    // (The cobalt entrance runs along this view: HarborLayout3D.ENTRY_VIEW_YAW.)
-    { target: [spread(-28, REACH.opening), 2.2, 2.2], distance: 30.3, yaw: HarborLayout3D.ENTRY_VIEW_YAW, pitch: 8.2 },
-    { target: [spread(-18.8, REACH.find), 1.7, 0.2], distance: 30, yaw: -17, pitch: 10 },
-    { target: [spread(-3.4, REACH.evidence), 1.7, 1.6], distance: 27, yaw: -6, pitch: 9 },
+    { target: [spread(-28, REACH.opening), 3.1, 2.2], distance: 33, yaw: -51, pitch: 3.7 },
+    { target: [-27.5, 2.8, 0.2], distance: 38, yaw: -12, pitch: 7 },
+    { target: [-2.65, 3.4, .2], distance: 40, yaw: -12, pitch: 6.4 },
     // Report: high and wide over the whole recommended route, from the chart out to the shipyard.
-    { target: [spread(7.4, REACH.report), 0.6, 0.8], distance: 46, yaw: -24, pitch: 25 },
+    { target: [spread(7.4, REACH.report), 0.6, 0.8], distance: 46, yaw: -6, pitch: 10 },
     // Build: the boat at its berth on the left, the crane and the crate on the quay beside it.
-    { target: [spread(25, REACH.shipyard), 3.2, -2.6], distance: 28, yaw: 24, pitch: 10 },
+    { target: [spread(25, REACH.shipyard), 4.1, -2.6], distance: 36, yaw: 18, pitch: 7 },
     // Custom systems: the lit workshop, with the loaded boat lying off the quay in front of it.
-    { target: [spread(27, REACH.shipyard), 3.2, -4], distance: 26, yaw: 14, pitch: 7 },
+    { target: [spread(27, REACH.shipyard), 3.6, -4], distance: 32, yaw: 14, pitch: 7 },
     // Review: the boat at the client's harbor, the town above and the next decision's buoy ahead.
-    { target: [spread(37.6, REACH.town), 1.9, 2.2], distance: 30, yaw: 10, pitch: 10 },
-    { target: [spread(37.6, REACH.town), 2.1, 1.8], distance: 34, yaw: 3, pitch: 12 }
+    { target: [55.6, 3.1, 1.8], distance: 42, yaw: -11, pitch: 7 },
+    { target: [61, 3.1, 1.3], distance: 39, yaw: -41, pitch: 5 }
   ];
 
   /**
@@ -715,14 +742,14 @@ export class CameraRig3D {
    * chosen per composition — the subject centred and large enough to read.
    */
   static readonly MOBILE: CameraPose3D[] = [
-    { target: [spread(-32.6, REACH.opening), 2.7, 3.2], distance: 16.5, yaw: -64, pitch: 8 },
-    { target: [spread(-17.8, REACH.find), 1.6, -0.4], distance: 25, yaw: 30, pitch: 11 },
-    { target: [spread(-3.6, REACH.evidence), 1.6, 1.7], distance: 26, yaw: -5, pitch: 9 },
+    { target: [spread(-32.6, REACH.opening), 3.4, 3.2], distance: 25, yaw: -50, pitch: 3.8 },
+    { target: [-26.6, 3.6, 0], distance: 30, yaw: -10, pitch: 7 },
+    { target: [-1.6, 3.2, .7], distance: 31, yaw: -9, pitch: 5 },
     { target: [spread(11), 0.8, 0.6], distance: 54, yaw: -20, pitch: 22 },
-    { target: [spread(23.6, REACH.shipyard), 3.2, -2.6], distance: 26, yaw: 6, pitch: 10 },
+    { target: [spread(23.6, REACH.shipyard), 4.4, -2.6], distance: 34, yaw: 6, pitch: 9 },
     { target: [spread(28.4, REACH.shipyard), 3.2, -4.4], distance: 22, yaw: 9, pitch: 8 },
-    { target: [spread(37, REACH.town), 2, 2.4], distance: 32, yaw: 4, pitch: 11 },
-    { target: [spread(38.4, REACH.town), 2.1, 2], distance: 36, yaw: 3, pitch: 12 }
+    { target: [55.3, 3.2, 1.6], distance: 30, yaw: -10, pitch: 7 },
+    { target: [60.4, 3.1, 1.4], distance: 29, yaw: -43, pitch: 6 }
   ];
 
   /**
@@ -784,7 +811,9 @@ export class CameraRig3D {
    */
   static distanceScale(freeWidth: number, height: number): number {
     const aspect = freeWidth / Math.max(1, height);
-    return clamp(0.62 / Math.max(0.2, aspect), 0.9, 1.45);
+    // Keep the boat and beacon clear of the copy on tall, narrow screens.
+    const limit = clamp(.4 / Math.max(.1, aspect), 1.45, 2.15);
+    return clamp(0.62 / Math.max(0.2, aspect), 0.9, limit);
   }
 }
 

@@ -249,7 +249,7 @@
   }
 }
 
-/* ——— Step 2 & Step 4: Realistic Live Website & SailTru Audit Inspector ——— */
+/* ——— Step 2 & Step 4: Realistic Live Website & Sailtru Audit Inspector ——— */
 .hx-browser {
   border: 1.5px solid var(--ink);
   border-radius: 11px;
@@ -333,7 +333,7 @@
   background: var(--cobalt);
 }
 
-/* SailTru Live Inspector Telemetry Strip */
+/* Sailtru Live Inspector Telemetry Strip */
 .hx-audit-strip {
   display: flex;
   align-items: center;
@@ -568,7 +568,7 @@
   box-shadow: none;
 }
 
-/* SailTru UX Audit Inspector Selection Box (Missing CTA Slot) */
+/* Sailtru UX Audit Inspector Selection Box (Missing CTA Slot) */
 .hx-page__gap {
   position: relative;
   display: flex;

@@ -27,7 +27,8 @@ class HarborAssetBuild {
     }
 
     console.log(`Using Blender: ${blender}`);
-    const result = spawnSync(blender, ["--background", "--factory-startup", "--python", blenderScript], {
+    // Fail on Python errors instead of validating stale files from a previous run.
+    const result = spawnSync(blender, ["--background", "--factory-startup", "--python-exit-code", "1", "--python", blenderScript], {
       cwd: HarborAssetBuild.repoRoot,
       stdio: "inherit",
     });

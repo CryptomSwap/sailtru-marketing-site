@@ -1,0 +1,137 @@
+/* The story shares the hero's horizon. Scope this palette to the water so the
+   sample report and the working controls retain their own colour systems. */
+.harbor .hs, .harbor .hh.is-on-water {
+  --shore: to right;
+  --signal: #aeffea;
+}
+[dir="rtl"] .harbor .hs, [dir="rtl"] .harbor .hh.is-on-water { --shore: to left; }
+
+.harbor .hh.is-on-water {
+  --ink: #fff;
+  --ink-2: #cad8ee;
+  --ink-3: #cfdeff;
+  --paper: #070e1e;
+  background: #01030a;
+  border-color: #cce1ff38;
+  box-shadow: none;
+}
+.hh.is-on-water .hh__progress { background: var(--signal); }
+.hh.is-on-water .hh__active-pill { background: #ffffff21; }
+.hh.is-on-water .hh__nav .hh__cta { color: #102052; background: #fff; }
+.hh.is-on-water .hh__nav .hh__cta:hover { background: var(--signal); }
+
+@media (min-width: 960px) and (max-width: 1100px) {
+  .harbor .hh__bar { padding-inline: 24px; gap: 12px; }
+  .harbor .hh__nav a { font-size: 14px; padding-inline: 9px; white-space: nowrap; }
+  .harbor .hh__nav .hh__cta { padding-inline: 15px; }
+}
+
+.harbor .hs, .harbor .hs-stage { background: #01030a; }
+.harbor .hj-deck .hs-narr.hs-narr--message {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+.harbor .hj-deck .hs-hero__title,
+.harbor .hj-deck .hs-narr--message .hs-step__title {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  word-spacing: .045em;
+  line-height: 1.06;
+  color: white;
+}
+.locale-he .harbor .hj-deck :is(.hs-hero__title, .hs-narr--message .hs-step__title) {
+  letter-spacing: -.018em;
+  word-spacing: normal;
+  line-height: 1.12;
+}
+.harbor .hj-deck :is(.hs-hero__accent, .hs-title-accent) {
+  color: var(--signal);
+  font-style: normal;
+}
+.harbor .hj-deck :is(.hs-hero__support, .hs-narr__summary) {
+  color: #cad8ee;
+  line-height: 1.55;
+}
+.harbor .hj-deck .hs-narr--message .hs-narr__label {
+  color: #cad8ee;
+  border-color: #d4e6ff45;
+}
+.harbor .hj-deck .hs-narr--message .hs-narr__num { color: var(--signal); }
+.harbor .hj-deck .hs-btn--primary {
+  color: #102052 !important;
+  background: white;
+  border: 0;
+  box-shadow: none;
+}
+.harbor .hj-deck .hs-btn--primary:hover { background: var(--signal); }
+.harbor .hj-deck .hj-more { color: white; }
+.harbor .hs .hs-ctx {
+  color: #fff;
+  background: #04101deb;
+  border: 1px solid #d8edff70;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.harbor .hs .hs-ctx--accent { color: var(--signal); border-color: var(--signal); }
+.harbor .hs .hs-ctx--badge { background: #f8fbff; }
+.harbor .hs .hs-ctx::before, .harbor .hs .hs-ctx::after,
+.harbor .hs .hs-ctx__dot { background: var(--signal); }
+
+@media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .harbor .hj-deck .hs-narr--message .hs-step__title { font-size: clamp(36px,4.1vw,72px); }
+  .harbor .hj-deck .hs-narr__summary { font-size: clamp(16px,1.26vw,20px); }
+}
+
+@media (max-width: 959px), (max-height: 599px), (prefers-reduced-motion: reduce) {
+  .harbor .hs-step { border: 0; }
+  .harbor .hj-deck .hs-hero__support { margin-bottom: 0; }
+  .harbor .hj-deck .hj-chapter .hs-vignette {
+    background: #01030a;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    --fade: linear-gradient(to bottom, transparent, black 10%, black 78%, transparent);
+    mask-image: var(--fade), linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-composite: intersect;
+  }
+  .harbor .hj-deck .hs-step--opening .hs-hero__title { font-size: clamp(34px, 8.8vw, 50px); }
+}
+
+@media (max-width: 959px) {
+  /* Carry the cobalt water into the night sky. Only the scenery fades,
+     so the scan form and the link into the story stay fully legible. */
+  .harbor .hs--cobalt-arrival { --twilight: #071948; }
+  .harbor .hs--cobalt-arrival .company-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 70%, #091e644d 86%, var(--twilight));
+  }
+  .harbor .hs--cobalt-arrival .company-shell { z-index: 1; }
+  .harbor .hs--cobalt-arrival .hs-step--opening {
+    background: linear-gradient(var(--twilight), #01030a min(36vw, 12rem));
+  }
+  .harbor .hj-deck .hj-chapter .hs-vignette {
+    margin-bottom: 1rem;
+    aspect-ratio: 1.4;
+    --fade: linear-gradient(transparent, black 16%, black 82%, transparent);
+  }
+  .harbor .hj-deck .hj-chapter .hs-vignette--opening {
+    aspect-ratio: 1.12;
+    max-height: 55svh;
+    --fade: linear-gradient(transparent, black 28%, black 82%, transparent);
+  }
+}
+
+/* The illustration can reach the edges while the text keeps its gutter. */
+@media (max-width: 680px) {
+  .harbor .hj-deck .hj-chapter .hs-vignette {
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    mask-image: var(--fade);
+  }
+}

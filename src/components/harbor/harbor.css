@@ -1,4 +1,4 @@
-/* SailTru harbor homepage.
+/* Sailtru harbor homepage.
    Warm paper, charcoal ink, cobalt only for the active boat, the selected
    finding, the route and the primary action. The stacked layout is the safe
    default; the cinematic sticky stage is enabled only for wide screens that
@@ -108,7 +108,7 @@ html.lenis.lenis-stopped {
   border: 0;
 }
 
-.harbor-skip {
+.harbor .harbor-skip {
   position: absolute;
   inset-inline-start: 12px;
   top: -60px;
@@ -119,7 +119,7 @@ html.lenis.lenis-stopped {
   border-radius: 8px;
 }
 
-.harbor-skip:focus {
+.harbor .harbor-skip:focus {
   top: 12px;
 }
 
@@ -528,8 +528,66 @@ html.lenis.lenis-stopped {
   letter-spacing: -0.018em;
 }
 
-.hs-word {
+.harbor .hs-word {
   display: inline-block;
+}
+
+/* The soft edge advances in reading order. Once the animation ends, the
+   browser paints plain text again, with no residual filter or mask. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-heading-visible] {
+    --write-direction: to right;
+    --write-from: 100%;
+    --write-to: 0%;
+  }
+
+  [data-heading-visible]:dir(rtl) {
+    --write-direction: to left;
+    --write-from: 0%;
+    --write-to: 100%;
+  }
+
+  .hb-sec [data-heading-visible="true"] {
+    --heading-motion: hs-write;
+  }
+
+  .hs-word {
+    animation: var(--word-time) linear calc(var(--word-start) + var(--heading-lead, 0ms))
+      backwards var(--heading-motion, none);
+    mask-size: calc(200% + 1.8em) 100%;
+    mask-repeat: no-repeat;
+    --word-edge: linear-gradient(var(--write-direction), black calc(50% - .9em), transparent calc(50% + .9em));
+  }
+
+  @keyframes hs-write {
+    from {
+      mask-image: var(--word-edge);
+      mask-position: var(--write-from) 0;
+      opacity: 0;
+      filter: blur(.06em);
+    }
+    40% { opacity: 1; }
+    to {
+      mask-image: var(--word-edge);
+      mask-position: var(--write-to) 0;
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+}
+
+/* Stacked chapters enter the viewport individually on small screens. */
+@media (max-width: 959px), (max-height: 599px) {
+  .hj-deck [data-heading-visible="true"] {
+    --heading-motion: hs-write;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .hb-sec [data-heading-visible="false"] { opacity: 0; }
+  @media (max-width: 959px), (max-height: 599px) {
+    .hj-deck [data-heading-visible="false"] { opacity: 0; }
+  }
 }
 
 .hs-lines {
@@ -1025,50 +1083,16 @@ html.lenis.lenis-stopped {
     transition: visibility 0s linear 0.8s;
   }
 
-  /* Paper grain and a soft vignette over the 3D harbor. */
-  .hs-grain {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    background:
-      radial-gradient(ellipse 80% 70% at 55% 48%, transparent 62%, rgba(34, 37, 43, 0.07) 100%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.32 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    /* Plain alpha over the canvas (no blend mode, so the compositor never re-blends the moving harbor). */
-    transition: opacity 0.8s ease;
-  }
-
-  .hs-stage[data-harbor3d="ready"] .hs-grain {
-    opacity: 0.42;
-  }
-
-  /* Reading area for the opening headline. The chapters carry their own card, so the scene stays clear. */
+  /* A continuous cobalt reading area leaves the centre of the harbor clear. */
   .hs-stage__veil {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
-    width: calc(var(--hs-col) + 10vw);
-    background: linear-gradient(
-      to right,
-      var(--paper) 0%,
-      color-mix(in srgb, var(--paper) 88%, transparent) 52%,
-      color-mix(in srgb, var(--paper) 0%, transparent) 100%
-    );
+    width: calc(var(--hs-col) + 15vw);
+    background: linear-gradient(170deg, #010208, #010612 54%, #010409);
+    mask-image: linear-gradient(var(--shore), black 34%, #000000ed 57%, #000d 72%, #0003 90%, transparent);
     pointer-events: none;
     transition: opacity 0.6s ease;
-  }
-
-  [dir="rtl"] .hs-stage__veil {
-    background: linear-gradient(
-      to left,
-      var(--paper) 0%,
-      color-mix(in srgb, var(--paper) 88%, transparent) 52%,
-      color-mix(in srgb, var(--paper) 0%, transparent) 100%
-    );
-  }
-
-  .hs-stage:not([data-step="0"]) .hs-stage__veil {
-    opacity: 0;
   }
 
   .hs-leaders {
@@ -1195,19 +1219,10 @@ html.lenis.lenis-stopped {
     width: min(100%, calc(var(--hs-col) + 140px));
   }
 
-  /* Headline words rise into place when their chapter arrives. */
-  .hs-step:not(.is-current) .hs-word {
-    opacity: 0;
-    transform: translateY(0.3em);
-  }
-
-  .hs-step.is-current .hs-word {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.42s ease,
-      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-    transition-delay: calc(180ms + var(--i) * 55ms);
+  /* Pinned chapters share a viewport, so follow the camera and active step. */
+  .hj-deck[data-story-entered] .hs-step.is-current {
+    --heading-motion: hs-write;
+    --heading-lead: 140ms;
   }
 
   /* Supporting lines share one space; the active one is the only one shown. */
@@ -2874,76 +2889,6 @@ html.lenis.lenis-stopped {
   max-width: 640px;
 }
 
-/* Proof */
-
-.hb-proof {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.hb-proof .hb-eyebrow {
-  color: #9fb2ff;
-}
-
-.hb-proof__inner {
-  display: grid;
-  gap: 24px;
-  max-width: 980px;
-}
-
-.hb-proof__figure {
-  margin: 0;
-}
-
-.hb-proof__metric {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 18px;
-  margin: 0 0 18px;
-  font-family: var(--sans);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.04em;
-  font-size: clamp(44px, 6vw, 84px);
-  line-height: 1;
-}
-
-.hb-proof__client {
-  font-family: var(--sans);
-  font-size: 18px;
-  font-weight: 500;
-  color: rgba(245, 240, 230, 0.75);
-}
-
-.hb-proof__quote {
-  margin: 0;
-}
-
-.hb-proof__quote p {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(22px, 2.3vw, 32px);
-  line-height: 1.3;
-  letter-spacing: -0.025em;
-}
-
-.locale-he .hb-proof__quote p {
-  font-family: var(--sans);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.hb-proof__cite {
-  margin-top: 14px;
-  font-size: 16px;
-  color: rgba(245, 240, 230, 0.75);
-}
-
-.hb-proof .hb-link {
-  color: #c4d0ff !important;
-}
-
 /* FAQ */
 
 .hb-faq__list {
@@ -3026,17 +2971,6 @@ html.lenis.lenis-stopped {
   text-underline-offset: 4px;
 }
 
-.hb-close__proof {
-  margin: 18px 0 0;
-  font-size: 14px;
-  color: var(--ink-3);
-}
-
-.hb-close__proof a {
-  font-weight: 600;
-  color: var(--ink);
-}
-
 /* Footer */
 
 .hb-footer {
@@ -3069,7 +3003,7 @@ html.lenis.lenis-stopped {
 }
 
 .hb-footer__nap a {
-  color: var(--ink);
+  color: inherit;
   font-weight: 600;
 }
 
@@ -3086,7 +3020,7 @@ html.lenis.lenis-stopped {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ink-2) !important;
+  color: inherit;
   text-decoration: none;
 }
 
@@ -3108,16 +3042,19 @@ html.lenis.lenis-stopped {
  */
 .hs-cobalt-hero { position:relative; z-index:4; }
 .hs--cobalt-arrival .hs-cobalt-hero .field-hero { color:white; }
-/* SailTru's boat sails in over the cobalt on this canvas (only on the cinematic stage, once the 3D harbor is up). */
+/* Sailtru's boat sails in over the cobalt on this canvas (only on the cinematic stage, once the 3D harbor is up). */
 .hs-boat-overlay { display:none; }
 @media (min-width:960px) and (min-height:600px) and (prefers-reduced-motion:no-preference) {
-  .hs-cobalt-hero { position:sticky; top:0; height:100svh; margin-top:-100svh; pointer-events:auto; }
+  .hs-cobalt-hero { position:sticky; top:0; height:100svh; pointer-events:auto; }
+  .hs--cobalt-arrival > .hs-stage { margin-top:-100svh; }
+  .hs--cobalt-arrival > .hs-stage:not([data-revealed]) { visibility:hidden; opacity:0; }
   .hs-cobalt-hero .home-cobalt-field,.hs-cobalt-hero .field-hero { min-height:100svh; }
   .hs-cobalt-hero .field-main,.hs-cobalt-hero .hsw__diagram--hero { will-change:opacity,transform; }
+  .hs-cobalt-hero .company-entry { will-change:transform; }
   .hs-cobalt-hero[aria-hidden=true] { pointer-events:none; }
   .hs--cobalt-arrival .hs-deck { opacity:0; }
   .hs--cobalt-arrival .hs-arrival-track { height:calc(var(--arrival-len) * 100svh); }
   .hs--cobalt-arrival[data-arriving=true] .hs-stage__veil { opacity:0; }
-  .hs-stage[data-harbor3d="ready"] ~ .hs-cobalt-hero .hs-boat-overlay { display:block; position:absolute; inset:0; z-index:6; width:100%; height:100%; pointer-events:none; }
+  .hs--cobalt-arrival:has(> .hs-stage[data-harbor3d="ready"]) .hs-boat-overlay { display:block; position:absolute; inset:0; z-index:6; width:100%; height:100%; pointer-events:none; }
   [dir="rtl"] .hs-boat-overlay { transform:scaleX(-1); }
 }

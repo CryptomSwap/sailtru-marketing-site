@@ -16,3 +16,21 @@ The homepage (`src/app/[locale]/page.tsx`) is built on the React Three Fiber 3D 
 - 3D props (boats and hulls, buoy, lighthouse, crane, workshop and houses, docks/jetty/bollards, rocks, islets, palms, clouds, gulls) are Blender-modelled `.glb` files under `public/models/harbor/`, made through the Blender pipeline above: `node scripts/run-blender-harbor-assets.mjs` regenerates the harbor set (`scripts/build-harbor-assets-blender.py`), `node scripts/run-blender-model.mjs` the detailed SailTru boat. They are Draco-compressed and loaded with drei `useGLTF` and the self-hosted decoder in `public/draco/` (no CDN). Prefer improving a Blender model over adding box/cylinder primitives in code. Keep each GLB well under 400 KB and the set small; commit the `.glb` files, not `.blend` files or renders (`artifacts/`).
 - Look: warm ivory paper, charcoal ink outlines (inverted hulls), toon shading, soft fog and a subtle paper grain; cards use a 1.5px ink outline and hard offset shadows (narrative 14px/8px, demonstration 14px/6px, context labels 10px/4px), no soft floating shadows or glass. Cobalt only for active elements: SailTru's boat, the active finding (F01), the route, the active crane hook, the shipped change and the primary action. Metaphors stay fixed: cobalt boat = SailTru's investigation and delivery journey, the town and quay = the client's business, neutral provider boats with platform badges = the search and AI platforms being examined (never doing SailTru's work), buoys = investigation areas or findings, report = priorities, route = the recommended next action, shipyard (crane, workshop) = implementation. The palette lives in `src/components/harbor/harbor-theme.ts` (`HarborTheme`) and the matching CSS custom properties on `.harbor` in `harbor.css`.
 - The cobalt above-the-fold hero (`src/components/sections/home-v2/home-hero.tsx` and the home-v2 styles) opens the homepage inside HarborStory. Its entrance (`CobaltArrival` in `story-model.ts`, 240svh) uses the existing scroll/frame loop and the same Blender ship: with the first scroll SailTru's boat comes in over the bottom-left corner close to the viewer, seen from astern (stern and a little of its starboard side) from a low, wide arrival camera (`CameraRig3D.ARRIVAL`), drawn from the harbor camera on a transparent overlay canvas inside the hero. It sails away into a hole that opens in the cobalt ahead of it, while the camera rises into the opening view, and comes to rest at the opening stop, where the story path continues as one curve (`entryAt(1)` = `boatAt(0)`). In HE the whole stage is mirrored, so it comes in over the bottom-right. Desktop cinematic stage only; phones and reduced motion keep the stacked layout. Keep the card dissolve, reverse-scroll behavior, and stacked mobile/reduced-motion fallback.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

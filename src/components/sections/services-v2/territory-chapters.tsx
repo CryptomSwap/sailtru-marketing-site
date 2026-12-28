@@ -28,15 +28,13 @@ export function TerritoryChapters() {
                 <p className="sp-row__name">{t(`${key}.name`)}</p>
                 <h3 className="sp-row__title">{t(`${key}.title`)}</h3>
                 <p className="sp-row__body">{t(`${key}.body`)}</p>
-                <p className="sp-row__body">
-                  <Link href="/services/ai-search-custom-ai-studio" className="sp-link">
-                    {t("detailLink")}
-                  </Link>
-                </p>
               </div>
             </StaggerItem>
           ))}
         </StaggerGroup>
+        <div className="sp-close__actions">
+          <Link href="/services/ai-search-custom-ai-studio" className="sp-link">{t("detailLink")} ↗</Link>
+        </div>
       </div>
     </section>
   );

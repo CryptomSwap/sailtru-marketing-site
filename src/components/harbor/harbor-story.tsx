@@ -1,11 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "@/i18n/navigation";
-import { AccentText, AccentWords } from "@/components/ui/accent-text";
-import { ProviderMark, StepDemo } from "./artifacts";
+import { RevealHeading } from "@/components/ui/reveal-heading";
+import { HomepageScan } from "@/components/sections/home-v2/homepage-scan";
 import {
   ForeLayer,
   FarLayer,
@@ -16,16 +16,17 @@ import {
   SkyLayer,
   DOCK_SHIFT,
   boatTransform,
+  fleetTransform,
   cranePose,
   type LayerName
 } from "./harbor-world";
-import type { ProviderId } from "./providers";
 import {
   CobaltArrival,
   DESKTOP_POSES,
   MOBILE_POSES,
   SOURCE_BUOYS,
-  STEP_BEATS,
+  CHAPTERS,
+  chapterFor,
   STEP_IDS,
   STEP_LENGTH,
   StoryCues,
@@ -50,21 +51,14 @@ const HarborScene3D = dynamic(() => import("./three/harbor-scene"), { ssr: false
 
 const LAYERS: LayerName[] = ["sky", "far", "mid", "main", "fore"];
 
-/** Steps 1–6 are the chapters with a narrative card, lines and a demonstration. */
-const CHAPTER_STEPS = [1, 2, 3, 4, 5, 6];
-
 /** The illustrated harbor as server-rendered; the loop moves it from there imperatively. */
 const INITIAL_SCENE = sceneAt(0, 0);
 
 type OverlaySpec = {
   key: string;
   anchor: HarborAnchor;
-  kind: "badge" | "label";
-  provider?: ProviderId;
-  /** Accent (cobalt) for the active finding F01 only. */
   accent?: boolean;
-  /** The active provider's badge is larger than the supporting ones. */
-  lead?: boolean;
+  gap?: Gap;
   /** Opacity on the cinematic stage for a beat and scene. */
   show: (b: Beat, scene: SceneState) => number;
   /** Phone and reduced-motion stills that carry this overlay. */
@@ -73,30 +67,22 @@ type OverlaySpec = {
   stem?: number;
 };
 
-/**
- * Context labels and platform badges attached to things in the harbor. They
- * follow their anchors as the camera and the boats move; a label that would
- * cover a card, the header or another label is hidden instead.
- */
+const GAPS = ["content", "access", "proof"] as const;
+type Gap = (typeof GAPS)[number];
+const comparing = (b: Beat) => b.step === 1 ? 1 : 0;
 const OVERLAYS: OverlaySpec[] = [
-  { key: "provider0", anchor: "provider0", kind: "badge", provider: "chatgpt", lead: true, show: (b, s) => (b.step === 1 ? s.providers : 0), stills: [1] },
-  { key: "provider1", anchor: "provider1", kind: "badge", provider: "google", show: (b, s) => (b.step === 1 && b.sub < 2 ? s.providers * 0.92 : 0) },
-  { key: "provider2", anchor: "provider2", kind: "badge", provider: "perplexity", show: (b, s) => (b.step === 1 && b.sub < 2 ? s.providers * 0.92 : 0) },
-  { key: "boat", anchor: "boat", kind: "label", show: (b) => (b.step === 1 && b.sub < 2 ? 1 : 0) },
-  { key: "area0", anchor: "tag0", kind: "label", show: (b, s) => (b.step === 1 ? s.sources : 0) },
-  { key: "area1", anchor: "tag1", kind: "label", stem: 22, show: (b, s) => (b.step === 1 ? s.sources : 0) },
-  { key: "area2", anchor: "tag2", kind: "label", stem: 92, show: (b, s) => (b.step === 1 ? s.sources : 0) },
-  { key: "f01", anchor: "marker", kind: "label", accent: true, show: (b) => (b.step === 2 && b.sub >= 1 ? 1 : 0), stills: [2] },
-  { key: "crate", anchor: "crate", kind: "label", accent: true, show: (b) => (b.step === 4 ? 1 : 0), stills: [4] },
-  { key: "client", anchor: "client", kind: "label", show: (b) => (b.step === 6 ? 1 : 0), stills: [6] },
-  { key: "next", anchor: "nextBuoy", kind: "label", show: (b, s) => (b.step === 6 ? s.nextRoute : 0) }
+  { key: "own", anchor: "boat", accent: true, show: comparing, stills: [1] },
+  { key: "leader", anchor: "rival0", show: comparing, stills: [1] },
+  { key: "challenger", anchor: "rival1", show: comparing, stills: [1] },
+  ...GAPS.map((gap, i): OverlaySpec => ({
+    key: gap, gap, anchor: (["source0", "source1", "source2"] as const)[i],
+    show: (_, scene) => scene.sources, stills: [2], stem: 22
+  })),
+  { key: "route", anchor: "marker", show: b => b.step === 3 ? 1 : 0 },
+  { key: "lifting", anchor: "crate", show: b => b.step === 4 && b.sub === 0 ? 1 : 0 },
+  { key: "published", anchor: "crate", accent: true, show: b => b.step === 4 && b.sub > 0 ? 1 : 0, stills: [4] },
+  { key: "ready", anchor: "workshop", accent: true, show: b => b.step === 5 ? 1 : 0 },
 ];
-
-/** Demonstration-card leaders: from the card to the thing it is about. */
-const LEADERS: Record<number, (b: Beat) => HarborAnchor | null> = {
-  1: () => "provider0",
-  2: (b) => (b.sub >= 1 ? "marker" : null)
-};
 
 /** The same anchors in the illustrated (SVG) harbor's main-layer world units. */
 const SVG_ANCHORS: Record<HarborAnchor, { x: number; y: number }> = {
@@ -110,11 +96,10 @@ const SVG_ANCHORS: Record<HarborAnchor, { x: number; y: number }> = {
   route: { x: SvgReach.x(2700, SvgReach.REPORT) + (SvgReach.shift(SvgReach.SHIPYARD) - SvgReach.shift(SvgReach.REPORT)) * 0.55, y: 822 },
   crate: { x: SvgReach.x(3022, SvgReach.SHIPYARD), y: 700 },
   workshop: { x: SvgReach.x(3594, SvgReach.SHIPYARD), y: 676 },
-  boat: { x: SvgReach.x(1040, SvgReach.FIND), y: 420 },
+  boat: { x: SvgReach.x(1100, SvgReach.FIND), y: 414 },
   landfall: { x: 640, y: 720 },
-  provider0: { x: SvgReach.x(1555, SvgReach.FIND), y: 562 },
-  provider1: { x: SvgReach.x(1416, SvgReach.FIND), y: 558 },
-  provider2: { x: SvgReach.x(1486, SvgReach.FIND), y: 560 },
+  rival0: { x: SvgReach.x(1735, SvgReach.FIND), y: 480 },
+  rival1: { x: SvgReach.x(1405, SvgReach.FIND), y: 508 },
   client: { x: SvgReach.x(3690, SvgReach.SHIPYARD), y: 560 },
   nextBuoy: { x: SvgReach.x(4340, SvgReach.REVIEW), y: 790 }
 };
@@ -126,13 +111,6 @@ type Rect = { left: number; top: number; right: number; bottom: number };
 
 function overlaps(a: Rect, b: Rect, pad = 0) {
   return a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
-}
-
-/** Which line a step shows: its own line while current, its last line once passed, its first line before. */
-function lineFor(step: number, beat: Beat) {
-  if (step < beat.step) return STEP_BEATS[STEP_IDS[step]] - 1;
-  if (step > beat.step) return 0;
-  return beat.sub;
 }
 
 /** The stage's illustrated harbor. Memoised: a new beat re-renders the story, never these layers (the loop moves them). */
@@ -157,9 +135,6 @@ const Layers = memo(function Layers({ scene, maskId, refs }: { scene: SceneState
 
 /** The visible content of one context label or badge. */
 function OverlayBody({ spec, text }: { spec: OverlaySpec; text: string }) {
-  if (spec.kind === "badge" && spec.provider) {
-    return <ProviderMark id={spec.provider} size={spec.lead ? 30 : 22} />;
-  }
   return (
     <>
       {spec.accent ? <span className="hs-ctx__dot" aria-hidden /> : null}
@@ -199,10 +174,17 @@ const Vignette = memo(function Vignette({ step, live, texts }: { step: number; l
           <span
             key={o.key}
             data-anchor={o.anchor}
-            className={`hs-ctx hs-ctx--${o.kind} hs-ctx--still${o.accent ? " hs-ctx--accent" : ""}${o.lead ? " hs-ctx--lead" : ""}`}
+            data-gap={o.gap}
+            className={`hs-ctx hs-ctx--label hs-ctx--still${o.accent ? " hs-ctx--accent" : ""}`}
             style={{ "--x": `${(p.x / VIGNETTE.w) * 100}%`, "--y": `${(p.y / VIGNETTE.h) * 100}%` } as CSSProperties}
           >
-            <OverlayBody spec={o} text={texts[o.key] ?? ""} />
+            {step === 4 ? (
+              <>
+                <span className="hs-ctx__dot" />
+                <span className="hs-lifting">{texts.lifting}</span>
+                <span className="hs-published">{texts.published}</span>
+              </>
+            ) : <OverlayBody spec={o} text={step === 1 ? texts[o.key].split("·").pop()!.trim() : texts[o.key]} />}
           </span>
         );
       })}
@@ -210,13 +192,9 @@ const Vignette = memo(function Vignette({ step, live, texts }: { step: number; l
   );
 });
 
-/** A chapter's complete demonstration (stacked layout and assistive tech); it never changes with the beat. */
-const DemoComplete = memo(function DemoComplete({ step }: { step: number }) {
-  return <StepDemo step={step} sub={9} inline />;
-});
-
 export function HarborStory({ belowHero = false, scene3d = false, hero }: { belowHero?: boolean; scene3d?: boolean; hero?: ReactNode } = {}) {
   const t = useTranslations("harbor");
+  const j = useTranslations("harbor.journey");
   const locale = useLocale();
   const rtl = locale === "he";
   const maskId = `hw-route-stage-${useId().replace(/:/g, "")}`;
@@ -225,12 +203,10 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
   const rootRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<Partial<Record<LayerName, SVGGElement | null>>>({});
-  const leaderRef = useRef<SVGSVGElement>(null);
   const overlayRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const markRefs = useRef<(HTMLElement | null)[]>([]);
-  const slotRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const deckRef = useRef<HTMLDivElement>(null);
-  /** The transparent canvas over the cobalt hero that SailTru's boat sails in on. */
+  /** The transparent canvas over the cobalt hero that Sailtru's boat sails in on. */
   const [boatCanvas, setBoatCanvas] = useState<HTMLCanvasElement | null>(null);
   const jumpRef = useRef<(index: number, smooth: boolean) => boolean>(() => false);
 
@@ -240,6 +216,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
   /** data-harbor3d is written straight to the stage: it mirrors an external system (WebGL), not React state. */
   const setHarbor3d = useCallback((state: Harbor3DState) => {
     if (stageRef.current) stageRef.current.dataset.harbor3d = state;
+    rootRef.current?.toggleAttribute("data-dive", state === "ready" || state === "loading");
   }, []);
   const stage3dRef = useRef<HarborStage | null>(null);
 
@@ -265,7 +242,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const root = rootRef.current;
     if (!scene3d || !root) return;
     if (WebGLSupport.prefersReducedMotion()) return;
-    const mode = stageRef.current && getComputedStyle(stageRef.current).display !== "none" ? "stage" : "vignette";
+    const mode = () => stageRef.current && getComputedStyle(stageRef.current).display !== "none" ? "stage" : "vignette";
     const cobaltHero = belowHero;
     let idle = 0;
     let begun = false;
@@ -276,9 +253,12 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const start = () => {
       if (begun) return;
       begun = true;
-      if (WebGLSupport.prefersReducedMotion() || !WebGLSupport.available()) return;
+      if (WebGLSupport.prefersReducedMotion() || !WebGLSupport.available()) {
+        setHarbor3d("fallback");
+        return;
+      }
       setHarbor3d("loading");
-      setLoad3d(mode);
+      setLoad3d(mode());
     };
     if (cobaltHero) {
       for (const url of [
@@ -309,14 +289,37 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         io.disconnect();
         idle = ric(() => start(), { timeout: 1200 });
       },
-      { rootMargin: mode === "vignette" ? "200px 0px" : "100% 0px" }
+      { rootMargin: mode() === "vignette" ? "200px 0px" : "100% 0px" }
     );
-    io.observe(mode === "vignette" ? root.querySelector(".hs-vignette--opening") ?? root : root);
+    io.observe(mode() === "vignette" ? root.querySelector(".hs-vignette--opening") ?? root : root);
     return () => {
       io.disconnect();
       cancelRic(idle);
     };
   }, [scene3d, setHarbor3d, belowHero]);
+
+  // Rotation can cross the CSS stage breakpoint. Switch the existing scene
+  // between live canvas and vignettes without running two renderers.
+  useEffect(() => {
+    if (!scene3d) return;
+    const layout = matchMedia("(min-width: 960px) and (min-height: 600px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const changeLayout = () => {
+      if (reduced.matches) {
+        setLoad3d(null);
+        setHarbor3d("fallback");
+      } else if (stageRef.current?.dataset.harbor3d !== "error" && WebGLSupport.available()) {
+        setHarbor3d("loading");
+        setLoad3d(layout.matches ? "stage" : "vignette");
+      }
+    };
+    layout.addEventListener("change", changeLayout);
+    reduced.addEventListener("change", changeLayout);
+    return () => {
+      layout.removeEventListener("change", changeLayout);
+      reduced.removeEventListener("change", changeLayout);
+    };
+  }, [scene3d, setHarbor3d]);
   // Smooth wheel scrolling for the 3D story page (Lenis on gsap.ticker; off under reduced motion).
   useEffect(() => {
     if (!scene3d) return;
@@ -341,6 +344,10 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let anchors: number[] = [];
     let size = { w: 0, h: 0, col: 0 };
+    const descent = root.querySelector<HTMLElement>(".hs-descent");
+    let diveStart = 0;
+    let diveSpan = 0;
+    let dive = 0;
     let cinematic = false;
     let uTarget = 0;
     /** The cobalt entrance read from the scroll, and as last painted (with the hole it opens around the boat). */
@@ -378,6 +385,9 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       if (event.key === "Escape" || event.key === "ArrowUp" || event.key === "PageUp" || event.key === "Home") cancelEntrance();
     }
     const hole = { x: -1, y: -1, paintedX: -1, paintedY: -1, paintedR: -1 };
+    // Keep the gradient extent beyond both animated stops. The default
+    // farthest-corner size changes as the boat moves across the viewport.
+    const maskExtent = CobaltArrival.OPEN_RADIUS + 1;
     const heroParts = {
       copy: heroNode?.querySelector<HTMLElement>(".field-main") ?? null,
       cards: heroNode?.querySelector<HTMLElement>("[data-arrival-services], .hsw__diagram--hero") ?? null
@@ -388,14 +398,12 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     let raf = 0;
     let last = 0;
     let inView = true;
-    let cardRects: Record<number, DOMRect | null> = {};
     let blockers: Rect[] = [];
     let overlaySizes: { w: number; h: number; stem: number }[] = [];
     const overlayHidden = new Set<number>();
     /** What each overlay last had written, so unchanged styles are never written again. */
     const overlayPainted = OVERLAYS.map(() => ({ opacity: "", transform: "", stem: "" }));
     const placed: Rect[] = [];
-    const points = new Map<HarborAnchor, { x: number; y: number }>();
     const frameInput: HarborFrameInput = {
       uTarget: 0,
       pointerTarget: { x: 0, y: 0 },
@@ -421,14 +429,13 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       nextBuoy: q<SVGGElement>('[data-hw="next-buoy"]'),
       pings: q<SVGGElement>('[data-hw="source-pings"]'),
       marker: q<SVGGElement>('[data-hw="marker-ring"]'),
-      providers: q<SVGGElement>('[data-hw="providers"]'),
+      fleet: q<SVGGElement>('[data-hw="fleet"]'),
       craneLoad: q<SVGGElement>('[data-hw="crane-load"]'),
       trolley: q<SVGRectElement>('[data-hw="crane-trolley"]'),
       cable: q<SVGLineElement>('[data-hw="crane-cable"]'),
       crate: q<SVGGElement>('[data-hw="crane-crate"]'),
       glow: q<SVGRectElement>('[data-hw="workshop-glow"]'),
-      waves: q<SVGGElement>(".hw-waves"),
-      pennant: q<SVGPathElement>(".hw-pennant")
+      waves: q<SVGGElement>(".hw-waves")
     };
 
     function measure() {
@@ -447,36 +454,35 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       arrivalStart = root!.getBoundingClientRect().top + scrollY;
       arrivalLength = vh * CobaltArrival.LENGTH;
       if (hero && cinematic) anchors[0] = arrivalStart + arrivalLength;
+      const run = descent?.getBoundingClientRect();
+      diveSpan = run?.height ?? 0;
+      diveStart = (run?.top ?? 0) + scrollY - size.h;
+      if (!cinematic && dive) paintDive(0);
       measureCards();
     }
 
+    // The last camera stop is unchanged. The extra track starts only once
+    // that shot is composed. Use the same scroll sample for the lens and UI.
+    function paintDive(value: number) {
+      if (value === dive) return;
+      dive = value;
+      const fade = clamp(dive / .25, 0, 1);
+      const remaining = 1 - fade * fade * (3 - 2 * fade);
+      stage!.style.setProperty("--above-water", String(remaining));
+      if (deckNode) {
+        deckNode.style.opacity = cinematic ? String(remaining) : "";
+        deckNode.inert = remaining === 0 || (cinematic && Boolean(hero) && paintedArrival < CobaltArrival.HERO[1]);
+      }
+    }
+
     /**
-     * Card, chapter-bar and overlay sizes relative to the stage, so overlays
-     * and leaders need no per-frame layout reads.
+     * Cache the copy and overlay bounds to avoid per-frame layout reads.
      */
     function measureCards() {
       const origin = stage!.getBoundingClientRect();
       const rel = (r: DOMRect) => new DOMRect(r.left - origin.left, r.top - origin.top, r.width, r.height);
-      const room = stage!.querySelector<HTMLElement>(".hs-artifacts")?.clientHeight ?? 0;
-      cardRects = {};
-      const keys = Object.keys(slotRefs.current).map(Number);
-      const cards = keys.map((key) => slotRefs.current[key]?.firstElementChild as HTMLElement | null);
-      // Reads, then writes, then reads: one layout for the fit and one for the rects, never one per card.
-      const heights = cards.map((el) => el?.offsetHeight ?? 0);
-      cards.forEach((el, i) => {
-        if (!el || !room || !heights[i]) return;
-        // A card taller than the stage scales down to stay whole on short screens.
-        const fit = Math.max(0.8, Math.min(1, room / heights[i]));
-        el.style.transform = fit < 1 ? `scale(${fit.toFixed(3)})` : "";
-        el.style.transformOrigin = rtl ? "top left" : "top right";
-      });
-      cards.forEach((el, i) => {
-        cardRects[keys[i]] = el ? rel(el.getBoundingClientRect()) : null;
-      });
-      const step = beatRef.current.step;
+      const step = chapterFor(beatRef.current.step);
       blockers = [];
-      const card = cardRects[step];
-      if (card) blockers.push({ left: card.left, top: card.top, right: card.right, bottom: card.bottom });
       const narr = deckRef.current?.querySelector<HTMLElement>(`.hs-step[data-step="${step}"] .hs-step__copy`);
       if (narr) {
         const r = rel(narr.getBoundingClientRect());
@@ -486,7 +492,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       blockers.push({ left: 0, top: 0, right: size.w, bottom: (header?.getBoundingClientRect().bottom ?? 64) + 4 });
       overlaySizes = OVERLAYS.map((o, i) => {
         const el = overlayRefs.current[i];
-        return { w: el?.offsetWidth ?? 0, h: el?.offsetHeight ?? 0, stem: o.stem ?? (o.kind === "badge" ? 12 : 16) };
+        return { w: el?.offsetWidth ?? 0, h: el?.offsetHeight ?? 0, stem: o.stem ?? 16 };
       });
     }
 
@@ -510,7 +516,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
 
     function focusPoint() {
       const sceneW = size.w - size.col;
-      return { x: size.col + sceneW * 0.27, y: size.h * 0.6 };
+      return { x: size.col + sceneW * 0.45, y: size.h * 0.6 };
     }
 
     function zoomScale() {
@@ -518,13 +524,11 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       return clamp(Math.min(sceneW / 900, size.h / 880), 0.68, 1.3);
     }
 
-    /** Where the 3D subject sits: the middle of the free area between the copy column and the active card. */
+    // The boat and the light share the open water to the side of the copy.
+    // Keep the composition continuous across the chapter boundaries.
     function focusTarget3d() {
-      const step = beatRef.current.step;
-      const card = step > 0 && step < STEP_IDS.length - 1 ? cardRects[step] : null;
-      const edge = card ? (rtl ? size.w - card.right : card.left) - 24 : size.w * 0.94;
-      const free = Math.max(160, edge - size.col);
-      return { x: size.col + free * 0.5, y: size.h * 0.57, free };
+      const free = size.w - size.col;
+      return { x: size.col + free * 0.44, y: size.h * 0.565, free };
     }
 
     /**
@@ -562,6 +566,12 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       if (on) paintHole(arrival);
       if (arrival === paintedArrival) return;
       paintedArrival = arrival;
+      // The opening chapter is already current behind the hero. Start its
+      // lettering only when the deck starts to emerge through the dissolve.
+      deck?.toggleAttribute("data-story-entered", arrival > E.STORY[0]);
+      // The stage can warm up under the hero, but cannot paint until the
+      // entrance actually starts. Returning to the top restores that state.
+      if (hero) stage!.toggleAttribute("data-revealed", on && arrival > 0);
       if (on) {
         const copy = E.ease(arrival, E.COPY);
         const cards = E.ease(arrival, E.CARDS);
@@ -574,7 +584,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
           heroParts.cards.style.transform = cards > 0 ? `translateY(${(-45 * cards).toFixed(2)}px)` : "";
         }
         if (heroEl) heroEl.style.opacity = (1 - E.ease(arrival, E.HERO)).toFixed(4);
-        if (deck) deck.style.opacity = E.ease(arrival, E.STORY).toFixed(4);
+        if (deck && !dive) deck.style.opacity = E.ease(arrival, E.STORY).toFixed(4);
       }
       // Attributes change only when they flip (a write on the story root restyles all of it).
       const arriving = String(on && arrival < gone);
@@ -589,7 +599,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         const dissolved = on && arrival >= gone;
         if (heroEl.hasAttribute("data-dissolved") !== dissolved) heroEl.toggleAttribute("data-dissolved", dissolved);
       }
-      if (deck && deck.inert !== (on && arrival < gone)) deck.inert = on && arrival < gone;
+      if (deck) deck.inert = on && (arrival < gone || dive >= .25);
     }
 
     /** The cobalt opens ahead of the boat: a soft-edged hole centred where it comes to rest (a fixed spot without the 3D boat). */
@@ -604,7 +614,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       hole.paintedX = x;
       hole.paintedY = y;
       heroEl.style.maskImage =
-        r > 0 ? `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent ${(r - 8).toFixed(2)}vmax, #000 ${r.toFixed(2)}vmax)` : "";
+        r > 0 ? `radial-gradient(circle ${maskExtent}vmax at ${x.toFixed(1)}px ${y.toFixed(1)}px, transparent ${(r - 8).toFixed(2)}vmax, #000 ${r.toFixed(2)}vmax)` : "";
     }
 
     /**
@@ -616,6 +626,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       const target = focusTarget3d();
       const input = frameInput;
       input.uTarget = uTarget;
+      input.dive = dive;
       input.arrival = hero ? arrivalTarget : undefined;
       input.pointerTarget.x = pointerTarget.x;
       input.pointerTarget.y = pointerTarget.y;
@@ -675,15 +686,14 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         nodes.bob.setAttribute("transform", `translate(0 ${bobY.toFixed(2)}) rotate(${bobR.toFixed(2)})`);
       }
       if (nodes.waves) nodes.waves.setAttribute("transform", `translate(${ambient ? (Math.sin(tsec * 0.35) * 10).toFixed(2) : 0} 0)`);
-      if (nodes.pennant) nodes.pennant.setAttribute("transform", ambient ? `skewY(${(Math.sin(tsec * 3.1) * 4).toFixed(2)})` : "");
+
       nodes.routeMask?.setAttribute("stroke-dasharray", `${scene.route.toFixed(4)} 2`);
       nodes.routeEnd?.setAttribute("opacity", scene.route > 0.96 ? "1" : "0");
       nodes.nextRoute?.setAttribute("opacity", (scene.nextRoute * 0.75).toFixed(3));
       nodes.nextBuoy?.setAttribute("opacity", scene.nextRoute.toFixed(3));
       nodes.pings?.setAttribute("opacity", scene.sources.toFixed(3));
       nodes.marker?.setAttribute("opacity", scene.marker.toFixed(3));
-      nodes.providers?.setAttribute("transform", `translate(${((1 - scene.providers) * 160).toFixed(1)} 0)`);
-      nodes.providers?.setAttribute("opacity", (0.35 + scene.providers * 0.65).toFixed(3));
+      nodes.fleet?.setAttribute("transform", fleetTransform(scene));
       nodes.glow?.setAttribute("opacity", scene.workshop.toFixed(3));
       const landed = scene.crane >= 0.999;
       nodes.boatCrate?.setAttribute("opacity", landed ? "1" : "0");
@@ -715,6 +725,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       if (painted.opacity !== opacity) {
         painted.opacity = opacity;
         el.style.opacity = opacity;
+        if (el.dataset.gap) el.style.pointerEvents = Number(opacity) > .7 ? "auto" : "none";
       }
       if (transform !== undefined && painted.transform !== transform) {
         painted.transform = transform;
@@ -726,11 +737,10 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       }
     }
 
-    /** Context labels and badges follow their anchors; leaders tie the active card to its subject. */
+    /** Context labels and badges follow their anchors. */
     function drawOverlays(scene: SceneState, project: (anchor: HarborAnchor) => ScreenPoint | null) {
       const b = beatRef.current;
       placed.length = 0;
-      points.clear();
       OVERLAYS.forEach((o, i) => {
         const el = overlayRefs.current[i];
         if (!el) return;
@@ -747,7 +757,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         const pad = overlayHidden.has(i) ? 10 : 0;
         const hits = (r: Rect) => blockers.some((x) => overlaps(r, x, pad)) || placed.some((x) => overlaps(r, x, 4 + pad));
         // A label may slide sideways along its stem (never off it) to clear a card or another label.
-        if (hits(box) && o.kind === "label") {
+        if (hits(box)) {
           const room = Math.max(0, dim.w / 2 - 14);
           for (const dx of [-room * 0.5, room * 0.5, -room, room]) {
             const moved = { ...box, left: box.left + dx, right: box.right + dx };
@@ -766,35 +776,9 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         } else {
           overlayHidden.delete(i);
           placed.push(box);
-          // Leaders meet the label on the side facing the card.
-          points.set(o.anchor, { x: rtl ? box.left : box.right, y: box.top + dim.h / 2 });
         }
         paintOverlay(i, el, opacity.toFixed(3), `translate(${box.left.toFixed(1)}px, ${box.top.toFixed(1)}px)`, `${(p.x - box.left).toFixed(1)}px`);
       });
-
-      const svg = leaderRef.current;
-      if (!svg) return;
-      const card = cardRects[b.step];
-      const anchor = LEADERS[b.step]?.(b) ?? null;
-      let path = "";
-      if (card && anchor) {
-        // Only a visible label gets a leader.
-        const end = points.get(anchor);
-        if (end) {
-          const edgeX = rtl ? card.right : card.left;
-          const from = { x: edgeX, y: clamp(end.y, card.top + 36, card.bottom - 36) };
-          if (Math.abs(from.x - end.x) > 24 && (rtl ? end.x > from.x : end.x < from.x)) {
-            const mx = (from.x + end.x) / 2;
-            path =
-              `<path d="M${from.x.toFixed(1)} ${from.y.toFixed(1)} C${mx.toFixed(1)} ${from.y.toFixed(1)} ${mx.toFixed(1)} ${end.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}" />` +
-              `<circle cx="${from.x.toFixed(1)}" cy="${from.y.toFixed(1)}" r="3.5" />`;
-          }
-        }
-      }
-      if (svg.dataset.d !== path) {
-        svg.dataset.d = path;
-        svg.innerHTML = path;
-      }
     }
 
     function updateBeat(u: number) {
@@ -822,6 +806,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       if (cinematic) {
         uTarget = linearFromScroll();
         arrivalTarget = arrivalFromScroll();
+        paintDive(diveSpan ? clamp((window.scrollY - diveStart) / diveSpan, 0, 1) : 0);
       }
       const ambient = !reduceQuery.matches && (!hero || arrivalTarget > 0);
       if (ambient) ambientT += Math.min(0.3, realDt);
@@ -846,7 +831,18 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       raf = SmoothScroll.requestFrame(frame);
     }
 
+    // Scrolling back to the hero leaves the last clicked chapter in the URL.
+    // Retire that fragment without adding a history entry or dropping query parameters.
+    function clearSectionAtTop() {
+      if (!hero || window.scrollY > 0 || !location.hash) return;
+      const section = document.getElementById(location.hash.slice(1));
+      if (location.hash === "#product" || section?.matches(".hs-step, .hb-sec")) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+    }
+
     function onScroll() {
+      clearSectionAtTop();
       if (!cinematic) return;
       const entered = window.scrollY - arrivalStart;
       if (hero && !entrancePlayed && !document.body.classList.contains("nav-open")) {
@@ -918,10 +914,6 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       measureCards();
       kick();
     });
-    for (const slot of Object.values(slotRefs.current)) {
-      const card = slot?.firstElementChild;
-      if (card) cardRo.observe(card);
-    }
     overlayRefs.current.forEach((el) => el && cardRo.observe(el));
 
     /**
@@ -935,9 +927,25 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
       const id = link ? decodeURIComponent(link.getAttribute("href")!.slice(1)) : "";
       if (!link || !id) return;
+      if (id === "hero-url-input" && hero) {
+        event.preventDefault();
+        cancelEntrance();
+        history.replaceState(history.state, "", location.pathname + location.search);
+        SmoothScroll.scrollTo(0, { smooth: false });
+        snapNext = true;
+        updateArrival(0);
+        kick();
+        document.getElementById(id)?.focus({ preventScroll: true });
+        return;
+      }
       if (link.hasAttribute("data-story-enter") && playEntrance()) {
         event.preventDefault();
         return;
+      }
+      // A deliberate skip to the report or services must not trigger the first-wheel entrance.
+      if (hero && cinematic && id !== "observe") {
+        entrancePlayed = true;
+        cancelEntrance();
       }
       const index = id === "top" ? 0 : STEP_IDS.indexOf(id as (typeof STEP_IDS)[number]);
       if (index >= 0 && jumpRef.current(index, true)) {
@@ -946,9 +954,11 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         return;
       }
       const target = document.getElementById(id);
-      if (!target || !SmoothScroll.active) return;
+      const enterStory = link.hasAttribute("data-story-enter");
+      if (!target || (!SmoothScroll.active && !enterStory)) return;
       event.preventDefault();
-      SmoothScroll.scrollTo(target, { smooth: !link.classList.contains("harbor-skip") });
+      const top = target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+      SmoothScroll.scrollTo(top, { smooth: enterStory || (!link.closest(".hs-cobalt-hero") && !link.classList.contains("harbor-skip")) });
       if (!target.matches("a, button, input, select, textarea, summary, [tabindex]")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
       history.replaceState(null, "", `#${id}`);
@@ -959,14 +969,24 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const onKick = () => kick();
     /** A chapter hash typed or traversed later (back/forward) lands like a direct link, not on the deck's article. */
     const onHashChange = () => {
+      if (location.hash === "#top" || location.hash === "#product") {
+        if (!jumpRef.current(0, false) && location.hash === "#product") document.getElementById("top")?.scrollIntoView();
+        return;
+      }
       const index = STEP_IDS.indexOf(window.location.hash.slice(1) as (typeof STEP_IDS)[number]);
       if (index > 0) jumpRef.current(index, false);
     };
 
     onResize();
-    // A chapter link opened directly (/#report) lands on that chapter's settled state.
-    const hashIndex = STEP_IDS.indexOf(window.location.hash.slice(1) as (typeof STEP_IDS)[number]);
-    if (hashIndex > 0) jumpRef.current(hashIndex, false);
+    // On refresh the browser restores the reader's position. Replaying a
+    // chapter jump here can briefly expose the harbor over the restored hero.
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (hero && navigation?.type === "reload" && new URL(navigation.name).pathname === location.pathname) {
+      if (document.readyState === "complete") clearSectionAtTop();
+      else window.addEventListener("pageshow", clearSectionAtTop, { once: true });
+    } else {
+      onHashChange();
+    }
     window.addEventListener("wheel", onEntranceWheel, { passive: true, capture: true });
     window.addEventListener("keydown", onEntranceKey);
     window.addEventListener("hashchange", onHashChange);
@@ -991,6 +1011,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       ro.disconnect();
       cardRo.disconnect();
       window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("pageshow", clearSectionAtTop);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
@@ -1016,11 +1037,29 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     };
   }, [rtl, hero]);
 
-  // Phones: one live opening view, and 3D stills for the other chapters, from the same WebGL context.
+  // A single WebGL context travels through the stacked phone layout.
+  const surface = useMemo(() => {
+    if (load3d !== "vignette") return null;
+    const host = document.createElement("div");
+    host.className = "hs-vignette__live";
+    return host;
+  }, [load3d]);
+
   useEffect(() => {
     const root = rootRef.current;
-    if (load3d !== "vignette" || !root) return;
-    const live = root.querySelector<HTMLElement>(".hs-vignette--opening");
+    if (!surface || !root) return;
+    // Move the portal host, never the React canvas. Each resting view keeps
+    // its own snapshot, while only the nearest shot consumes live frames.
+    const box = surface;
+    const shots = Array.from(root.querySelectorAll<HTMLElement>(".hs-vignette"));
+    let live = shots[0];
+    live.append(box);
+    let arrival = 1;
+    let u = 0;
+    let dive = 0;
+    let scanView = true;
+    let snap = true;
+    let tags: HTMLElement[] = [];
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf = 0;
     let last = 0;
@@ -1028,15 +1067,78 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     let inView = true;
     const nearby = new Set<HTMLElement>();
     let timer = 0;
+    let lastScroll = -Infinity;
+    const onScroll = () => {
+      lastScroll = performance.now();
+      scanView = true;
+      if (inView) kick();
+    };
 
-    function renderLive() {
+    function renderLive(dt = 0) {
       const stage = stage3dRef.current;
-      const box = live?.querySelector<HTMLElement>(".hs-vignette__live");
-      if (!stage || !box) return false;
+      if (!stage) return false;
+      if (scanView) {
+        scanView = false;
+        const viewport = window.innerHeight;
+        const middle = viewport * .46;
+        let nearest = live;
+        let delta = Infinity;
+        for (const shot of shots) {
+          const rect = shot.getBoundingClientRect();
+          const d = middle - rect.top - rect.height * .5;
+          if (Math.abs(d) < Math.abs(delta)) { delta = d; nearest = shot; }
+        }
+        // Let the boat sail into the opening as it scrolls into view. Keep
+        // the labelled shots at their still camera poses throughout the swipe.
+        const step = Number(nearest.dataset.step);
+        const entry = clamp(1 + delta / middle);
+        arrival = step === 0 && hero ? .38 + .62 * entry : 1;
+        u = StoryCues.vignette(step, entry);
+        dive = 0;
+        if (step === 6 && !reduceQuery.matches) {
+          // The last mobile shot pins inside its own track. Keep measuring
+          // the moving track, since the pinned canvas no longer moves.
+          const run = nearest.parentElement!.getBoundingClientRect();
+          const height = nearest.clientHeight;
+          const travel = run.height - height;
+          if (travel > 1) {
+            u = 6 + clamp(1 - run.top / (viewport * .72));
+            dive = clamp(-run.top / travel);
+          }
+        }
+        if (nearest !== live) {
+          live.removeAttribute("data-delivered");
+          for (const tag of tags) {
+            tag.style.removeProperty("--live-x");
+            tag.style.removeProperty("--live-y");
+            tag.style.opacity = "";
+          }
+          live = nearest;
+          live.append(box);
+          tags = Array.from(live.querySelectorAll<HTMLElement>(".hs-ctx--still"));
+          snap = true;
+        }
+      }
       const w = box.clientWidth;
       const h = box.clientHeight;
-      stage.frame({ uTarget: 0, pointerTarget: { x: 0, y: 0 }, focusTarget: { x: w / 2, y: h * 0.56 }, freeWidth: w, ambient: t, snap: true });
-      live?.classList.add("is-3d");
+      if (!w || !h) return false;
+      const step = Number(live.dataset.step);
+      const frame = stage.frame({
+        arrival, dive, uTarget: u, pointerTarget: { x: 0, y: 0 },
+        focusTarget: { x: w / 2, y: h * .56 },
+        freeWidth: w, ambient: t, dt, snap
+      });
+      snap = false;
+      live.classList.add("is-3d");
+      if (step === 4) live.toggleAttribute("data-delivered", frame.scene.crane >= 1);
+      for (const tag of tags) {
+        const point = stage.project(tag.dataset.anchor as HarborAnchor);
+        tag.style.opacity = point ? "1" : "0";
+        if (point) {
+          tag.style.setProperty("--live-x", (100 * point.x / w).toFixed(2) + "%");
+          tag.style.setProperty("--live-y", (100 * point.y / h).toFixed(2) + "%");
+        }
+      }
       return true;
     }
 
@@ -1048,13 +1150,21 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       const stage = stage3dRef.current;
       const mid = window.innerHeight / 2;
       timer = 0;
+      if (!stage || !nearby.size) return;
+      // The WebGL snapshot can synchronize with the GPU even when WebP
+      // encoding is async. Leave the fallback in place during a swipe.
+      const delay = 120 - (performance.now() - lastScroll);
+      if (delay > 0) {
+        timer = window.setTimeout(renderStills, Math.ceil(delay));
+        return;
+      }
       const items = Array.from(nearby);
       const distance = (e: HTMLElement) => {
         const r = e.getBoundingClientRect();
         return Math.abs(r.top + r.height / 2 - mid);
       };
       const el = items.sort((a, b) => distance(a) - distance(b))[0];
-      if (!stage || !el) return;
+      if (!el) return;
       nearby.delete(el);
       el.dataset.still = "1";
       const step = Number(el.dataset.step);
@@ -1063,23 +1173,29 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       const result = stage.still(step, el.clientWidth, el.clientHeight, anchors);
       renderLive();
       if (result) {
-        let img = el.querySelector<HTMLImageElement>(".hs-vignette__still");
-        if (!img) {
-          img = document.createElement("img");
+        void result.image.then((blob) => {
+          if (!blob || !el.isConnected || stage !== stage3dRef.current) return;
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
           img.className = "hs-vignette__still";
           img.alt = "";
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            if (stage !== stage3dRef.current) return;
+            el.classList.add("is-3d");
+          };
+          img.onerror = () => URL.revokeObjectURL(url);
           el.prepend(img);
-        }
-        img.onload = () => el.classList.add("is-3d");
-        img.src = result.url;
+          img.src = url;
+        }, () => { /* Keep the server-rendered illustration if capture fails. */ });
         overlays.forEach((tag, i) => {
           const p = result.points[i];
           if (!p) {
             tag.style.opacity = "0";
             return;
           }
-          tag.style.setProperty("--x", `${((p.x / el.clientWidth) * 100).toFixed(2)}%`);
-          tag.style.setProperty("--y", `${((p.y / el.clientHeight) * 100).toFixed(2)}%`);
+          tag.style.setProperty("--point-x", `${((p.x / el.clientWidth) * 100).toFixed(2)}%`);
+          tag.style.setProperty("--point-y", `${((p.y / el.clientHeight) * 100).toFixed(2)}%`);
         });
       }
       if (nearby.size) timer = window.setTimeout(renderStills, 40);
@@ -1091,7 +1207,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       last = time;
       const ambient = !reduceQuery.matches;
       if (ambient) t += dt;
-      if (!renderLive()) return;
+      if (!renderLive(dt)) return;
       if (!timer && nearby.size) timer = window.setTimeout(renderStills, 60);
       if (inView && ambient && document.visibilityState === "visible") raf = SmoothScroll.requestFrame(frame);
       else last = 0;
@@ -1101,11 +1217,17 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       if (!raf) raf = SmoothScroll.requestFrame(frame);
     }
 
+    const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      inView = entries.some((e) => e.isIntersecting);
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      inView = visible.size > 0;
+      scanView = true;
       if (inView) kick();
     });
-    if (live) io.observe(live);
+    shots.forEach(shot => io.observe(shot));
     const stillObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const el = entry.target as HTMLElement;
@@ -1114,7 +1236,9 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       }
       if (nearby.size && !timer && stage3dRef.current) timer = window.setTimeout(renderStills, 40);
     }, { rootMargin: "50% 0px" });
-    root.querySelectorAll(".hs-vignette:not(.hs-vignette--opening)").forEach(el => stillObserver.observe(el));
+    shots.forEach(el => stillObserver.observe(el));
+    window.addEventListener("resize", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     root.addEventListener("harbor:kick", kick);
     document.addEventListener("visibilitychange", kick);
     kick();
@@ -1123,55 +1247,55 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       window.clearTimeout(timer);
       io.disconnect();
       stillObserver.disconnect();
+      box.remove();
+      window.removeEventListener("resize", onScroll);
+      root.querySelectorAll<HTMLElement>(".hs-vignette").forEach((el) => {
+        el.classList.remove("is-3d");
+        el.removeAttribute("data-delivered");
+        delete el.dataset.still;
+        el.querySelector(".hs-vignette__still")?.remove();
+        el.querySelectorAll<HTMLElement>(".hs-ctx--still").forEach((tag) => {
+          tag.style.opacity = "";
+          tag.style.removeProperty("--live-x");
+          tag.style.removeProperty("--live-y");
+        });
+      });
+      window.removeEventListener("scroll", onScroll);
       root.removeEventListener("harbor:kick", kick);
       document.removeEventListener("visibilitychange", kick);
     };
-  }, [load3d]);
+  }, [surface, hero]);
 
-  const jumpTo = (event: React.MouseEvent<HTMLAnchorElement>, index: number) => {
-    if (!jumpRef.current(index, true)) return; // stacked layout: native anchor jump
-    event.preventDefault();
-    history.replaceState(null, "", index === 0 ? "#top" : `#${STEP_IDS[index]}`);
+  const current = chapterFor(beat.step);
+  const [gap, setGap] = useState<Gap>("content");
+  const inspect = (event: { target: EventTarget }) => {
+    const key = (event.target as Element).closest<HTMLElement>("[data-gap]")?.dataset.gap;
+    if (key && GAPS.includes(key as Gap)) setGap(key as Gap);
   };
-
-  /** Keyboard focus moving into a chapter that isn't showing brings that chapter into view. */
-  const onDeckFocus = (event: React.FocusEvent<HTMLDivElement>) => {
-    const article = (event.target as HTMLElement).closest<HTMLElement>(".hs-step");
-    const index = Number(article?.dataset.step);
-    if (Number.isFinite(index) && index !== beatRef.current.step) jumpRef.current(index, false);
-  };
-
   const overlayText = useMemo<Record<string, string>>(() => {
-    const areas = t.raw("ask.areas") as string[];
-    return {
-      boat: t("ask.boat"),
-      area0: areas[0],
-      area1: areas[1],
-      area2: areas[2],
-      f01: `F01 · ${(t.raw("report.findings") as { title: string }[])[0].title}`,
-      crate: t("dock.crate"),
-      client: t("measure.client"),
-      next: t("measure.next")
-    };
-  }, [t]);
-  /** The phones' live opening view (stable while the 3D view mode is unchanged, so the opening vignette stays memoised). */
-  const liveOpening = useMemo(
-    () =>
-      load3d === "vignette" ? (
-        <div className="hs-vignette__live">
-          <HarborScene3D layout="vignette" mirror={rtl} onStage={onStage3d} onReady={onReady3d} onError={onError3d} />
-        </div>
-      ) : null,
-    [load3d, rtl, onStage3d, onReady3d, onError3d]
-  );
-
+    return Object.fromEntries(OVERLAYS.map(o => [o.key, j(`race.${o.key}`)]));
+  }, [j]);
   return (
     <section
       ref={rootRef}
       className={`hs${hero ? " hs--cobalt-arrival" : ""}`}
       data-story-root
+      data-dive={scene3d ? "" : undefined}
+      data-gap-active={gap}
+      onPointerOver={inspect}
+      onClick={inspect}
       style={{ "--hs-steps": STEP_IDS.length } as CSSProperties}
     >
+      {/* Stream the first viewport before any of the harbor illustration. */}
+      {hero ? (
+        <div ref={heroRef} className="hs-cobalt-hero harbor-hero">
+          {hero}
+          <a href="#top" data-story-enter className="hs-enter-guide"><span>{t("guide.enter")}</span><span aria-hidden>↓</span></a>
+          {/* Sailtru's boat sails in across the cobalt here (drawn by the 3D harbor, from its camera). */}
+          <canvas ref={setBoatCanvas} className="hs-boat-overlay" aria-hidden />
+        </div>
+      ) : null}
+
       <HarborDefs />
       <div className="hs-colmark" aria-hidden />
 
@@ -1184,172 +1308,89 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
             <HarborScene3D layout="stage" mirror={rtl} boatCanvas={hero ? boatCanvas : null} onStage={onStage3d} onReady={onReady3d} onError={onError3d} />
           </div>
         ) : null}
-        <div className="hs-grain" />
         <div className="hs-stage__veil" />
-        <svg ref={leaderRef} className="hs-leaders" width="100%" height="100%" />
         <div className="hs-overlays">
           {OVERLAYS.map((o, i) => (
             <span
               key={o.key}
+              data-gap={o.gap}
               ref={(el) => {
                 overlayRefs.current[i] = el;
               }}
-              className={`hs-ctx hs-ctx--${o.kind}${o.accent ? " hs-ctx--accent" : ""}${o.lead ? " hs-ctx--lead" : ""}`}
+              className={`hs-ctx hs-ctx--label${o.accent ? " hs-ctx--accent" : ""}`}
               style={{ opacity: 0, ...(o.stem ? { "--stem": `${o.stem}px` } : null) } as CSSProperties}
             >
               <OverlayBody spec={o} text={overlayText[o.key] ?? ""} />
             </span>
           ))}
         </div>
-        <div className="hs-artifacts">
-          {CHAPTER_STEPS.map((step) => {
-            const active = beat.step === step;
-            return (
-              <div
-                key={step}
-                ref={(el) => {
-                  slotRefs.current[step] = el;
-                }}
-                className={`hs-slot hs-slot--${step}${active ? " is-active" : ""}${beat.step > step ? " is-past" : ""}`}
-              >
-                <StepDemo step={step} sub={lineFor(step, beat)} />
-              </div>
-            );
-          })}
-        </div>
       </div>
 
-      {hero ? (
-        <div ref={heroRef} className="hs-cobalt-hero harbor-hero">
-          {hero}
-          <a href="#top" data-story-enter className="hs-enter-guide"><span>{t("guide.enter")}</span><span aria-hidden>↓</span></a>
-          {/* SailTru's boat sails in across the cobalt here (drawn by the 3D harbor, from its camera). */}
-          <canvas ref={setBoatCanvas} className="hs-boat-overlay" aria-hidden />
-        </div>
-      ) : null}
+      <div ref={deckRef} className="hs-deck hj-deck">
+        <article id="top" data-step="0" aria-labelledby="hs-title-opening"
+          className={`hs-step hs-step--opening hj-chapter ${current === 0 ? "is-current" : "is-past"}`}>
+          <div className="hs-step__pin">
+            <div className="hs-step__copy">
+              <RevealHeading as={belowHero ? "h2" : "h1"} id="hs-title-opening"
+                className="hs-hero__title" text={j("intro")} accentClassName="hs-hero__accent" />
+              <p className="hs-hero__support">{j("introBody")}</p>
+              <div className="hs-actions">
+                <a href="#find" className="hs-btn hs-btn--primary">{j("start")} <span aria-hidden>↓</span></a>
+              </div>
+            </div>
+            <div className="hs-step__demo">
+              <Vignette step={0} texts={overlayText} live={surface ? createPortal(<HarborScene3D layout="vignette" mirror={rtl} onStage={onStage3d} onReady={onReady3d} onError={onError3d} />, surface) : null} />
+            </div>
+          </div>
+        </article>
 
-      <div ref={deckRef} className="hs-deck" onFocus={onDeckFocus}>
-        <a className="hs-scroll-guide" href={beat.step >= 6 ? "#sample-report" : `#${STEP_IDS[Math.min(beat.step + 1, 7)]}`}><span>{t(beat.step >= 6 ? "guide.finish" : "guide.continue")}</span><span aria-hidden>↓</span></a>
-        {STEP_IDS.map((id, index) => {
-          const isHero = id === "opening";
-          const isClose = id === "close";
-          const current = beat.step === index;
-          const article = (
-            <article
-              key={id}
-              id={isHero ? "top" : id}
-              data-step={index}
-              className={`hs-step hs-step--${id}${current ? " is-current" : ""}${beat.step > index ? " is-past" : ""}`}
-              aria-labelledby={`hs-title-${id}`}
-            >
+        {CHAPTERS.map((step, i) => {
+          const id = STEP_IDS[step];
+          return (
+            <article key={id} id={id} data-step={step} aria-labelledby={`hs-title-${id}`}
+              className={`hs-step hj-chapter hs-step--${id}${current === step ? " is-current" : ""}${current > step ? " is-past" : ""}`}>
               <div className="hs-step__pin">
-                {isHero ? (
-                  <div className="hs-step__copy">
-                    {/* With the cobalt hero above, that hero owns the page h1. */}
-                    {belowHero ? (
-                      <h2 id="hs-title-opening" className="hs-hero__title">
-                        <span className="hs-hero__line">
-                          <AccentText text={t("hero.titleA")} accentClassName="hs-hero__accent" as="span" />
-                        </span>{" "}
-                        <span className="hs-hero__line">
-                          <AccentText text={t("hero.titleB")} accentClassName="hs-hero__accent" as="span" />
-                        </span>
-                      </h2>
-                    ) : (
-                      <h1 id="hs-title-opening" className="hs-hero__title">
-                        <span className="hs-hero__line">
-                          <AccentText text={t("hero.titleA")} accentClassName="hs-hero__accent" as="span" />
-                        </span>{" "}
-                        <span className="hs-hero__line">
-                          <AccentText text={t("hero.titleB")} accentClassName="hs-hero__accent" as="span" />
-                        </span>
-                      </h1>
-                    )}
-                    <p className="hs-hero__support">{t("hero.support")}</p>
-                    <div className="hs-actions">
-                      <a href="#sample-report" className="hs-btn hs-btn--primary">
-                        {t("hero.primary")}
-                      </a>
-                      <Link href="/contact" className="hs-btn hs-btn--secondary">
-                        {t("hero.secondary")}
-                      </Link>
+                <div className="hs-step__copy hs-narr hs-narr--message">
+                  <p className="hs-narr__label">
+                    <span className="hs-narr__num" dir="ltr">0{i + 1}</span>{j(`${id}.label`)}
+                  </p>
+                  <RevealHeading id={`hs-title-${id}`} className="hs-step__title" text={j(`${id}.title`)} />
+                  <p className="hs-narr__summary">{j(`${id}.body`)}</p>
+                  {step === 1 && <p className="hj-example">
+                    {j("race.sample")}<span className="hj-values"> {j("race.numbers")}</span>
+                  </p>}
+                  {step === 2 && (
+                    <div className="hj-gaps">
+                      <div role="group" aria-label={j("race.gapLabel")}>
+                        {GAPS.map(key => <button key={key} type="button" aria-pressed={gap === key}
+                          onClick={() => setGap(key)}>{j(`race.${key}`)}</button>)}
+                      </div>
+                      <p key={gap} aria-live="polite">{j(`race.${gap}Note`)}</p>
                     </div>
-                    <p className="hs-hero__note">{t("hero.note")}</p>
-                    <a href="#find" className="hs-cue" onClick={(e) => jumpTo(e, 1)}>
-                      <span aria-hidden className="hs-cue__line" />
-                      {t("hero.cue")}
-                    </a>
-                  </div>
-                ) : isClose ? (
-                  <div className="hs-step__copy hs-narr hs-narr--close">
-                    <h2 id="hs-title-close" className="hs-step__title hs-close__title">
-                      <span className="hs-close__line">
-                        <AccentWords text={t("story.close.titleA")} accentClassName="hs-close__line--accent" />
-                      </span>{" "}
-                      <span className="hs-close__line">
-                        <AccentWords
-                          text={t("story.close.titleB")}
-                          offset={t("story.close.titleA").split(/\s+/).length}
-                          accentClassName="hs-close__line--accent"
-                        />
-                      </span>
-                    </h2>
-                    <p className="hs-close__body">{t("story.close.body")}</p>
-                    <div className="hs-doors">
-                      <a href="#sample-report" className="hs-door">
-                        <span className="hs-door__title">{t("story.close.reportTitle")}</span>
-                        <span className="hs-door__body">{t("story.close.reportBody")}</span>
-                        <span className="hs-door__action hs-btn hs-btn--primary">{t("hero.primary")}</span>
-                      </a>
-                      <Link href="/contact" className="hs-door">
-                        <span className="hs-door__title">{t("story.close.projectTitle")}</span>
-                        <span className="hs-door__body">{t("story.close.projectBody")}</span>
-                        <span className="hs-door__action hs-btn hs-btn--secondary">{t("hero.secondary")}</span>
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="hs-step__copy hs-narr hs-narr--message">
-                    <p className="hs-narr__label">
-                      <span className="hs-narr__num" dir="ltr">
-                        {String(index).padStart(2, "0")}
-                      </span>
-                      {t(`story.${id}.label`)}
-                    </p>
-                    <h2 id={`hs-title-${id}`} className="hs-step__title">
-                      <AccentWords text={t(`story.${id}.title`)} />
-                    </h2>
-                    <p className="hs-narr__summary">{t(`story.${id}.summary`)}</p>
-                    <div className="hs-lines hs-narr__example">
-                      {(t.raw(`story.${id}.lines`) as string[]).map((line, i) => {
-                        const at = lineFor(index, beat);
-                        return (
-                          <p key={i} className={`hs-line${i === at ? " is-on" : i < at ? " is-done" : ""}`}>
-                            {line}
-                          </p>
-                        );
-                      })}
-                    </div>
-                    <ol className="hs-stages" aria-label={t(`story.${id}.label`)}>
-                      {(t.raw(`story.${id}.stages`) as string[]).map((stage, i) => (
-                        <li key={stage} aria-current={i === lineFor(index, beat) ? "step" : undefined}>
-                          <span className="hs-stages__dot" aria-hidden />{stage}
-                        </li>
-                      ))}
-                    </ol>
+                  )}
+                </div>
+                <div className="hs-step__demo">
+                  <Vignette step={step} texts={overlayText} />
+                </div>
+                {step === 6 && (
+                  <div className="hj-cta">
+                    {hero ? <>
+                      <label htmlFor="harbor-url-input">{j("race.question")}</label>
+                      <HomepageScan closing />
+                    </> : <a href="#sample-report" className="hj-more" data-conversion="sample">{j("report")} ↓</a>}
                   </div>
                 )}
-                {!isClose ? (
-                  <div className="hs-step__demo">
-                    <Vignette step={index} texts={overlayText} live={index === 0 ? liveOpening : null} />
-                    {!isHero ? <DemoComplete step={index} /> : null}
-                  </div>
-                ) : null}
               </div>
             </article>
           );
-          return article;
         })}
+        <nav className="hj-course" aria-label={j("chapterNav")}>
+          {CHAPTERS.map((step, i) => (
+            <a key={step} href={`#${STEP_IDS[step]}`} aria-current={step === current ? "step" : undefined}>
+              <span dir="ltr">0{i + 1}</span>{j(`${STEP_IDS[step]}.label`)}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <div className="hs-track" aria-hidden>
@@ -1364,6 +1405,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
             style={{ "--len": STEP_LENGTH[id] } as CSSProperties}
           />
         ))}
+        <div className="hs-descent" />
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 /** Canonical public facts. Do not invent city, ratings, or extra reviews. */
 
 export const SITE_URL = "https://sailtru.com";
-export const BUSINESS_NAME = "SailTru";
-export const LEGAL_NAME = "SailTrue";
+export const BUSINESS_NAME = "Sailtru";
+export const LEGAL_NAME = BUSINESS_NAME;
 export const EMAIL = "team@sailtru.com";
 export const PHONE_E164 = "+972547634464";
 export const PHONE_DISPLAY = "+972 54-763-4464";
@@ -18,7 +18,7 @@ export const MARK_URL = `${SITE_URL}/images/sailtrue-mark.png`;
 export const SAME_AS = [LINKEDIN_URL, INSTAGRAM_URL, TELEGRAM_URL] as const;
 
 export const DESCRIPTION =
-  "SailTru helps teams win AI Search and Google visibility, ship supervised Custom AI workflows, and run SailTru Studio campaigns — from evidence to a live system.";
+  "Sailtru helps teams win AI Search and Google visibility, ship supervised Custom AI workflows, and run Sailtru Studio campaigns — from evidence to a live system.";
 
 export const SERVICE_OFFERINGS = [
   {
@@ -37,7 +37,7 @@ export const SERVICE_OFFERINGS = [
   },
   {
     id: "studio",
-    name: "SailTru Studio",
+    name: "Sailtru Studio",
     path: "/services/ai-search-custom-ai-studio",
     description:
       "Turn website intelligence and competitor research into video ads, social content, and campaign pages staged for review."
@@ -48,13 +48,13 @@ export const CORE_SERVICE = {
   name: "AI Search, Custom AI & Studio",
   path: "/services/ai-search-custom-ai-studio",
   description:
-    "SailTru’s core engagement: measure AI Search and Google visibility, prioritize what to fix, then implement Custom AI workflows and SailTru Studio campaigns."
+    "Sailtru’s core engagement: measure AI Search and Google visibility, prioritize what to fix, then implement Custom AI workflows and Sailtru Studio campaigns."
 } as const;
 
 export const LABA_REVIEW = {
   author: "Laba Records",
   quote:
-    "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+    "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
   metric: "+275% traffic"
 } as const;
 

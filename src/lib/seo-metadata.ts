@@ -1,3 +1,4 @@
+import { BUSINESS_NAME } from "@/lib/business";
 import type { Metadata } from "next";
 
 type PageMetadataOptions = {
@@ -33,7 +34,7 @@ export function buildPageMetadata({
       title,
       description,
       url: localizedPath,
-      siteName: "SailTru",
+      siteName: BUSINESS_NAME,
       locale: locale === "he" ? "he_IL" : "en_US",
       type: "website"
     },

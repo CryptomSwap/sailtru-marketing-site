@@ -4,6 +4,8 @@ import { CameraRig3D, CobaltArrival, CraneMotion3D, HarborLayout3D, StoryPath, t
 import { HarborSky, HarborWater, HarborWave, LighthouseBeam, RouteRibbon, WaterDecal } from "./harbor-effects";
 import type { HarborAnchor, HarborFrame, ScreenPoint } from "./stage-types";
 import { ToonKit } from "./toon";
+import { Submersion } from "./submersion";
+import { Sailcloth } from "./sailcloth";
 
 export type HarborModels = {
   sailboat: THREE.Object3D;
@@ -18,7 +20,6 @@ export type HarborModels = {
 type Floater = { group: THREE.Object3D; x: number; z: number; phase: number; amp: number; baseYaw: number };
 /** A harbour neighbour drifting a slow loop around its mooring (rx, rz metres; speed rad/s, its sign the direction). */
 type Drifter = { holder: THREE.Object3D; float: Floater; x: number; z: number; rx: number; rz: number; speed: number; phase: number };
-type Gull = { node: THREE.Object3D; wingL?: THREE.Object3D; wingR?: THREE.Object3D; cx: number; cy: number; cz: number; r: number; speed: number; phase: number };
 
 const tmp = new THREE.Vector3();
 const tmp2 = new THREE.Vector3();
@@ -62,22 +63,24 @@ function lerpAngle(a: number, b: number, t: number) {
 export class HarborDirector {
   readonly root = new THREE.Group();
   private readonly water = new HarborWater();
+  private readonly submersion = new Submersion();
   private readonly sky: HarborSky;
   private readonly route = new RouteRibbon(HarborLayout3D.route(), { width: 0.9, dash: 1.1 });
   private readonly nextRoute = new RouteRibbon(HarborLayout3D.nextRoute(), { width: 0.7, dash: 1.0, opacity: 0.8 });
 
   private readonly boat = new THREE.Group();
+  private readonly cloth = new Sailcloth();
   private readonly boatBob = new THREE.Group();
   private readonly boatWake: THREE.Mesh;
   private readonly boatCrate: THREE.Object3D;
-  private readonly pennant: THREE.Object3D | undefined;
-  /** The boom (pivot at the gooseneck) and the mainsail and battens it carries. */
+  /** The boom (pivot at the gooseneck) and the mainsail it carries. */
   private readonly boom: THREE.Object3D | undefined;
-  private readonly mainsail: THREE.Object3D[] = [];
+  private readonly mainsail: THREE.Object3D | undefined;
 
   private readonly sources: Floater[] = [];
   private readonly sourcePings: THREE.Mesh[] = [];
   private readonly marker: Floater;
+  private readonly markerLight = WaterDecal.glow(2.2);
   /** The marker's band turns from ink to the accent when its finding is selected. */
   private readonly markerBand: THREE.MeshToonMaterial;
   private readonly markerRings: THREE.Mesh[] = [];
@@ -97,20 +100,21 @@ export class HarborDirector {
   private readonly windowGlows: THREE.Sprite[] = [];
   private readonly workshopFocus: THREE.Object3D;
 
-  private readonly beam = new LighthouseBeam(18, 1.9);
-  private readonly clouds: { node: THREE.Object3D; speed: number; baseX: number }[] = [];
-  private readonly gulls: Gull[] = [];
+  private readonly beam = new LighthouseBeam(36, 4.3);
+  private readonly beacon = new THREE.Vector3();
+  private readonly beamAxis = new THREE.Vector3(1, 0, 0);
+  private readonly halo = WaterDecal.glow(9, 0.65);
 
   private readonly socket: THREE.Object3D;
 
-  /** SailTru's boat alone, for the overlay that carries it across the cobalt entrance. */
+  /** Sailtru's boat alone, for the overlay that carries it across the cobalt entrance. */
   private readonly overlay = new THREE.Scene();
   /** On the cobalt nothing hides the keel, so the overlay is cut at the water (a little under the foam and wake). */
   private readonly waterline = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
   private boatSwell = 0;
   private readonly drifters: Drifter[] = [];
 
-  /** SailTru's hull from above (boat metres, bow +x, starboard +z): where the arrival view looks past it. */
+  /** Sailtru's hull from above (boat metres, bow +x, starboard +z): where the arrival view looks past it. */
   private static readonly HULL_OUTLINE: [number, number][] = [
     [2.42, 0],
     [1.7, 0.55],
@@ -141,18 +145,22 @@ export class HarborDirector {
   private readonly lookGoal = new THREE.Vector3();
   private camLive = false;
 
-  /** Provider boats (neutral hulls): the platforms buyers search and ask. Their badges are HTML overlays. */
-  private readonly providers: { holder: THREE.Group; bob: THREE.Group; masthead: THREE.Object3D; phase: number }[] = [];
+  private readonly rivals: {
+    holder: THREE.Group; bob: THREE.Group; masthead: THREE.Object3D; wake: THREE.Mesh; phase: number;
+  }[] = [];
+  private readonly farLight: THREE.Object3D;
+  private readonly farLamp = new THREE.Vector3();
+  private readonly farBeam = new LighthouseBeam(36, 4.3);
+  private readonly reflection = new THREE.Vector3();
   private readonly clientFocus = new THREE.Object3D();
 
   constructor(models: HarborModels) {
-    const sun = new THREE.Vector3(-0.55, 0.32, -0.77);
-    this.sky = new HarborSky(sun);
-    this.root.add(this.sky.mesh, this.water.mesh, this.route.mesh, this.nextRoute.mesh);
+    this.sky = new HarborSky();
+    this.root.add(this.submersion.mesh, this.sky.mesh, this.water.mesh, this.route.mesh, this.nextRoute.mesh);
 
-    const hemi = new THREE.HemisphereLight("#fff8ec", "#c3cbc6", 1.55);
-    const key = new THREE.DirectionalLight("#fff3df", 1.95);
-    key.position.set(-30, 40, 28);
+    const hemi = new THREE.HemisphereLight("#99baff", "#4263bb", 0.64);
+    const key = new THREE.DirectionalLight("#cce7ff", 1.45);
+    key.position.set(26, 35, 18);
     this.root.add(hemi, key, key.target);
     // The overlay is lit like the harbor, so the boat on the cobalt is the boat in the harbor.
     const overlayKey = key.clone();
@@ -161,18 +169,30 @@ export class HarborDirector {
     const accent = ToonKit.toon(HarborTheme.ACCENT);
     const ink = ToonKit.toon(HarborTheme.INK);
 
-    // SailTru's boat: the investigation and delivery journey.
+    // Sailtru's boat: the investigation and delivery journey.
     const sailboat = models.sailboat.clone(true);
-    ToonKit.prepare(sailboat, { pick: (name) => (name === "pal_cobalt" ? accent : undefined) });
-    this.pennant = sailboat.getObjectByName("Pennant");
+    const hull = new THREE.MeshPhongMaterial({
+      color: "#287ff5", emissive: "#053ba8", specular: "#81b7ff", shininess: 42
+    });
+    const lowerHull = new THREE.MeshPhongMaterial({
+      color: "#48bcff", emissive: "#1158ad", specular: "#b0e7ff", shininess: 32
+    });
+    const canopy = new THREE.MeshPhongMaterial({
+      color: "#133667", emissive: "#031432", specular: "#96d8ff", shininess: 55
+    });
+    ToonKit.prepare(sailboat, {
+      pick: (name) => {
+        if (name === "pal_cobalt") return hull;
+        if (name === "pal_sail") return this.cloth.primary;
+        if (name === "pal_swell") return lowerHull;
+        if (name === "pal_glass") return canopy;
+      }
+    });
     this.boom = sailboat.getObjectByName("Boom");
-    for (const name of ["Mainsail", "Battens"]) {
-      const node = sailboat.getObjectByName(name);
-      if (node) this.mainsail.push(node);
-    }
+    this.mainsail = sailboat.getObjectByName("Mainsail");
     this.boatBob.add(sailboat);
     this.boat.add(WaterDecal.shadow(6.8, 2.8, 0.5));
-    const foam = WaterDecal.foam(6.4, 2.6, 0.85);
+    const foam = WaterDecal.foam(6.4, 2.6, 0.43);
     this.boat.add(foam);
     // The wake spreads astern from the transom, so it reads from behind the boat as well as from the side.
     this.boatWake = WaterDecal.wake(6.5, 3.4, 0);
@@ -199,17 +219,19 @@ export class HarborDirector {
       const f = this.buoy(models.buoy, p.x, p.z, ink, 1.05);
       f.phase = i * 1.7;
       this.sources.push(f);
-      const ping = this.ring(1.0, 1.25, HarborTheme.ACCENT);
+      const ping = this.ring(1.0, 1.25, HarborTheme.SIGNAL);
       this.root.add(ping);
       this.sourcePings.push(ping);
     });
     this.markerBand = ink.clone();
     this.marker = this.buoy(models.buoy, HarborLayout3D.MARKER.x, HarborLayout3D.MARKER.z, this.markerBand, 1.2);
+    this.markerLight.position.y = 1.63;
+    this.marker.group.add(this.markerLight);
     for (const [inner, outer] of [
       [1.2, 1.42],
       [1.9, 2.02]
     ]) {
-      const ring = this.ring(inner, outer, HarborTheme.ACCENT);
+      const ring = this.ring(inner, outer, HarborTheme.SIGNAL);
       ring.position.set(HarborLayout3D.MARKER.x, 0.07, HarborLayout3D.MARKER.z);
       this.root.add(ring);
       this.markerRings.push(ring);
@@ -258,23 +280,33 @@ export class HarborDirector {
       this.dock.add(g);
     }
 
-    // Lighthouse with a turning lamp.
+    // Keep the tower, the light cone and the sea reflection in one coordinate frame.
     const lighthouse = models.lighthouse.clone(true);
-    ToonKit.prepare(lighthouse);
-    lighthouse.position.set(spread(9), 0, -24);
-    lighthouse.scale.setScalar(1.25);
-    const lamp = lighthouse.getObjectByName("LighthouseLamp");
-    if (lamp) {
-      lamp.add(this.beam.group);
-      const g = WaterDecal.glow(3.4, 0.7);
-      lamp.add(g);
-    }
+    const tower = ToonKit.toon("#dfedff").clone();
+    tower.emissive.set("#243a57");
+    const windows = ToonKit.glow(HarborTheme.WINDOW_LIT);
+    ToonKit.prepare(lighthouse, { pick: (name) => {
+      if (name === "pal_glass") return windows;
+      if (name === "pal_cream" || name === "pal_white") return tower;
+    } });
+    lighthouse.position.set(spread(8), 0, -27);
+    lighthouse.scale.setScalar(1.58);
+    const lamp = lighthouse.getObjectByName("LighthouseLamp")!;
+    lamp.getWorldPosition(this.beacon);
+    // The light beyond the headland comes into view after the shipyard.
+    this.farLight = lighthouse.clone(true);
+    this.farLight.position.set(103, 0, -24);
+    const farLamp = this.farLight.getObjectByName("LighthouseLamp")!;
+    farLamp.getWorldPosition(this.farLamp);
+    farLamp.add(this.farBeam.group, WaterDecal.glow(8, .68), WaterDecal.glow(3.4, 1));
+    this.root.add(this.farLight);
+    lamp.add(this.beam.group, this.halo, WaterDecal.glow(3.4, 1));
     this.root.add(lighthouse);
 
-    // Land: headland, town, the far ridge, islets, reef, rocks and palms.
+    // Land: headland, town, the far ridge, islets, reef and rocks.
     const terrain = models.terrain;
     const place = (node: THREE.Object3D, x: number, y: number, z: number, s = 1, yaw = 0) => {
-      ToonKit.prepare(node);
+      ToonKit.prepare(node, { outline: false, pick: (name) => name === "pal_glass" ? windows : undefined });
       node.position.set(x, y, z);
       node.scale.setScalar(s);
       node.rotation.y = yaw;
@@ -288,39 +320,38 @@ export class HarborDirector {
     ridge.scale.x *= StoryPath.SPREAD;
     ridge.scale.y = 0.9;
     place(part(terrain, "Islet_A"), spread(-27), 0, -15, 1.2);
-    place(part(terrain, "Islet_B"), spread(50, REACH.town), 0, -7, 1.3);
+    place(part(terrain, "Islet_B"), spread(54, REACH.town), 0, -15, 1.3);
     place(part(terrain, "Reef"), HarborLayout3D.REEF.x, 0, HarborLayout3D.REEF.z, 1.3);
     const props = models.props;
-    // A rock and palm on the headland point, behind the boat's way in on the cobalt entrance.
+    // A rock on the headland point, behind the boat's way in on the cobalt entrance.
     const point = spread(-47.2, REACH.opening);
     place(part(props, "Rock_C"), point, 0, -3.2, 1.3, 0.4);
-    place(part(props, "Palm_B"), point + 0.3, 0.55, -3.5, 1.2, 0.8);
-    place(part(props, "Palm_A"), spread(-26.4, -27), 1.0, -14.7, 1.1, 1.2);
-    place(part(props, "Palm_B"), spread(-28.2, -27), 0.8, -14.1, 0.9, 2.1);
     // Foreground rocks: the near layer of the opening composition.
     place(part(props, "Rock_A"), spread(-27.5, REACH.opening), 0, 10.5, 1.0, 0.7);
     place(part(props, "Rock_B"), spread(-26, REACH.opening), 0, 11.6, 0.7, 2.4);
-    place(part(props, "Rock_A"), spread(-27), 0, -4.5, 1.0, 1.1);
-    place(part(props, "Rock_B"), spread(14.5), 0, -5.2, 1.1);
-    place(part(props, "Rock_A"), spread(47, REACH.town), 0, 1.2, 0.9, 2.2);
-    place(part(props, "Palm_A"), spread(49.6, REACH.town), 1.1, -7.2, 1.25, 0.6);
+    place(part(props, "Rock_A"), spread(-27), 0, -9.5, 1.0, 1.1);
+    place(part(props, "Rock_B"), spread(14.5), 0, -14.2, 1.1);
+    place(part(props, "Rock_A"), spread(48, REACH.town), 0, -8.2, 0.9, 2.2);
     for (const [x, z, w, d] of [
       [point, -3.2, 6, 3.2],
       [spread(-27), -4.5, 3.4, 2.2],
       [spread(-27, REACH.opening), 11, 4.6, 3.2],
-      [spread(14.5), -5.2, 3.2, 2.2],
+      [spread(14.5), -14.2, 3.2, 2.2],
       [HarborLayout3D.REEF.x, HarborLayout3D.REEF.z, 6.8, 3.4]
     ]) {
-      const f = WaterDecal.foam(w, d, 0.75);
+      const f = WaterDecal.foam(w, d, 0.18);
       f.position.set(x, 0.05, z);
       this.root.add(f);
     }
 
     // Harbour neighbours: never cobalt. They bob, and drift slow loops around their moorings.
     const boats = models.boats;
+    const boatMaterials = {
+      pick: (name: string) => name === "pal_sail" ? this.cloth.distant : undefined
+    };
     const neighbour = (name: string, x: number, z: number, loop: { rx: number; rz: number; speed: number; phase: number }, s = 1) => {
       const node = part(boats, name);
-      ToonKit.prepare(node);
+      ToonKit.prepare(node, boatMaterials);
       node.scale.setScalar(s);
       const g = new THREE.Group();
       g.add(node);
@@ -333,75 +364,39 @@ export class HarborDirector {
       this.floaters.push(float);
       this.drifters.push({ holder, float, x, z, ...loop });
     };
-    // Provider boats: the same neutral sloop, sailing into the Find view. Never cobalt.
-    HarborLayout3D.PROVIDERS.forEach((p, i) => {
+    // Sail the same two rivals through every shot.
+    HarborLayout3D.RIVALS.forEach((p, i) => {
       const node = part(boats, "SmallSloop");
-      ToonKit.prepare(node);
+      ToonKit.prepare(node, boatMaterials);
       node.scale.setScalar(p.scale);
       const bob = new THREE.Group();
       bob.add(node);
       const holder = new THREE.Group();
-      holder.add(WaterDecal.shadow(4.6 * p.scale, 2 * p.scale, 0.4), WaterDecal.foam(4.4 * p.scale, 1.9 * p.scale, 0.7), bob);
+      holder.add(WaterDecal.shadow(4.6 * p.scale, 2 * p.scale, 0.4), WaterDecal.foam(4.4 * p.scale, 1.9 * p.scale, 0.2), bob);
       this.root.add(holder);
-      const masthead = node.getObjectByName("SmallPennant") ?? node;
-      this.providers.push({ holder, bob, masthead, phase: 0.8 + i * 1.3 });
+      const masthead = node.getObjectByName("SmallMasthead") ?? node;
+      const wake = WaterDecal.wake(8.5 * p.scale, 2.6 * p.scale, .6);
+      wake.position.x = -2 * p.scale;
+      holder.add(wake);
+      this.rivals.push({ holder, bob, masthead, wake, phase: 0.8 + i * 1.3 });
     });
 
-    // The client's harbor: Example Studio's town on the hill behind the quay.
+    // The client’s harbor sits on the hill behind the quay.
     this.clientFocus.position.set(HarborLayout3D.CLIENT.x, HarborLayout3D.CLIENT.y, HarborLayout3D.CLIENT.z);
     this.root.add(this.clientFocus);
 
-    neighbour("SmallSloop", spread(5.5), -11.5, { rx: 3.2, rz: 1.4, speed: 0.045, phase: 0.4 });
-    // Off to the side of the berth as the Build view sees it, so it never sails in behind SailTru's mast.
-    neighbour("SmallSloop", spread(12), -14, { rx: 2.6, rz: 1.2, speed: -0.05, phase: 2.1 }, 0.9);
-    neighbour("FishingBoat", spread(35.6, REACH.town), -3.1, { rx: 2.4, rz: 0.9, speed: 0.04, phase: 4.2 });
     neighbour("Dinghy", spread(16.6), -1.7, { rx: 1.6, rz: 0.7, speed: -0.06, phase: 1.3 });
 
-    // Clouds and gulls.
-    // Clouds stay paper-white: no fog, a soft toon band and their own ink line.
-    const cloudMaterial = new THREE.MeshToonMaterial({ color: new THREE.Color("#fffaf0"), gradientMap: ToonKit.gradientMap(), fog: false });
-    const cloudNames = ["Cloud_A", "Cloud_B", "Cloud_C", "Cloud_A", "Cloud_C", "Cloud_B"];
-    cloudNames.forEach((name, i) => {
-      const c = part(props, name);
-      ToonKit.prepare(c, { pick: () => cloudMaterial });
-      c.position.set(-70 + i * 30, 15 + (i % 3) * 3.5, -120 - (i % 2) * 20);
-      c.scale.set(5 + (i % 3), 4.2 + (i % 3), 5);
-      this.root.add(c);
-      this.clouds.push({ node: c, speed: 0.35 + (i % 3) * 0.12, baseX: c.position.x });
-    });
-    const gullSpots: [number, number, number, number][] = [
-      [spread(-30), 9.5, -2, 6],
-      [spread(-12), 11, -6, 8],
-      [spread(22), 12.5, -5, 7],
-      [spread(38), 10, -1, 5]
-    ];
-    gullSpots.forEach(([cx, cy, cz, r], i) => {
-      const node = part(props, "Gull");
-      ToonKit.prepare(node);
-      node.scale.setScalar(1.25);
-      this.root.add(node);
-      this.gulls.push({
-        node,
-        wingL: node.getObjectByName("WingL"),
-        wingR: node.getObjectByName("WingR"),
-        cx,
-        cy,
-        cz,
-        r,
-        speed: 0.22 + i * 0.03,
-        phase: i * 1.9
-      });
-    });
   }
 
   private buoy(source: THREE.Object3D, x: number, z: number, band: THREE.Material, scale: number): Floater {
     const node = source.clone(true);
-    ToonKit.prepare(node, { pick: (name) => (name === "pal_band" ? band : undefined) });
+    ToonKit.prepare(node, { outline: false, pick: (name) => (name === "pal_band" ? band : undefined) });
     node.scale.setScalar(scale);
     const g = new THREE.Group();
     g.add(node);
     const holder = new THREE.Group();
-    holder.add(WaterDecal.shadow(2.2 * scale, 2.2 * scale, 0.35), WaterDecal.foam(2.1 * scale, 2.1 * scale, 0.8), g);
+    holder.add(WaterDecal.shadow(2.2 * scale, 2.2 * scale, 0.35), WaterDecal.foam(2.1 * scale, 2.1 * scale, 0.22), g);
     holder.position.set(x, 0, z);
     this.root.add(holder);
     const f = { group: g, x, z, phase: x, amp: 1.4, baseYaw: 0 };
@@ -447,7 +442,16 @@ export class HarborDirector {
     pose.yaw += frame.pointer.x * (mirror ? -1.6 : 1.6);
     pose.pitch -= frame.pointer.y * 0.8;
     this.camGoal.fromArray(CameraRig3D.position(pose, this.camXYZ));
-    const fov = THREE.MathUtils.lerp(CameraRig3D.ARRIVAL_FOV, CameraRig3D.FOV, opened);
+    // Move along the final bearing, easing the lens down to just above
+    // the crests. Once the meniscus covers the view, continue below sea level.
+    const dive = frame.dive ?? 0;
+    const approach = smooth(dive / .57);
+    if (dive > 0) {
+      this.camGoal.lerp(this.lookGoal, .36 * approach);
+      this.camGoal.y = THREE.MathUtils.lerp(this.camGoal.y, .48, approach) - 7 * smooth((dive - .55) / .45);
+      this.lookGoal.y -= approach * (pose.target[1] + pose.distance * .085);
+    }
+    const fov = THREE.MathUtils.lerp(CameraRig3D.ARRIVAL_FOV, CameraRig3D.FOV, opened) + 8 * approach;
     if (arrival < 1) {
       // At the top of the page the view is swung off the boat (right, and up a little); the first
       // scroll swings it back, so the boat comes in over the bottom-left corner, close and large.
@@ -456,8 +460,10 @@ export class HarborDirector {
     }
     let rest = 0;
     if (damp && this.camLive && !damp.snap) {
-      this.dampTo(this.camPos, this.camGoal, damp.lambda, damp.dt);
-      this.dampTo(this.camLook, this.lookGoal, damp.lambda, damp.dt);
+      // Scroll progress is already damped. Keep the lens with the hull on long crossings.
+      const follow = damp.lambda + 25 * smooth(frame.s * 5);
+      this.dampTo(this.camPos, this.camGoal, follow, damp.dt);
+      this.dampTo(this.camLook, this.lookGoal, follow, damp.dt);
       rest = Math.max(this.camPos.distanceTo(this.camGoal), this.camLook.distanceTo(this.lookGoal));
       if (rest < 0.002) {
         this.camPos.copy(this.camGoal);
@@ -477,14 +483,54 @@ export class HarborDirector {
     }
     camera.fov = fov;
     camera.aspect = width / Math.max(1, height);
-    camera.setViewOffset(width, height, width / 2 - frame.focus.x, height / 2 - frame.focus.y, width, height);
+    camera.setViewOffset(width, height, (width / 2 - frame.focus.x) * (1 - approach), (height / 2 - frame.focus.y) * (1 - approach), width, height);
+    this.submersion.update(dive, t, camera.aspect);
     camera.updateProjectionMatrix();
 
-    this.sky.update(camera);
-    this.water.update(t, camera);
+    this.sky.update(camera, t);
 
     // The boat sails the story (on the entrance, its way in to the opening stop); the swell and the wind are ambient.
     const b = arrival < 1 ? HarborLayout3D.entryAt(arrival, this.boatPose) : HarborLayout3D.boatAt(frame.s, this.boatPose);
+    // Read position and heading from the same curve on forward and reverse scroll.
+    for (let i = 0; i < this.rivals.length; ++i) {
+      const rival = this.rivals[i];
+      const phase = t * .34 + rival.phase;
+      const {x, z} = HarborLayout3D.rivalAt(i, frame.s, tmp);
+      HarborLayout3D.rivalAt(i, frame.s + .035, tmp2);
+      HarborLayout3D.rivalAt(i, frame.s - .035, tmp);
+      const heading = Math.atan2(tmp.z - tmp2.z, tmp2.x - tmp.x);
+      rival.holder.position.set(x + .37 * Math.sin(phase), 0, z + .19 * Math.cos(phase));
+      rival.holder.rotation.y = heading + .038 * Math.sin(phase);
+      rival.bob.position.y = HarborWave.height(x, z, t) * .92;
+      rival.bob.rotation.x = Math.sin(t * .94 + rival.phase) * .046 - .055;
+      rival.bob.rotation.z = Math.sin(t * .81 + rival.phase) * .026;
+      (rival.wake.material as THREE.MeshBasicMaterial).opacity = .46 + .17 * b.sailing + .055 * Math.sin(phase);
+    }
+    // The search beam settles on the selected buoy, then resumes its sweep
+    // as the route takes over. The same cue runs backwards when scrolling up.
+    const lock = smooth(scene.marker);
+    const sweep = 0.88 + 0.98 * Math.sin(t * 0.38);
+    tmp.set(-Math.cos(sweep), -0.075, Math.sin(sweep));
+    tmp2.set(HarborLayout3D.MARKER.x, 0, HarborLayout3D.MARKER.z).sub(this.beacon).normalize();
+    tmp.lerp(tmp2, lock).normalize();
+    const catchLight = smooth((frame.s - .25) / .7) * (1 - smooth((frame.s - 1) / .56));
+    tmp2.copy(this.rivals[0].holder.position);
+    tmp2.y = 3;
+    tmp.lerp(tmp2.sub(this.beacon).normalize(), catchLight).normalize();
+    this.beam.group.quaternion.setFromUnitVectors(this.beamAxis, tmp);
+    const power = .56 + .18 * Math.cos(t * .76) + .22 * lock;
+    this.halo.material.opacity = power;
+    // Delay the foreground markers until the camera has cleared the opening.
+    const reveal = smooth(scene.buoyReveal);
+    for (const source of this.sources) {
+      source.group.parent!.position.y = (reveal - 1) * 3.5;
+    }
+    const rounding = smooth((frame.s - 4.55) / 1.05);
+    this.farLight.visible = frame.s > 4.65;
+    this.farBeam.group.quaternion.setFromUnitVectors(this.beamAxis, tmp.set(-Math.cos(sweep), -.08, Math.sin(sweep)).normalize());
+    this.reflection.copy(this.beacon).lerp(this.farLamp, rounding);
+    this.water.update(t, camera, this.reflection, b, power + .2 * rounding);
+
     const swell = HarborWave.height(b.x, b.z, t);
     this.boatSwell = swell;
     this.boat.position.set(b.x, 0, b.z);
@@ -492,9 +538,8 @@ export class HarborDirector {
     this.boatBob.position.y = swell * 0.9 + Math.sin(t * 1.3) * 0.035;
     this.boatBob.rotation.x = Math.sin(t * 0.9) * 0.035 - b.sailing * 0.07;
     this.boatBob.rotation.z = Math.sin(t * 1.1 + 1) * 0.022;
-    (this.boatWake.material as THREE.MeshBasicMaterial).opacity = b.sailing * 0.9;
-    if (this.pennant) this.pennant.rotation.y = Math.sin(t * 5.2) * 0.22 + Math.sin(t * 8.1) * 0.08;
-    this.updateRig(scene.mainDown, scene.boomOut);
+    (this.boatWake.material as THREE.MeshBasicMaterial).opacity = (.29 + b.sailing * .61) * (1 - scene.mainDown);
+    this.updateRig(scene.mainDown, scene.boomOut, t);
 
     // Harbour neighbours drift their loops on the ambient clock alone, so scrolling never moves them.
     for (const n of this.drifters) {
@@ -513,7 +558,7 @@ export class HarborDirector {
       f.group.rotation.z = Math.sin(t * 0.95 + f.phase * 1.3) * 0.045 * f.amp;
     }
 
-    // Evidence: cobalt pings spread from each source while the chart is being charted.
+    // Pulse the three source buoys together with the investigation cue.
     this.sourcePings.forEach((ping, i) => {
       const src = HarborLayout3D.SOURCE_BUOYS[i];
       const cycle = (t * 0.45 + i * 0.33) % 1;
@@ -522,23 +567,9 @@ export class HarborDirector {
       (ping.material as THREE.MeshBasicMaterial).opacity = scene.sources * (1 - cycle) * 0.85;
       ping.visible = scene.sources > 0.01;
     });
-    // Provider boats sail in on Find, then lie off their moorings, swinging slowly on the ambient clock.
-    HarborLayout3D.PROVIDERS.forEach((p, i) => {
-      const b = this.providers[i];
-      const k = scene.providers;
-      const e = k * k * (3 - 2 * k);
-      const swing = t * 0.09 + b.phase;
-      const x = p.from.x + (p.x - p.from.x) * e + Math.cos(swing) * 1.3;
-      const z = p.from.z + (p.z - p.from.z) * e + Math.sin(swing * 0.8) * 0.6;
-      b.holder.position.set(x, 0, z);
-      b.holder.rotation.y = p.yaw + Math.sin(swing * 0.6) * 0.08;
-      b.bob.position.y = HarborWave.height(x, z, t) * 0.9;
-      b.bob.rotation.x = Math.sin(t * 1.05 + b.phase) * 0.04 - (1 - e) * e * 0.18;
-      b.bob.rotation.z = Math.sin(t * 0.9 + b.phase * 1.4) * 0.03;
-    });
-
     // Once located (Evidence, second line) the finding F01 stays cobalt.
     this.markerBand.color.copy(this.inkColor).lerp(this.accentColor, scene.selected);
+    this.markerLight.material.opacity = scene.marker * (.48 + .29 * Math.cos(t * 3.77));
     this.markerRings.forEach((ring, i) => {
       const pulse = i === 1 ? 1 + ((t * 0.6) % 1) * 0.35 : 1;
       ring.scale.setScalar(pulse);
@@ -553,26 +584,10 @@ export class HarborDirector {
     this.updateCrane(scene.crane, scene.hook);
 
     // Workshop windows warm up while we build.
-    const lit = scene.workshop;
+    const lit = Math.max(scene.workshop, 0.72 * scene.crane);
     for (const m of this.windowMaterials) m.color.copy(this.glassColor).lerp(this.warmColor, lit);
     for (const g of this.windowGlows) g.material.opacity = lit * 0.75;
 
-    this.beam.group.rotation.y = t * 0.55;
-    // Clouds drift slowly and wrap around the camera's stretch of coast.
-    for (const c of this.clouds) {
-      const span = 240;
-      const x = (((c.baseX + t * c.speed + span / 2) % span) + span) % span - span / 2;
-      c.node.position.x = x + camera.position.x * 0.7;
-    }
-    for (const g of this.gulls) {
-      const a = t * g.speed + g.phase;
-      g.node.position.set(g.cx + Math.cos(a) * g.r, g.cy + Math.sin(a * 2.1) * 0.6, g.cz + Math.sin(a) * g.r * 0.55);
-      g.node.rotation.y = Math.atan2(Math.cos(a) * g.r * 0.55, Math.sin(a) * g.r) + Math.PI;
-      g.node.rotation.z = Math.sin(a * 2.1) * 0.12;
-      const flap = Math.sin(t * 7 + g.phase) * 0.55 * (0.4 + 0.6 * Math.max(0, Math.sin(t * 0.7 + g.phase)));
-      if (g.wingL) g.wingL.rotation.x = -flap;
-      if (g.wingR) g.wingR.rotation.x = flap;
-    }
     return rest;
   }
 
@@ -619,7 +634,15 @@ export class HarborDirector {
     );
   }
 
-  /** Draw SailTru's boat alone (its shadow, foam and wake too) from the harbor camera, for the cobalt overlay. */
+  /** Prepare the overlay's distinct lighting and waterline shaders before the boat enters. */
+  prepareBoat(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
+    renderer.clippingPlanes = this.waterline;
+    // Three initializes the clipping plane count during render. The overlay is still empty.
+    renderer.render(this.overlay, camera);
+    return renderer.compileAsync(this.boat, camera, this.overlay);
+  }
+
+  /** Draw Sailtru's boat alone (its shadow, foam and wake too) from the harbor camera, for the cobalt overlay. */
   renderBoat(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
     this.waterline[0].constant = -Math.min(this.boatSwell, 0.02);
     renderer.clippingPlanes = this.waterline;
@@ -635,16 +658,20 @@ export class HarborDirector {
    * Lower the mainsail onto the boom (it folds down to its foot, 0.07 m above the
    * boom's pivot) and swing the boom out over the water, away from the quay.
    */
-  private updateRig(down: number, out: number) {
-    const k = 1 - 0.95 * smooth(down);
+  private updateRig(down: number, out: number, time: number) {
+    const raised = 1 - smooth(down);
+    this.cloth.update(time, raised);
+    const k = 0.05 + 0.95 * raised;
     const foot = 1.52;
     const pivot = 1.45;
-    for (const node of this.mainsail) {
+    const node = this.mainsail;
+    if (node) {
       node.scale.y = k;
       // Sail vertices are in boat space under a node offset of -pivot: keep the foot fixed while scaling.
       node.position.y = foot - pivot - foot * k;
     }
-    if (this.boom) this.boom.rotation.y = smooth(out) * 1.15;
+    const trim = -.225 + .018 * Math.sin(time * .85);
+    if (this.boom) this.boom.rotation.y = trim * raised + smooth(out) * 1.15;
   }
 
   private updateCrane(value: number, release: number) {
@@ -728,10 +755,9 @@ export class HarborDirector {
         return out;
       case "landfall":
         return out.set(HarborLayout3D.LANDFALL.x, 1.2, HarborLayout3D.LANDFALL.z);
-      case "provider0":
-      case "provider1":
-      case "provider2": {
-        const b = this.providers[Number(anchor.slice(-1))];
+      case "rival0":
+      case "rival1": {
+        const b = this.rivals[Number(anchor.slice(-1))];
         b.masthead.getWorldPosition(out);
         out.y += 0.55;
         return out;

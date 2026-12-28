@@ -13,7 +13,7 @@ export function HowWeWorkSection() {
 
   return (
     <>
-      <PageHero variant="field" kicker={t("kicker")} title={t("title")} body={t("intro")} />
+      <PageHero jellyfish variant="field" kicker={t("kicker")} title={t("title")} body={t("intro")} />
       <div className="sp-below">
         <section className="sp-section">
           <div className="sp-shell">
@@ -34,10 +34,12 @@ export function HowWeWorkSection() {
         <section className="sp-section sp-close">
           <div className="sp-shell sp-shell--narrow">
             <Reveal className="sp-close__panel" y={22} scale={0.99} duration={0.76}>
+              <h2 className="sp-close__title">{t("nextTitle")}</h2>
               <div className="sp-close__actions">
                 <Link href="/contact" className="sp-btn">
                   {t("cta")}
                 </Link>
+                <Link href="/analysis" className="sp-link">{t("example")}</Link>
               </div>
             </Reveal>
           </div>

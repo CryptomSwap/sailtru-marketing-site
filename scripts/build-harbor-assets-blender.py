@@ -5,19 +5,20 @@ Run with:
   (or: blender --background --python scripts/build-harbor-assets-blender.py)
 
 Exports to public/models/harbor/:
-  sailboat.glb    the business: cobalt hull, cream sails, animatable Pennant, CrateSocket empty
+  sailboat.glb    rounded two-tone hull, articulated boom, cambered sails and CrateSocket
+  boats.glb       supporting sloops, fishing vessel and dinghy
   buoy.glb        an evidence buoy (Band material is recoloured in code for the selected finding)
-  lighthouse.glb  lighthouse on its islet, Lantern node for the lamp
+  lighthouse.glb  tower, lantern gallery, breakwater and LighthouseLamp anchor
   dock.glb        quay, jetty, workshop (WorkshopWindow_* nodes), crane (CraneSlew / CraneTrolley /
                   CraneHook / CraneCrate nodes), Berth and CrateRest empties
   terrain.glb     Headland, TownHill, FarRidge, Reef, Islet_* (trees and houses baked in)
-  props.glb       Gull (WingL / WingR), Cloud_*, Rock_*, Barrel, Crate, Bollard
+  props.glb       Rock_A through Rock_C (daylight props remain in the proof)
 
 Blender-generated: every mesh in the files above.
-Hand-built in code (src/components/harbor/three/): water, sky and sun, foam rings, contact
+Hand-built in code (src/components/harbor/three/): water, night sky, foam rings, contact
 shadows, route ribbons, crane cable, ping rings, ink outlines and the toon materials.
 
-No textures and no Draco: flat palette materials only (base colours stored linear, as glTF expects).
+Draco-compressed, texture-free meshes with named palette materials (base colours stored linear, as glTF expects).
 Coordinates: Blender X = story direction, -Y = toward the camera, Z = up (exported Y-up).
 """
 
@@ -62,6 +63,13 @@ PALETTE = {
     "stoneDark": "#c9bea6",
     "beak": "#d4a85a",
     "band": "#22252b",
+    "alloy": "#92aecb",
+    "teak": "#a8774a",
+    "ice": "#85cdf9",
+    "warm": "#ffd991",
+    "swell": "#48bcff",
+    "slate": "#253d60",
+    "brass": "#dcaa68",
 }
 
 
@@ -262,16 +270,33 @@ def tree(bm, base, height, rng, kind="round", trunk_index=0, leaf_index=1, leaf_
 
 
 def house(bm, base, w, d, h, rng, wall=0, roof=1, glass=2, door=3, facing=-1):
-    """A gabled cottage, ridge along X, windows on the -Y face."""
-    x, y, z = base
-    bm_box(bm, (x, y, z + h / 2), (w, d, h), wall, 0.02)
-    over = 0.14
-    bm_prism(bm, [(x - w / 2 - over, z + h), (x + w / 2 + over, z + h), (x, z + h + w * 0.42)], y - d / 2 - over, y + d / 2 + over, roof)
-    fy = y + facing * (d / 2 + 0.02)
-    for i in range(2):
-        wx = x - w * 0.25 + i * w * 0.5
-        bm_box(bm, (wx, fy, z + h * 0.6), (w * 0.18, 0.05, h * 0.24), glass)
-    bm_box(bm, (x + rng.choice((-1, 1)) * w * 0.02, fy, z + h * 0.24), (w * 0.14, 0.05, h * 0.46), door)
+    """Coastal cottage with a dressed gable, chimney, framed windows and a sill."""
+    x,y,z = base
+    bm_box(bm,(x,y,z+h*.45),(w,d,h*1.1),wall)
+    eave = z+h
+    peak = eave + w*rng.uniform(.32,.49)
+    fy = y+facing*d/2
+    bm_prism(bm,[(x-w/2,eave),(x+w/2,eave),(x,peak)],y-d/2,y+d/2,wall)
+    for side in (-1,1):
+        end = x+side*(w/2+.115)
+        bm_prism(bm,[(x,peak),(end,eave-.075),(end,eave+.012),(x,peak+.09)],
+                 y-d/2-.115,y+d/2+.115,roof)
+        bm_beam(bm,(end,fy+facing*.125,eave-.05),(x,fy+facing*.125,peak+.06),.065,door)
+        wx = x + side*w*.294
+        bm_box(bm,(wx,fy+facing*.018,z+.568*h),(.21*w,.052,.344*h),door)
+        for split in (-1,1):
+            bm_box(bm,(wx+split*.044*w,fy+facing*.05,z+.57*h),(.073*w,.032,.253*h),glass)
+        bm_box(bm,(wx,fy+facing*.08,z+.4*h),(.24*w,.126,.05),roof)
+        bm_box(bm,(x+side*(w/2+.014),y,z+.585*h),(.04,.19*d,.22*h),glass)
+    bm_box(bm,(x,fy+facing*.018,z+h*.28),(.16*w,.07,h*.56),door)
+    bm_box(bm,(x,fy+facing*.105,z+h*.61),(.24*w,.28,.063),roof)
+    if w > 1.6:
+        bm_cyl(bm,(x,fy-.07,eave+.24*(peak-eave)),.068*w,.068*w,.15,10,door,"Y")
+        bm_cyl(bm,(x,fy,eave+.24*(peak-eave)),.041*w,.041*w,.09,10,glass,"Y")
+    if rng.random() < .84:
+        cx = x + rng.choice((-1,1))*.28*w
+        bm_box(bm,(cx,y+.15*d,(peak+eave)/2),(.13*w,.16*d,peak-eave+.3),door)
+        bm_box(bm,(cx,y+.15*d,peak+.18),(.155*w,.19*d,.075),roof)
 
 
 def heightfield(name, size, res, bumps, rng, base=-0.4, noise=0.12, edge=0.18, colours=("sand", "sage", "rock", "sageDark"), parent=None):
@@ -346,7 +371,7 @@ def export(root, filename):
         export_draco_generic_quantization=12,
     )
     try:
-        bpy.ops.export_scene.gltf(export_texcoords=False, **kwargs)
+        bpy.ops.export_scene.gltf(export_texcoords=filename in ("boats.glb", "sailboat.glb"), **kwargs)
     except TypeError:
         bpy.ops.export_scene.gltf(**kwargs)
     size = (MODEL_DIR / filename).stat().st_size
@@ -392,142 +417,192 @@ def preview(filename, target=(0, 0, 1), distance=14, elevation=0.28, azimuth=-0.
 # ------------------------------------------------------------------ #
 
 
-def sloop(root, prefix="", hull_key="cobalt", stripe_key="cream", pennant_key="cobalt", sail_key="sail"):
-    """A sloop into `root`. The SailTru boat uses no prefix; harbour boats prefix their node names."""
-    # Length along X (bow +X), beam along Y, waterline at z = 0.
-    # (x, half beam, sheer height, keel depth)
-    profile = [
-        (-2.05, 0.62, 0.62, -0.05),
-        (-1.7, 0.78, 0.6, -0.26),
-        (-0.9, 0.9, 0.6, -0.42),
-        (0.1, 0.92, 0.62, -0.46),
-        (1.0, 0.8, 0.66, -0.4),
-        (1.7, 0.52, 0.74, -0.26),
-        (2.2, 0.2, 0.84, -0.06),
-        (2.42, 0.02, 0.92, 0.2),
-    ]
-    ring = 12
+def sloop(root, prefix=""):
+    """The two arcs of the SailTru mark on a modern, hard-chined daysailer."""
+    hero = not prefix
+    count = 72 if hero else 40
+    # The sections transition from a flat transom to a fine, overhanging bow.
     bm = bmesh.new()
-    sections = []
-    for x, w, top, bottom in profile:
-        pts = []
-        for k in range(ring + 1):
-            a = math.pi * k / ring  # 0 = starboard sheer, pi = port sheer, through the keel
-            s = math.cos(a)
-            dz = math.sin(a) ** 0.85
-            pts.append(bm.verts.new((x, s * w * (1 - 0.18 * dz * dz), top - (top - bottom) * dz)))
-        sections.append(pts)
-    for i in range(len(sections) - 1):
-        a, b = sections[i], sections[i + 1]
-        for k in range(ring):
-            bm.faces.new((a[k], b[k], b[k + 1], a[k + 1]))
-    bm.faces.new(list(reversed(sections[0])))  # transom
-    bm.faces.new(sections[-1])
-    # Deck lid.
-    deck = [sec[0] for sec in sections] + [sec[ring] for sec in reversed(sections)]
-    bm.faces.new(deck)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    finish(f"{prefix}Hull", bm, hull_key, root, smooth=True)
+    def loft(bm, contours):
+        previous = None
+        for material_index, points in contours:
+            ring = [bm.verts.new(p) for p in points]
+            if previous is None:
+                bm.faces.new(ring).material_index = material_index
+            else:
+                for i in range(len(ring)):
+                    f = bm.faces.new((previous[i-1], previous[i], ring[i], ring[i-1]))
+                    f.material_index = material_index
+            previous = ring
+        bm.faces.new(previous).material_index = material_index
 
-    # Sheer stripe (cream) and boot stripe just above the waterline.
+    def station(a, stern, bow, beam):
+        # Cut off the ellipse aft at a transom, easing into the quarters.
+        raw = .5 - .5*math.cos(a)
+        u = max(0, (raw-.0625)/.9375)
+        x = stern + (bow-stern)*u
+        y = beam * math.sin(a) * (1.225 - .53*raw) * (1-raw)**.21
+        sheer = .70 + .028*(1-u)**6 + .51*u**3
+        return x, y, sheer, u
+
+    def waterline(stern, bow, beam, height):
+        for i in range(count):
+            x, y, sheer, u = station(math.tau*i/count, stern, bow, beam)
+            yield (x, y, height(sheer, u))
+
+    # The lighter lower surface sweeps diagonally up the bow like the
+    # second blue stroke in the logo. It is part of the same watertight skin.
+    loft(bm, [
+        (0, waterline(-.63, .52, .22, lambda h,u: -.32)),
+        (0, waterline(-1.22, .98, .59, lambda h,u: -.16)),
+        (0, waterline(-2.01, 1.75, .79, lambda h,u: .02)),
+        (0, waterline(-2.16, 2.02, .965, lambda h,u: .14 + .045*(1-u)**4 + .165*u**3)),
+        (0, waterline(-2.18, 2.04, .983, lambda h,u: .16 + .045*(1-u)**4 + .165*u**3)),
+        (0, waterline(-2.25, 2.32, 1.01, lambda h,u: h - .32 - .085*math.sin(math.pi*u) - .08*u**3)),
+        (1, waterline(-2.29, 2.43, 1.035, lambda h,u: h - .207 - .03*u**2)),
+        (1, waterline(-2.31, 2.51, 1.04, lambda h,u: h - .17 + .13*u**2)),
+        (1, waterline(-2.34, 2.54, 1.045, lambda h,u: h - .065 + .04*u**2)),
+        (2, waterline(-2.33, 2.53, 1.035, lambda h,u: h - .034 + .018*u**2)),
+        (2, waterline(-2.30, 2.50, 1.01, lambda h,u: h)),
+        (3, waterline(-2.25, 2.42, .955, lambda h,u: h - .005)),
+        (3, waterline(-2.20, 2.35, .90, lambda h,u: h - .065)),
+        (4, waterline(-2.09, 2.15, .81, lambda h,u: .635))
+    ])
+    if any(not edge.is_manifold for edge in bm.edges):
+        raise ValueError(f"Unsealed {prefix}Hull")
+    palette = ["swell","cobalt","alloy","ink","slate"] if hero else ["slate","paper","alloy","ink","stone"]
+    finish(f"{prefix}Hull", bm, palette, root, smooth=True)
+
+    # A continuous smoked-glass windscreen with a slim silver lip. Leave
+    # the open cockpit aft of x=-.8 clear for the crane's delivery.
     bm = bmesh.new()
-    for side in (-1, 1):
-        for x0, x1 in zip(profile[:-1], profile[1:]):
-            for (xa, wa, ta, _), (xb, wb, tb, _) in ((x0, x1),):
-                p = [
-                    (xa, side * (wa + 0.012), ta - 0.02),
-                    (xb, side * (wb + 0.012), tb - 0.02),
-                    (xb, side * (wb + 0.012), tb - 0.13),
-                    (xa, side * (wa + 0.012), ta - 0.13),
-                ]
-                vs = [bm.verts.new(v) for v in p]
-                bm.faces.new(vs if side > 0 else vs[::-1])
-    finish(f"{prefix}SheerStripe", bm, stripe_key, root)
+    def oval(x, y, length, width, z, rake=0):
+        steps = 40 if hero else 24
+        for i in range(steps):
+            a = math.tau*i/steps
+            yield (x + length*math.cos(a), y + width*math.sin(a), z - rake*math.cos(a))
 
-    # Deck house, cockpit, mast, boom, keel, rudder.
+    loft(bm, [
+        (0, oval(.38, 0, 1.16, .66, .58)),
+        (0, oval(.38, 0, 1.16, .66, .69)),
+        (1, oval(.35, 0, 1.12, .64, .735, .02)),
+        (2, oval(.28, 0, 1.01, .59, .865, .096)),
+        (2, oval(.16, 0, .83, .50, 1.015, .085)),
+        (1, oval(.16, 0, .86, .53, 1.026, .085)),
+        (1, oval(.16, 0, .855, .52, 1.07, .085)),
+        (1, oval(.16, 0, .75, .48, 1.093, .085))
+    ])
+    if hero:
+        for side in (-1, 1):
+            loft(bm, [
+                (0, oval(-1.25, .578*side, .596, .112, .61)),
+                (0, oval(-1.25, .578*side, .59, .108, .72, -.035)),
+                (1, oval(-1.24, .578*side, .53, .095, .756, -.035)),
+                (1, oval(-1.22, .578*side, .46, .065, .78, -.028))
+            ])
+    finish(f"{prefix}Canopy", bm, ["ink","alloy","glass"], root, smooth=True)
+
+    mast_x = .04
     bm = bmesh.new()
-    bm_box(bm, (0.15, 0, 0.78), (1.3, 0.92, 0.36), 0, 0.06)
-    bm_box(bm, (0.12, 0, 0.98), (1.42, 1.0, 0.06), 0, 0.02)
-    for i in range(3):
-        bm_box(bm, (-0.25 + i * 0.4, -0.465, 0.8), (0.22, 0.02, 0.12), 1)
-        bm_box(bm, (-0.25 + i * 0.4, 0.465, 0.8), (0.22, 0.02, 0.12), 1)
-    bm_box(bm, (-1.3, 0, 0.6), (1.0, 0.95, 0.08), 2)  # cockpit sole (teak)
-    finish(f"{prefix}Cabin", bm, ["cream", "ink", "wood"], root)
+    bm_cyl(bm, (mast_x,0,1.02),.043,.014,4.94,16,0)
+    bm_beam(bm,(1.98,-.07,1.48),(2.31,0,1.11),.014,0)
+    # Companionway and inset skylight. The cockpit stays clear for the crate.
+    bm_box(bm,(-.717,0,.859),(.109,.47,.371),1,.025)
+    bm_box(bm,(-.778,0,.91),(.018,.35,.133),3 if hero else 0)
+    bm_box(bm,(-.318,0,1.161),(.405,.535,.043),1,.019)
+    for side in (-1,1):
+        # Low guard rails tracing the sheer with an open boarding gate aft.
+        last = None
+        for index, angle in enumerate((.51,.8,1.14,1.56,1.99,2.37,2.7,3.05)):
+            x, y, h, _ = station(angle, -2.28, 2.49, .982)
+            y *= side
+            rail = (x,y,h + (.198 if index in (0,1,6,7) else .158))
+            bm_beam(bm,(x,y,h-.043),rail,.024,0)
+            if last:
+                bm_beam(bm,last,rail,.017,0)
+            else:
+                bm_beam(bm,rail,(x,side*.295,rail[2]),.024,0)
+                bm_beam(bm,(x,side*.295,rail[2]),(x,side*.295,h),.025,0)
+                bm_ico(bm,rail,.038,1,mat_index=4 if hero else 0)
+            last = rail
+        # Two shrouds support the mast without crossing the white sail faces.
+        tip = (.04,side*.31,3.18)
+        bm_beam(bm,(mast_x,0,3.13),tip,.021,0)
+        bm_beam(bm,(mast_x,0,5.35),tip,.009,0)
+        bm_beam(bm,tip,(.08,side*.777,.722),.012,0)
+        bm_beam(bm,(-.38,side*.494,.787),(-.43,side*.338,1.075),.042,0)
+        bm_beam(bm,(.41,side*.61,.757),(.27,side*.49,1.011),.036,0)
 
-    mast_x = 0.55
-    bm = bmesh.new()
-    bm_cyl(bm, (mast_x, 0, 0.95), 0.055, 0.04, 5.0, 8, 0)
-    bm_beam(bm, (mast_x, 0, 5.85), (2.36, 0, 0.92), 0.018, 1)  # forestay
-    bm_beam(bm, (mast_x, 0, 5.85), (-2.0, 0, 0.66), 0.016, 1)  # backstay
-    for side in (-1, 1):
-        bm_beam(bm, (mast_x, 0, 5.2), (mast_x - 0.15, side * 0.84, 0.66), 0.014, 1)
-    bm_box(bm, (0.1, 0, -0.75), (0.9, 0.12, 0.7), 1, 0.04)  # keel
-    bm_box(bm, (-1.95, 0, -0.2), (0.28, 0.07, 0.6), 1, 0.02)  # rudder
-    # Bow pulpit and stanchions
-    bm_beam(bm, (2.0, -0.18, 1.18), (2.3, 0, 1.2), 0.03, 0)
-    bm_beam(bm, (2.0, 0.18, 1.18), (2.3, 0, 1.2), 0.03, 0)
-    for side in (-1, 1):
-        for x in (-1.6, -0.6, 0.6, 1.5):
-            w = 0.82 if abs(x) < 1.2 else 0.62
-            bm_beam(bm, (x, side * w, 0.64), (x, side * w, 0.98), 0.025, 1)
-        bm_beam(bm, (-1.6, side * 0.66, 0.98), (1.5, side * 0.66, 1.0), 0.016, 1)
-    finish(f"{prefix}Rig", bm, ["cream", "ink"], root)
+    if hero:
+        # Teak sole, twin drum winches and a raked, stepped swim platform.
+        for i in range(-4,5):
+            bm_box(bm,(-1.46,i*.101,.638),(1.32,.093,.013),2)
+        for side in (-1,1):
+            for x in (-1.86,-.87):
+                bm_cyl(bm,(x,side*.72,.681),.068,.053,.095,12,1)
+                bm_cyl(bm,(x,side*.72,.776),.074,.074,.032,12,0)
+        bm_prism(bm,[(-2.20,.235),(-2.30,.597),(-2.348,.597),(-2.269,.235)],-.475,.475,1)
+        for i in range(3):
+            bm_box(bm,(-2.292-i*.026,0,.283+i*.105),(.104,.754,.036),2,.009)
+        bm_box(bm,(-2.364,0,.6),(.038,.96,.026),4)
+        bm_box(bm,(-2.289,0,.214),(.303,1.16,.064),0,.021)
+        bm_box(bm,(-2.378,0,.253),(.103,1.039,.016),2)
+    finish(f"{prefix}Rig",bm,["alloy","ink","teak","warm","ice"],root)
+    if not hero:
+        empty("SmallMasthead", (mast_x, 0, 5.96), root)
 
-    # The boom is its own node, pivoting at the gooseneck, and carries the mainsail and its battens:
-    # in code the main can be lowered onto the boom and the boom swung clear (e.g. while loading at a berth).
+    # The boom's foot is fixed at 1.52 when the mainsail reefs at the berth.
     gooseneck = (mast_x, 0, 1.45)
     boom = empty(f"{prefix}Boom", gooseneck, root)
     on_boom = tuple(-c for c in gooseneck)
     bm = bmesh.new()
-    bm_beam(bm, (0, 0, 0), (-2.25, 0, -0.07), 0.08, 0)
-    finish(f"{prefix}BoomSpar", bm, "ink", boom)
+    bm_beam(bm, (0, 0, 0), (-2.31, .17, -.31), .036, 0)
+    finish(f"{prefix}BoomSpar", bm, "alloy", boom)
 
-    # Sails: a slightly billowed mainsail and jib, solidified for clean outlines.
+    def curve(a,b,c,d,v):
+        t = 1-v
+        return t**3*a + 3*v*t*t*b + 3*v*v*t*c + v**3*d
+
     def main(u, v):
-        # u along the foot (0 = mast, 1 = clew), v up the luff
-        x = mast_x - 0.06 - 2.1 * u * (1 - v) ** 0.95
-        z = 1.52 + 4.15 * v
-        y = math.sin(math.pi * u) * math.sin(math.pi * min(1, v * 1.1)) * 0.22
+        # Concave trailing edge, a raised tack and the short sail's lower head.
+        chord = curve(2.24, .95, .26, .022, v)
+        x = mast_x - .031 - u*chord - .099*math.sin(math.pi*v)
+        y = (.17*u + (.18 + .29*math.sin(math.pi*v))*math.sin(math.pi*u))*(1-v)**.8
+        # Fan a few shallow folds from the clew, fading into taut cloth.
+        if hero:
+            y += .038*math.sin(19*(1-u)/(1+4*v))*u*(1-v)**5
+        z = 1.52 + 3.89*v - (.29*u + .05*u*u)*(1-v)
         return (x, y, z)
 
-    bm = bmesh.new()
-    bm_grid_surface(bm, main, 8, 6)
-    sail = finish(f"{prefix}Mainsail", bm, sail_key, boom, smooth=True, location=on_boom)
-    solidify(sail, 0.04)
-
     def jib(u, v):
-        tack = Vector((2.25, 0, 1.02))
-        head = Vector((mast_x + 0.1, 0, 5.55))
-        clew = Vector((mast_x + 0.25, 0, 1.12))
-        luff = tack.lerp(head, v)
-        leech = clew.lerp(head, v)
-        p = luff.lerp(leech, u)
-        p.y -= math.sin(math.pi * u) * math.sin(math.pi * v) * 0.2
-        return tuple(p)
+        # Broad, convex leading edge. The central slot and the contrast in
+        # draft keep both sails legible even from the low stern camera.
+        inner = mast_x + .014 + .16*math.sin(math.pi*v) + .034*(1-v)
+        outer = curve(1.98, 2.59, 1.94, mast_x+.036, v)
+        x = inner + (outer-inner)*u
+        fullness = (.37 + .43*math.sin(math.pi*v))*(1-v)**.66
+        y = -(.07*u*(1-v) + fullness*math.sin(math.pi*u) + .25*u*math.sin(math.pi*v))
+        if hero:
+            y -= .052*math.sin(22*u/(1+4*v))*(1-u)*(1-v)**5
+            y -= .038*math.sin(15*u)*v**4*(1-v)
+        foot = curve(1.25, 1.6, 1.91, 1.46, u)
+        z = foot + (5.96-foot)*v
+        return (x, y, z)
 
-    bm = bmesh.new()
-    bm_grid_surface(bm, jib, 8, 5)
-    j = finish(f"{prefix}Jib", bm, sail_key, root, smooth=True)
-    solidify(j, 0.04)
-
-    # Sail seams (thin ink battens) on the main.
-    bm = bmesh.new()
-    for v in (0.25, 0.5, 0.75):
-        a = Vector(main(0.0, v))
-        b = Vector(main(0.92, v))
-        mid = Vector(main(0.5, v))
-        bm_beam(bm, a + Vector((0, 0.03, 0)), mid + Vector((0, 0.03, 0)), 0.02, 0)
-        bm_beam(bm, mid + Vector((0, 0.03, 0)), b + Vector((0, 0.03, 0)), 0.02, 0)
-    finish(f"{prefix}Battens", bm, "ink", boom, location=on_boom)
-
-    # Pennant at the masthead: its own node so code can flutter it.
-    pennant_root = empty(f"{prefix}Pennant", (mast_x, 0, 5.95), root)
-    bm = bmesh.new()
-    vs = [bm.verts.new(p) for p in ((0, 0, 0.12), (-0.62, 0, 0.02), (0, 0, -0.12))]
-    bm.faces.new(vs)
-    pen = finish(f"{prefix}PennantFlag", bm, pennant_key, pennant_root)
-    solidify(pen, 0.03)
-
+    rows, cols = (36,30) if hero else (16,10)
+    for name, fn, holder, offset in (("Mainsail",main,boom,on_boom),("Jib",jib,root,None)):
+        bm = bmesh.new()
+        grid = bm_grid_surface(bm,fn,rows,cols)
+        # Preserve cloth coordinates through triangulation and Draco. The
+        # wind shader uses them to pin both ends and follow the sewn panels.
+        uv = bm.loops.layers.uv.new("Cloth")
+        for r, row in enumerate(grid):
+            for c, vertex in enumerate(row):
+                for loop in vertex.link_loops:
+                    loop[uv].uv = (c/cols, r/rows)
+        sail = finish(f"{prefix}{name}",bm,"sail",holder,
+                      smooth=True,location=offset)
+        solidify(sail,.013)
     return mast_x
 
 
@@ -538,7 +613,7 @@ def build_sailboat():
     empty("CrateSocket", (-1.3, 0, 0.64), root)
     empty("BoatTop", (mast_x, 0, 6.1), root)
     export(root, "sailboat.glb")
-    preview("sailboat.png", (0, 0, 2.6), 13, 0.2, -0.5)
+    preview("sailboat.png", (0, 0, 2.6), 16, 0.2, -0.5)
 
 
 def hull_loft(name, profile, key, parent, ring=10, deck_key=None):
@@ -573,7 +648,7 @@ def build_boats():
     root = empty("Boats")
 
     small = empty("SmallSloop", (0, 0, 0), root)
-    sloop(small, "Small", hull_key="paper", stripe_key="ink", pennant_key="sandDark", sail_key="cream")
+    sloop(small, "Small")
     small.scale = (0.72, 0.72, 0.72)
 
     fishing = empty("FishingBoat", (0, 0, 0), root)
@@ -600,7 +675,14 @@ def build_boats():
     bm_beam(bm, (-0.5, 0, 1.6), (-1.5, 0, 1.55), 0.06, 2)
     bm_cyl(bm, (-1.2, -0.45, 0.85), 0.24, 0.24, 0.9, 10, 3, "Y")
     bm_box(bm, (-1.45, 0.35, 0.9), (0.45, 0.4, 0.35), 4, 0.03)
-    finish("FishingDeck", bm, ["cream", "roof", "ink", "sandDark", "wood"], fishing)
+    for side in (-1,1):
+        bm_box(bm,(.43,side*.534,1.4),(.53,.04,.26),5)
+        bm_box(bm,(.47,side*.559,1.4),(.04,.026,.32),2)
+        for i in range(3):
+            bm_ico(bm,(-1.53+.43*i,side*.91,.48),.145,2,(1,.54,1.46),mat_index=3)
+    bm_cyl(bm,(.5,.25,1.85),.038,.028,.87,8,2)
+    bm_cyl(bm,(.5,.25,2.72),.049,.049,.068,8,5)
+    finish("FishingDeck", bm, ["cream","roof","ink","sandDark","wood","warm"], fishing)
     empty("FishingTop", (-0.5, 0, 3.3), fishing)
 
     dinghy = empty("Dinghy", (0, 0, 0), root)
@@ -618,6 +700,9 @@ def build_boats():
     for side in (-1, 1):
         bm_beam(bm, (-0.6, side * 0.3, 0.42), (-0.1, side * 1.15, 0.12), 0.04, 1)
         bm_box(bm, (-0.05, side * 1.2, 0.1), (0.14, 0.05, 0.03), 1)
+    for side in (-1,1):
+        bm_beam(bm,(-.9,side*.42,.32),(.23,side*.56,.35),.04,1)
+        bm_beam(bm,(.23,side*.56,.35),(1,side*.04,.5),.04,1)
     finish("DinghyFittings", bm, ["wood", "woodDark"], dinghy)
 
     small.location = (-6, 0, 0)
@@ -636,26 +721,30 @@ def build_boats():
 def build_buoy():
     reset_scene()
     root = empty("Buoy")
+    # A working channel marker: ballast drum, rubber fender, open truss,
+    # maintenance rail, and a caged signal with a shaped optical lens.
     bm = bmesh.new()
-    # float: a squat drum with a rounded shoulder
-    bm_cyl(bm, (0, 0, -0.35), 0.62, 0.66, 0.38, 14, 0)
-    bm_cyl(bm, (0, 0, 0.03), 0.66, 0.44, 0.16, 14, 0)
-    # tower: tapered cream body
-    bm_cyl(bm, (0, 0, 0.18), 0.34, 0.22, 1.05, 10, 0)
-    # cap and lamp
-    bm_cyl(bm, (0, 0, 1.23), 0.26, 0.26, 0.06, 10, 1)
-    bm_cyl(bm, (0, 0, 1.29), 0.04, 0.04, 0.5, 6, 1)
-    finish("BuoyBody", bm, ["cream", "ink"], root, smooth=False)
-    # The band and flag carry the "band" material: ink for sources, cobalt for the selected finding.
-    bm = bmesh.new()
-    bm_cyl(bm, (0, 0, 0.55), 0.31, 0.27, 0.32, 10, 0)
-    vs = [bm.verts.new(p) for p in ((0, 0, 1.78), (0.5, 0, 1.68), (0, 0, 1.55))]
-    bm.faces.new(vs)
-    band = finish("BuoyBand", bm, "band", root)
-    solidify(band, 0.03)
+    for z,r0,r1,h,mat in ((-.35,.41,.64,.39,0),(.04,.64,.66,.09,1),
+                           (.13,.66,.54,.12,2),(.25,.55,.55,.04,0),
+                           (.29,.34,.26,.16,2),(.45,.27,.25,.26,3),
+                           (.71,.27,.27,.04,1),(1.19,.24,.24,.06,1),
+                           (1.25,.145,.145,.22,4),(1.47,.19,.11,.09,0),
+                           (1.56,.04,.024,.19,1)):
+        bm_cyl(bm,(0,0,z),r0,r1,h,22,mat)
+    def pt(a,r,z):
+        return (math.sin(a)*r,math.cos(a)*r,z)
+    for i in range(8):
+        a,b = math.pi*i/4,math.pi*(i+1)/4
+        bm_beam(bm,pt(a,.47,.29),pt(a,.47,.46),.024,1)
+        bm_beam(bm,pt(a,.47,.46),pt(b,.47,.46),.022,1)
+        if i%2==0:
+            bm_beam(bm,pt(a,.234,.71),pt(a,.166,1.21),.049,0)
+            bm_beam(bm,pt(a,.234,.71),pt(a+math.pi/2,.166,1.21),.027,0)
+            bm_beam(bm,pt(a,.15,1.24),pt(a,.15,1.49),.02,1)
+    finish("BuoyBody",bm,["alloy","ink","cream","band","glow"],root)
     empty("BuoyTop", (0, 0, 1.85), root)
     export(root, "buoy.glb")
-    preview("buoy.png", (0, 0, 0.7), 5, 0.2)
+    preview("buoy.png", (0, 0, 0.8), 6, 0.2)
 
 
 # ------------------------------------------------------------------ #
@@ -676,41 +765,94 @@ def build_lighthouse():
         colours=("sand", "sage", "rock", "sageDark"),
         parent=root,
     )
-    base_z = 1.25
+    # A turned stone shaft with a stepped foundation and two flush navy bands.
+    # Separate rings retain crisp edges without smoothing across the cornices.
     bm = bmesh.new()
-    bm_cyl(bm, (0, 0.3, base_z - 0.4), 0.98, 0.62, 6.0, 16, 0)
-    # ink bands
-    bm_cyl(bm, (0, 0.3, base_z + 1.2), 0.9, 0.86, 0.75, 16, 1)
-    bm_cyl(bm, (0, 0.3, base_z + 3.4), 0.77, 0.73, 0.75, 16, 1)
-    # gallery
-    bm_cyl(bm, (0, 0.3, base_z + 5.6), 0.95, 0.95, 0.12, 16, 1)
-    for k in range(12):
-        a = 2 * math.pi * k / 12
-        bm_beam(bm, (math.cos(a) * 0.9, 0.3 + math.sin(a) * 0.9, base_z + 5.7), (math.cos(a) * 0.9, 0.3 + math.sin(a) * 0.9, base_z + 6.05), 0.035, 1)
-    for k in range(12):
-        a0 = 2 * math.pi * k / 12
-        a1 = 2 * math.pi * (k + 1) / 12
-        bm_beam(bm, (math.cos(a0) * 0.9, 0.3 + math.sin(a0) * 0.9, base_z + 6.05), (math.cos(a1) * 0.9, 0.3 + math.sin(a1) * 0.9, base_z + 6.05), 0.035, 1)
-    # roof
-    bm_cyl(bm, (0, 0.3, base_z + 6.62), 0.66, 0.06, 0.62, 12, 1)
-    bm_cyl(bm, (0, 0.3, base_z + 7.2), 0.06, 0.02, 0.4, 6, 1)
-    # door and windows
-    bm_box(bm, (0, 0.3 - 0.94, base_z + 0.05), (0.34, 0.1, 0.62), 1)
-    bm_box(bm, (0, 0.3 - 0.8, base_z + 2.45), (0.18, 0.1, 0.32), 1)
-    bm_box(bm, (0, 0.3 - 0.7, base_z + 4.45), (0.16, 0.1, 0.3), 1)
-    finish("Tower", bm, ["white" if "white" in PALETTE else "cream", "ink"], root, smooth=True)
+    def tier(z0, z1, r0, r1, mat=0):
+        bm_cyl(bm,(0,.3,z0),r0,r1,z1-z0,40,mat)
+
+    tier(.57,1.34,1.49,1.43,2)
+    tier(1.34,1.48,1.46,1.46,3)
+    tier(1.48,1.6,1.21,1.09,2)
+    tier(1.6,1.77,1.09,1.09,1)
+    def radius(z):
+        return 1.02 - .43*(z-1.77)/4.57
+    levels = [1.77,2.55,3.16,4.42,5.02,6.34]
+    for i, (low, high) in enumerate(zip(levels,levels[1:])):
+        tier(low,high,radius(low),radius(high),i%2)
+    tier(6.34,6.48,.61,.7,1)
+    tier(6.48,6.73,.67,1.01,0)
+    tier(6.73,6.82,1.06,1.06,1)
+    tier(6.82,6.855,1.065,1.065,3)
+    tier(6.855,6.92,1.08,1.08,1)
+    # Lantern glazing, lens cowl, copper roof and finial.
+    tier(6.92,7.075,.66,.66,1)
+    tier(7.075,7.84,.53,.53,4)
+    tier(7.84,7.94,.76,.76,1)
+    tier(7.94,7.99,.8,.8,3)
+    tier(7.99,8.13,.83,.64,1)
+    tier(8.13,8.36,.64,.34,5)
+    tier(8.36,8.42,.36,.36,3)
+    tier(8.42,8.55,.29,.13,1)
+    tier(8.55,8.93,.05,.029,3)
+    bm_ico(bm,(0,.3,8.95),.064,2,mat_index=4)
+    finish("Tower",bm,["white","ink","stone","brass","glow","slate"],root)
+
     bm = bmesh.new()
-    bm_cyl(bm, (0, 0.3, base_z + 5.72), 0.5, 0.5, 0.9, 12, 0)
-    finish("Lantern", bm, "glow", root, smooth=True)
+    def point(r,z,a):
+        return (r*math.cos(a),.3+r*math.sin(a),z)
+    for i in range(20):
+        a,b = math.tau*i/20, math.tau*(i+1)/20
+        bm_beam(bm,point(.997,6.91,a),point(.997,7.31,a),.028,0)
+        for z in (7.1,7.31):
+            bm_beam(bm,point(.997,z,a),point(.997,z,b),.029,0)
+        if i%2 == 0:
+            bm_beam(bm,point(.59,7.055,a),point(.59,7.85,a),.052,0)
+            bm_beam(bm,point(.62,6.24,a),point(.95,6.74,a),.065,0)
+            bm_beam(bm,point(.78,8,a),point(.26,8.38,a),.023,1)
+    # Recessed, staggered slit windows visible as the camera rounds the island.
+    for level, z in enumerate((2.11,3.73,5.65)):
+        for i in range(4):
+            a = math.pi*.5*i - .38 + level*.37
+            for offset, width, height, mat in ((-.055,.22,.48,0),(.014,.12,.33,2)):
+                bm_beam(bm,point(radius(z-height/2)+offset,z-height/2,a),
+                        point(radius(z+height/2)+offset,z+height/2,a),width,mat)
+    # Stone portal facing the approaching boat.
+    bm_box(bm,(-.16,-.69,2.02),(.47,.19,.75),0,.04)
+    bm_box(bm,(-.16,-.795,2.2),(.26,.034,.12),2)
+    bm_box(bm,(-.16,-.785,2.43),(.59,.35,.067),1)
+    finish("Gallery",bm,["ink","brass","warm"],root)
+
+    # Fractured breakwater, landing and a procession of low guide lights.
+    bm = bmesh.new()
+    for i in range(42):
+        a = math.tau*i/42
+        x,y = 3.67*math.cos(a),2.53*math.sin(a)
+        r = rng.uniform(.32,.81)
+        bm_ico(bm,(x,y,.015),r,1,(1.23,1,rng.uniform(.8,1.25)),.24,rng,i%3,floor=-.3)
+    for i in range(10):
+        x,y = -2.22+i*.205,-2.82+i*.158
+        z = .48+i*.117
+        bm_box(bm,(x,y,z/2),(.78,.53,z),2)
+        if i%3==0:
+            for side in (-1,1):
+                bx,by=x+side*.235,y-side*.264
+                bm_cyl(bm,(bx,by,z),.047,.04,.21,8,1)
+                bm_ico(bm,(bx,by,z+.23),.054,1,mat_index=3)
+    bm_box(bm,(-3,-2.9,.4),(2.3,.8,.16),1)
+    for x in (-4.04,-3.17,-2.38):
+        for y in (-3.21,-2.59):
+            bm_cyl(bm,(x,y,-.32),.076,.076,.95,8,1)
+    finish("Breakwater",bm,["rock","rockDark","stoneDark","warm"],root)
     # keeper's cottage
     bm = bmesh.new()
     house(bm, (2.5, 0.2, 0.75), 1.9, 1.3, 1.0, rng)
     tree(bm, (-2.6, 0.6, 0.7), 1.6, rng, "pine", 4, 5, 6)
     tree(bm, (-3.3, 1.2, 0.5), 1.2, rng, "round", 4, 5, 6)
     finish("Cottage", bm, ["paper", "roof", "glass", "woodDark", "woodDark", "sage", "sageDark"], root)
-    empty("LighthouseLamp", (0, 0.3, base_z + 6.2), root)
+    empty("LighthouseLamp", (0, 0.3, 7.45), root)
     export(root, "lighthouse.glb")
-    preview("lighthouse.png", (0, 0, 3.4), 20, 0.18)
+    preview("lighthouse.png", (0, 0, 4.2), 24, 0.18)
 
 
 # ------------------------------------------------------------------ #
@@ -799,6 +941,43 @@ def build_dock():
     bm.faces.new((right[0], right[2], right[1]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
     finish("WorkshopRoof", bm, "roof", root)
+    # Ribs, glazed roof lights, lintels and vent stacks catch the rim light
+    # even when the windows have not yet come on.
+    bm = bmesh.new()
+    for i in range(13):
+        x = xa+(xb-xa)*i/12
+        bm_beam(bm,(x,ya,zl+.03),(x,ym,ridge+.03),.038,0)
+        bm_beam(bm,(x,ym,ridge+.03),(x,yb,zl+.03),.038,0)
+    bm_beam(bm,(xa,ym,ridge+.045),(xb,ym,ridge+.045),.12,0)
+    bm_beam(bm,(xa,ya,zl),(xb,ya,zl),.085,0)
+    for i in (2,3,6,7):
+        x = xa+(xb-xa)*i/12
+        v = bm_box(bm,(0,0,0),((xb-xa)/12-.08,1.06,.04),1)
+        bmesh.ops.transform(bm,matrix=Matrix.Translation((x+(xb-xa)/24,(ya+ym)/2,(zl+ridge)/2+.065))
+                            @ Matrix.Rotation(math.atan2(ridge-zl,ym-ya),4,"X"),verts=v)
+    for x in (wx0+1.1,wx0+3.3):
+        for z in (quay_top+1,quay_top+2.51):
+            bm_box(bm,(x,wy0-.13,z),(1.77,.23,.1),0)
+        for dx in (-.79,.79):
+            bm_box(bm,(x+dx,wy0-.114,quay_top+1.75),(.1,.11,1.55),0)
+    for x in (wx0+.22,wx1-.18):
+        bm_box(bm,(x,wy0-.22,quay_top+2.48),(.2,.22,.22),2)
+        bm_cyl(bm,(x,wy0-.22,quay_top+2.59),.23,.105,.14,12,0)
+    for x in (wx0+.92,wx1-1.12):
+        bm_cyl(bm,(x,ym+.48,ridge-.55),.116,.136,1.19,10,0)
+        bm_cyl(bm,(x,ym+.48,ridge+.64),.21,.12,.105,10,0)
+    # Quay ladder and cast-iron cleats.
+    for x in (1.95,2.46):
+        bm_beam(bm,(x,1.78,-.4),(x,1.78,1.38),.065,0)
+        bm_beam(bm,(x,1.78,1.38),(x,2.24,1.38),.065,0)
+        bm_beam(bm,(x,2.24,1.38),(x,2.24,.98),.065,0)
+    for i in range(6):
+        bm_beam(bm,(1.95,1.78,.24*i),(2.46,1.78,.24*i),.066,0)
+    for x in (.57,3.6,6.9,9.9,12.9,16.5):
+        bm_cyl(bm,(x,2.23,quay_top),.132,.11,.24,10,0)
+        bm_cyl(bm,(x,2.23,quay_top+.24),.15,.15,.068,10,3)
+        bm_box(bm,(x,1.89,.61),(.24,.105,.7),0,.03)
+    finish("Quayside",bm,["alloy","glass","warm","brass"],root)
     # Gable-end walls under the roof.
     bm = bmesh.new()
     for gx in (wx0, wx1):
@@ -863,7 +1042,13 @@ def build_dock():
             else:
                 bm_beam(bm, (b[0], b[1], z0), (a[0], a[1], z1), 0.04, 1)
             bm_beam(bm, (a[0], a[1], z1), (b[0], b[1], z1), 0.04, 1)
-    finish("CraneTower", bm, ["paper", "ink"], root)
+    # Runner ladder inside the lattice.
+    for x in (cx-.16,cx+.16):
+        bm_beam(bm,(x,cy-s-.038,quay_top+.31),(x,cy-s-.038,quay_top+tower_h),.036,0)
+    for k in range(22):
+        z = quay_top+.39+k*.31
+        bm_beam(bm,(cx-.16,cy-s-.038,z),(cx+.16,cy-s-.038,z),.03,0)
+    finish("CraneTower", bm, ["alloy", "slate"], root)
 
     slew = empty("CraneSlew", (cx, cy, quay_top + tower_h), root)
     bm = bmesh.new()
@@ -891,7 +1076,27 @@ def build_dock():
     bm_beam(bm, (0, 0, 0.2), (0, 0, 1.75), 0.1, 1)
     bm_beam(bm, (0, 0, 1.75), (L - 0.2, 0, 0.5), 0.025, 1)
     bm_beam(bm, (0, 0, 1.75), (-2.5, 0, 0.3), 0.025, 1)
-    finish("CraneJib", bm, ["paper", "ink", "stoneDark", "glass"], slew)
+    finish("CraneJib", bm, ["alloy", "slate", "stoneDark", "glass"], slew)
+    # Service platform, counterweight braces, cockpit and navigation lamps
+    # are part of the slewing assembly and follow its existing pivot.
+    bm = bmesh.new()
+    bm_box(bm,(-.57,.74,.24),(2.7,.67,.1),0)
+    for x in (-1.88,-1.03,-.18,.74):
+        bm_beam(bm,(x,1.04,.29),(x,1.04,.72),.034,0)
+    for z in (.51,.72):
+        bm_beam(bm,(-1.88,1.04,z),(.74,1.04,z),.034,0)
+    for side in (-1,1):
+        bm_beam(bm,(-2.63,.34*side,-.42),(-2.63,.34*side,.35),.083,0)
+        bm_beam(bm,(-2.63,.34*side,.35),(-.38,.34*side,.24),.075,0)
+        bm_beam(bm,(.44,.31*side,.2),(.44,.31*side,.92),.054,0)
+    bm_box(bm,(.155,-.56,.944),(1.02,.87,.089),0)
+    bm_box(bm,(.618,-.57,.63),(.04,.48,.37),1)
+    bm_box(bm,(.142,-.18,.63),(.64,.067,.37),1)
+    bm_box(bm,(.155,-.944,.63),(.67,.048,.37),1)
+    bm_box(bm,(.155,-.975,.63),(.049,.045,.37),0)
+    for x,z in ((0,1.82),(6.15,.32),(-2.55,.42)):
+        bm_ico(bm,(x,0,z),.072,2,mat_index=2)
+    finish("SlewPlatform",bm,["alloy","warm","ice"],slew)
     trolley = empty("CraneTrolley", (4.0, 0, 0.1), slew)
     bm = bmesh.new()
     bm_box(bm, (0, 0, 0), (0.42, 0.56, 0.16), 0)
@@ -915,7 +1120,11 @@ def build_dock():
     bm_box(bm, (0, 0, 0.655), (0.6, 0.6, 0.02), 1)
     for k in (-0.31, 0.31):
         bm_box(bm, (k, 0, 0.32), (0.06, 0.9, 0.66), 2)
-    finish("CraneCrateBody", bm, ["cream", "cobalt", "woodDark"], crate)
+    for side in (-1,1):
+        bm_box(bm,(0,side*.462,.38),(.38,.026,.049),3)
+        for x in (-.406,.406):
+            bm_box(bm,(x,side*.42,.323),(.061,.046,.663),2)
+    finish("CraneCrateBody", bm, ["cream", "cobalt", "ink","ice"], crate)
 
     empty("Berth", (-1.6, -0.75, 0), root)
     empty("CrateRest", (5.2, 2.7, quay_top), root)
@@ -981,7 +1190,7 @@ def build_terrain():
     reef = empty("Reef", (0, 0, 0), root)
     bm = bmesh.new()
     for rx, ry, rs in ((0, 0, 1.0), (1.3, 0.4, 0.7), (-1.1, 0.3, 0.6), (0.6, -0.6, 0.45), (2.3, -0.2, 0.4)):
-        bm_ico(bm, (rx, ry, -0.15), rs, 1, (1.3, 1.0, 0.75), 0.22, rng, 0, floor=-0.3)
+        bm_ico(bm, (rx, ry, -0.15), rs, 2, (1.3, 1.0, 0.75), 0.22, rng, 0, floor=-0.3)
     finish("ReefRocks", bm, "rock", reef)
 
     for name, size, hh, seed in (("Islet_A", (6, 4), 1.1, 3), ("Islet_B", (4, 3), 0.7, 5)):
@@ -1077,8 +1286,12 @@ def build_props():
     for name, scale, seed in (("Rock_A", (1.5, 1.1, 0.9), 2), ("Rock_B", (1.1, 0.9, 1.25), 6), ("Rock_C", (2.2, 1.4, 0.7), 8)):
         local = random.Random(seed)
         bm = bmesh.new()
-        bm_ico(bm, (0, 0, 0), 1.0, 1, scale, 0.24, local, 0, floor=-0.25)
+        bm_ico(bm, (0, 0, 0), 1.0, 2, scale, 0.19, local, 0, floor=-0.25)
         bm_ico(bm, (scale[0] * 0.6, 0.2, -0.2), 0.55, 1, (1.2, 1, 0.8), 0.25, local, 0, floor=-0.25)
+        for k in range(7):
+            a = math.tau*k/7
+            bm_ico(bm,(math.cos(a)*scale[0],math.sin(a)*scale[1],-.055),
+                   local.uniform(.2,.46),1,(1.22,.79,.84),.25,local,k%2,floor=-.32)
         bm.normal_update()
         for f in bm.faces:
             if f.normal.z > 0.82:
@@ -1149,6 +1362,10 @@ def build_props():
     for k in xs:
         bpy.data.objects[k].location = (0, 0, 0)
     bpy.data.objects["Gull"].scale = (1, 1, 1)
+    # Keep the daylight studies in the proof, ship only the night scene's rocks.
+    for obj in list(root.children):
+        if not obj.name.startswith("Rock_"):
+            obj.parent = None
     export(root, "props.glb")
 
 

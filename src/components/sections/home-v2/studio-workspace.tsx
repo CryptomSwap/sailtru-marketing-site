@@ -220,9 +220,9 @@ export function StudioWorkspace({ playing }: { playing: boolean }) {
   return (
     <WorkspaceShell
       activeRail="studio"
-      moduleLabel="SailTru Studio"
+      moduleLabel="Sailtru Studio"
       title={tr("Campaign agent", "סוכן קמפיינים")}
-      ariaLabel={tr("Sample SailTru Studio workspace", "סביבת SailTru Studio לדוגמה")}
+      ariaLabel={tr("Sample Sailtru Studio workspace", "סביבת Sailtru Studio לדוגמה")}
       statusLabel={tr("Agent active", "הסוכן פעיל")}
       headerActions={
         <span className="sw-chip-btn sw-chip-btn--static">

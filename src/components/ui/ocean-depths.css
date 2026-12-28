@@ -1,0 +1,55 @@
+.ocean-depths {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 95% at 77% -18%, #1986b59c, transparent 70%),
+    radial-gradient(ellipse 62% 82% at 77% 34%, #123d9885, transparent 80%),
+    linear-gradient(180deg,#061c42,transparent);
+}
+[dir="rtl"] .ocean-depths { transform: scaleX(-1); }
+.ocean-depths__light {
+  position: absolute;
+  inset: -2% -4% 0;
+  background: conic-gradient(from 161deg at 84% -42%, transparent, #6eeaff1a 2deg, transparent 4deg 8deg, #69eaff1c 10deg, #62cdff06 16deg, #9eeeff30 17deg, transparent 19deg 23deg, #46c6ff30 26deg, #6ffaff22 32deg, transparent 33deg, #3d9fff15 38deg, transparent 43deg, #36cbff15 46deg, transparent 48deg);
+  mask-image: linear-gradient(black, transparent 88%);
+  filter: blur(7px);
+}
+.ocean-depths__dust { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(#000b,black 62%,transparent); }
+.ocean-depths__ray {
+  position: absolute;
+  width: min(49%, 49rem);
+  left: 51%;
+  top: 53%;
+  translate: 0 -50%;
+  filter: drop-shadow(0 0 20px #008dff55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ocean-depths__ray { animation: ray-glide 11s ease-in-out infinite alternate; }
+  .ocean-depths__dust { animation: tide-drift 23s ease-in-out infinite alternate; }
+}
+@keyframes ray-glide {
+  from { transform: translate(2%, 2%) rotate(3deg); }
+  to { transform: translate(-2%, -2%) rotate(-3deg); }
+}
+@keyframes tide-drift { to { transform: translate(-2%, -5%); } }
+@media (max-width: 760px) {
+  .ocean-depths__ray { left: auto; right: -1rem; width: min(84%, 26rem); top: auto; bottom: 0; translate: none; }
+}
+
+/* The final action sits between contour lines along the ocean floor. */
+.harbor .hb-close::before, .site-page .sp-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/ocean-floor.svg") center bottom / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent,black 35%, #0009 82%, transparent);
+  opacity: .68;
+}
+.site-page .sp-close::before { mask-image: linear-gradient(90deg, transparent 42%, #0008); }
+[dir="rtl"] .site-page .sp-close::before { transform: scaleX(-1); }
+@media (max-width: 760px) {
+  .harbor .hb-close::before, .site-page .sp-close::before { inset-block-start: 42%; opacity: .35; }
+}
