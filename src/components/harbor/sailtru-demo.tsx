@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { DemoPicker, useDisclosure } from "./demo-controls";
 import { projectsInOrder, useWalkthrough } from "./demo-playback";
 import { ProjectPreview } from "./demo-preview";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +17,8 @@ const paths = {
   seats: "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2",
   zoom: "M3 4h18v16H3zM3 9h18M7 6.5h.1M10 6.5h.1",
   hubspot: "M3 3h7v7H3zM14 14h7v7h-7zM10 6.5h5a2.5 2.5 0 0 1 2.5 2.5v5M15 11.5l2.5 2.5 2.5-2.5",
+  priority: "M5 21V4m0 1c4-6 10 5 15-1v11c-5 5-11-6-15 0",
+  measure: "M4 19v-5m6 5V5m6 14V9m5 10V3",
   close: "M6 6l12 12M6 18L18 6",
   replay: "M3 11a9 9 0 1 1 2 7M3 5v6h6",
   arrow: "M5 12h14m-6-6 6 6-6 6",
@@ -89,24 +92,26 @@ function FollowUp({ project, investigate, pause }: {
   project: Project; investigate: () => void; pause: () => void;
 }) {
   const t = useTranslations("harbor.sample");
-  const [panel, setPanel] = useState<"choices" | "priority" | "measure" | null>(null);
-  return <div className="sd-ask" onKeyDown={e => { if (e.key === "Escape") setPanel(null); }}
-    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null); }}>
-    <button type="button" aria-expanded={!!panel}
-      onClick={() => { pause(); setPanel(panel ? null : "choices"); }}>
-      {t("ask")}<Icon name={panel ? "close" : "arrow"} />
+  const [question, setQuestion] = useState<"priority" | "measure" | null>(null);
+  const { open, setOpen, id, container, toggle } = useDisclosure();
+  return <div className="sd-ask" {...container}>
+    <button type="button" {...toggle}
+      onClick={() => { pause(); setQuestion(null); setOpen(!open); }}>
+      <Icon name="assistant" />{t("ask")}<Icon name={open ? "close" : "arrow"} />
     </button>
-    {panel && <div className="sd-prompts sd-enter">
-      {panel === "choices" ? <>
-        <button type="button" onClick={() => setPanel("priority")}>{t("priority")}</button>
-        <button type="button" onClick={() => setPanel("measure")}>{t("measure")}</button>
-        <button type="button" onClick={() => { setPanel(null); investigate(); }}>
-          <Icon name="analysis" />{t("evidence")} ↗
+    {open && <div className="sd-prompts" id={id}>
+      {(["priority", "measure"] as const).map(key => <div key={key}>
+        <button type="button" aria-expanded={question === key}
+          onClick={() => setQuestion(question === key ? null : key)}>
+          <Icon name={key} />{t(key)}<Icon name="chevron" />
         </button>
-      </> : <div role="status">
-        <b>{t(panel)}</b>
-        <p>{t(`${project}.${panel === "measure" ? "track" : "reason"}`)}</p>
-      </div>}
+        {question === key && <p role="status" className="sd-enter">
+          {t(`${project}.${key === "measure" ? "track" : "reason"}`)}
+        </p>}
+      </div>)}
+      <button type="button" onClick={() => { setOpen(false); investigate(); }}>
+        <Icon name="analysis" />{t("evidence")}<Icon name="arrow" />
+      </button>
     </div>}
   </div>;
 }
@@ -216,18 +221,17 @@ function Workspace() {
     <div className="sd-main" hidden={analysis}>
       <div className="sd-toolbar">
         <strong>{t(`${project}.name`)}</strong>
-        <select aria-label={t("projects")} value={project} onChange={e => switchProject(e.target.value as Project)}>
-          {projectsInOrder.map(id => <option key={id} value={id}>{t(`${id}.name`)}</option>)}
-        </select>
+        <DemoPicker label={t("projects")} value={project} onChange={switchProject}
+          options={projectsInOrder.map(id => ({ value: id, label: t(`${id}.name`), icon: <Icon name={id} /> }))} />
         {!reduced && <>
-          <button type="button" aria-label={t("restart")} title={t("restart")} onClick={walk.replay}>
+          <button type="button" aria-label={t("restart")} onClick={walk.replay}>
             <Icon name="replay" />
           </button>
-          <button type="button" aria-label={t(paused ? "resume" : "pause")} title={t(paused ? "resume" : "pause")} onClick={walk.toggle}>
+          <button type="button" aria-label={t(paused ? "resume" : "pause")} onClick={walk.toggle}>
             {paused ? <PlayIcon /> : <PauseIcon />}
           </button>
         </>}
-        <button type="button" aria-label={t("next")} title={t("next")}
+        <button type="button" aria-label={t("next")}
           onClick={() => switchProject(projectsInOrder[(projectsInOrder.indexOf(project) + 1) % projectsInOrder.length])}>
           <Icon name="next" />
         </button>

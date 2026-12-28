@@ -89,6 +89,7 @@ body:has(.enquiry) .floating-contact { display: none; }
   border-radius: 30px;
 }
 .enquiry__send a:first-child { background: #2448e0; border-color: #2448e0; color: white; }
+.enquiry__send a:only-child { grid-column: 1 / -1; }
 .enquiry__send a:hover { background: #193780; color: white; border-color: #193780; }
 .enquiry__brief p, .enquiry__email { font-size: 0.88rem; line-height: 1.55; color: var(--sp-mute); }
 .enquiry__email { justify-self: start; margin-top: -1rem; }

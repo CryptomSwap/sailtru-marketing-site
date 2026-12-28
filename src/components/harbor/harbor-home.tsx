@@ -5,7 +5,7 @@ import {
   ClosingSection,
   FaqSection,
   HarborFooter,
-  TeamSection,
+  ResultsSection,
   SampleReportSection
 } from "./harbor-sections";
 import "@/components/sections/home-v2/mobile-home.css";
@@ -40,7 +40,7 @@ export function HarborHome({ skipLabel, hero, scene3d = false }: { skipLabel: st
         <main id="main-content" className="harbor-main">
           <HarborStory belowHero={Boolean(hero)} scene3d={scene3d} hero={hero} />
           <SampleReportSection />
-          <TeamSection />
+          <ResultsSection />
           <FaqSection />
           <ClosingSection />
         </main>

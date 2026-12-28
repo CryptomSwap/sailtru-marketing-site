@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import { HarborTheme } from "../harbor-theme";
-import { CameraRig3D, CobaltArrival, CraneMotion3D, HarborLayout3D, StoryPath, type BoatPose3D, type CameraPose3D } from "../story-model";
-import { HarborSky, HarborWater, HarborWave, LighthouseBeam, RouteRibbon, WaterDecal } from "./harbor-effects";
+import { CameraRig3D, CobaltArrival, boatHeightScale, boatLengthScale, HarborLayout3D, StoryPath, type BoatPose3D, type CameraPose3D } from "../story-model";
+import { RacingWake, HarborSky, HarborWater, HarborWave, LighthouseBeam, RouteRibbon, WaterDecal } from "./harbor-effects";
 import type { HarborAnchor, HarborFrame, ScreenPoint } from "./stage-types";
 import { ToonKit } from "./toon";
 import { Submersion } from "./submersion";
 import { Sailcloth } from "./sailcloth";
+import { RefitBurst } from "./refit-burst";
 
 export type HarborModels = {
   sailboat: THREE.Object3D;
@@ -48,13 +49,6 @@ function within(node: THREE.Object3D | null, re: RegExp): boolean {
   return false;
 }
 
-function lerpAngle(a: number, b: number, t: number) {
-  let d = b - a;
-  while (d > Math.PI) d -= Math.PI * 2;
-  while (d < -Math.PI) d += Math.PI * 2;
-  return a + d * t;
-}
-
 /**
  * Builds the 3D harbor from the Blender models and updates it from the one
  * shared story state. It owns no clock and no scroll: every frame is a pure
@@ -72,10 +66,20 @@ export class HarborDirector {
   private readonly cloth = new Sailcloth();
   private readonly boatBob = new THREE.Group();
   private readonly boatWake: THREE.Mesh;
-  private readonly boatCrate: THREE.Object3D;
-  /** The boom (pivot at the gooseneck) and the mainsail it carries. */
-  private readonly boom: THREE.Object3D | undefined;
-  private readonly mainsail: THREE.Object3D | undefined;
+  private readonly foam = WaterDecal.foam(6.4, 2.6, .43);
+  private readonly ports: THREE.Object3D;
+  // Clone the fleet materials so only the main boat changes colour at the yard.
+  private readonly fleetHull = ToonKit.toon(HarborTheme.PAPER);
+  private readonly fleetLowerHull = ToonKit.toon(HarborTheme.MATERIALS.pal_slate);
+  private readonly hull = this.fleetHull.clone();
+  private readonly lowerHull = this.fleetLowerHull.clone();
+  private readonly cobalt = new THREE.Color("#287ff5");
+  private readonly swell = new THREE.Color("#48bcff");
+  private readonly hullLight = new THREE.Color("#053ba8");
+  private readonly lowerLight = new THREE.Color("#1158ad");
+  private readonly wake = new RacingWake();
+  private readonly burst: RefitBurst;
+  private readonly boom: THREE.Object3D;
 
   private readonly sources: Floater[] = [];
   private readonly sourcePings: THREE.Mesh[] = [];
@@ -88,24 +92,13 @@ export class HarborDirector {
   private readonly floaters: Floater[] = [];
 
   private readonly dock: THREE.Object3D;
-  private readonly slew: THREE.Object3D;
-  private readonly trolley: THREE.Object3D;
-  private readonly hook: THREE.Object3D;
-  private readonly hookMaterial: THREE.MeshToonMaterial;
-  private readonly crate: THREE.Object3D;
-  private readonly cable: THREE.Mesh;
-  private readonly crateRest = new THREE.Vector3();
-  private readonly deliverySocket = new THREE.Vector3();
   private readonly windowMaterials: THREE.MeshToonMaterial[] = [];
   private readonly windowGlows: THREE.Sprite[] = [];
-  private readonly workshopFocus: THREE.Object3D;
 
   private readonly beam = new LighthouseBeam(36, 4.3);
   private readonly beacon = new THREE.Vector3();
   private readonly beamAxis = new THREE.Vector3(1, 0, 0);
   private readonly halo = WaterDecal.glow(9, 0.65);
-
-  private readonly socket: THREE.Object3D;
 
   /** Sailtru's boat alone, for the overlay that carries it across the cobalt entrance. */
   private readonly overlay = new THREE.Scene();
@@ -171,48 +164,24 @@ export class HarborDirector {
 
     // Sailtru's boat: the investigation and delivery journey.
     const sailboat = models.sailboat.clone(true);
-    const hull = new THREE.MeshPhongMaterial({
-      color: "#287ff5", emissive: "#053ba8", specular: "#81b7ff", shininess: 42
-    });
-    const lowerHull = new THREE.MeshPhongMaterial({
-      color: "#48bcff", emissive: "#1158ad", specular: "#b0e7ff", shininess: 32
-    });
-    const canopy = new THREE.MeshPhongMaterial({
-      color: "#133667", emissive: "#031432", specular: "#96d8ff", shininess: 55
-    });
     ToonKit.prepare(sailboat, {
       pick: (name) => {
-        if (name === "pal_cobalt") return hull;
+        if (name === "pal_cobalt") return this.hull;
         if (name === "pal_sail") return this.cloth.primary;
-        if (name === "pal_swell") return lowerHull;
-        if (name === "pal_glass") return canopy;
+        if (name === "pal_swell") return this.lowerHull;
+        if (name === "pal_slate") return ToonKit.toon(HarborTheme.MATERIALS.pal_stone);
       }
     });
-    this.boom = sailboat.getObjectByName("Boom");
-    this.mainsail = sailboat.getObjectByName("Mainsail");
+    this.boom = sailboat.getObjectByName("Boom")!;
+    this.ports = sailboat.getObjectByName("RigPorts")!;
     this.boatBob.add(sailboat);
-    this.boat.add(WaterDecal.shadow(6.8, 2.8, 0.5));
-    const foam = WaterDecal.foam(6.4, 2.6, 0.43);
-    this.boat.add(foam);
+    this.boat.add(WaterDecal.shadow(6.8, 2.8, .5), this.foam);
+    this.boat.add(this.wake.mesh);
     // The wake spreads astern from the transom, so it reads from behind the boat as well as from the side.
     this.boatWake = WaterDecal.wake(6.5, 3.4, 0);
     this.boatWake.position.x = -1.9;
     this.boat.add(this.boatWake, this.boatBob);
     this.root.add(this.boat);
-
-    // The built change, carried by the crane and then by the boat.
-    const crateSource = models.dock.getObjectByName("CraneCrate")!;
-    this.boatCrate = crateSource.clone(true);
-    this.boatCrate.position.set(0, 0, 0);
-    ToonKit.prepare(this.boatCrate, { pick: (name) => (name === "pal_cobalt" ? accent : undefined) });
-    this.socket = sailboat.getObjectByName("CrateSocket") ?? sailboat;
-    this.socket.add(this.boatCrate);
-    // Fixed berth target, independent of the boat's later sailing or entrance.
-    this.boat.updateMatrixWorld(true);
-    this.socket.getWorldPosition(this.deliverySocket);
-    this.boat.worldToLocal(this.deliverySocket);
-    this.deliverySocket.add(new THREE.Vector3(HarborLayout3D.BERTH.x, 0, HarborLayout3D.BERTH.z));
-    this.boatCrate.visible = false;
 
     // Evidence sources and the selected finding.
     HarborLayout3D.SOURCE_BUOYS.forEach((p, i) => {
@@ -240,29 +209,21 @@ export class HarborDirector {
 
     // The working dock.
     this.dock = models.dock.clone(true);
+    this.burst = new RefitBurst(this.dock);
     this.dock.position.set(HarborLayout3D.DOCK.x, 0, HarborLayout3D.DOCK.z);
-    this.hookMaterial = ink.clone();
     ToonKit.prepare(this.dock, {
       pick: (name, mesh) => {
         if (name === "pal_cobalt") return accent;
+        if (name === "pal_cream" && within(mesh, /^RefitHull/)) return ToonKit.toon("#c4d8eb");
         if (name === "pal_glass" && within(mesh, /^WorkshopWindow/)) {
           const m = new THREE.MeshToonMaterial({ color: this.glassColor.clone(), gradientMap: ToonKit.gradientMap() });
           this.windowMaterials.push(m);
           return m;
         }
-        if (name === "pal_ink" && within(mesh, /^CraneHook/)) return this.hookMaterial;
         return undefined;
       }
     });
-    this.root.add(this.dock);
-    this.slew = this.dock.getObjectByName("CraneSlew")!;
-    this.trolley = this.dock.getObjectByName("CraneTrolley")!;
-    this.hook = this.dock.getObjectByName("CraneHook")!;
-    this.crate = this.dock.getObjectByName("CraneCrate")!;
-    this.crateRest.copy(this.crate.position);
-    this.workshopFocus = this.dock.getObjectByName("WorkshopFocus") ?? this.dock;
-    this.cable = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1, 0.035), ToonKit.glow(HarborTheme.INK));
-    this.dock.add(this.cable);
+    this.root.add(this.dock, this.burst.group);
     for (const name of ["WorkshopWindow_0", "WorkshopWindow_1"]) {
       const node = this.dock.getObjectByName(name);
       if (!node) continue;
@@ -331,7 +292,7 @@ export class HarborDirector {
     place(part(props, "Rock_B"), spread(-26, REACH.opening), 0, 11.6, 0.7, 2.4);
     place(part(props, "Rock_A"), spread(-27), 0, -9.5, 1.0, 1.1);
     place(part(props, "Rock_B"), spread(14.5), 0, -14.2, 1.1);
-    place(part(props, "Rock_A"), spread(48, REACH.town), 0, -8.2, 0.9, 2.2);
+    place(part(props, "Rock_A"), spread(48, REACH.town), 0, -10.5, 0.9, 2.2);
     for (const [x, z, w, d] of [
       [point, -3.2, 6, 3.2],
       [spread(-27), -4.5, 3.4, 2.2],
@@ -364,10 +325,10 @@ export class HarborDirector {
       this.floaters.push(float);
       this.drifters.push({ holder, float, x, z, ...loop });
     };
-    // Sail the same two rivals through every shot.
+    // Two front runners and five more boats on the starting reach.
     HarborLayout3D.RIVALS.forEach((p, i) => {
       const node = part(boats, "SmallSloop");
-      ToonKit.prepare(node, boatMaterials);
+      ToonKit.prepare(node, { ...boatMaterials, outline: i < 2 });
       node.scale.setScalar(p.scale);
       const bob = new THREE.Group();
       bob.add(node);
@@ -430,7 +391,16 @@ export class HarborDirector {
     const t = frame.ambient;
     const { scene } = frame;
     const arrival = frame.arrival ?? 1;
-    const standBack = CameraRig3D.distanceScale(frame.freeWidth, height);
+    let standBack = CameraRig3D.distanceScale(frame.freeWidth, height);
+    if (poses === CameraRig3D.DESKTOP) {
+      // Keep the whole fleet and both work areas in the space beside the copy
+      // on narrower screens. Ease back into the normal lens between shots.
+      const fleet = smooth(1 - Math.abs(frame.s - 1));
+      const yard = smooth(1 - Math.abs(frame.s - 4));
+      const aspect = Math.max(.4, frame.freeWidth / height);
+      standBack += fleet * Math.max(0, .89 / aspect - standBack)
+        + yard * Math.max(0, .82 / aspect - standBack);
+    }
 
     // Camera: the step's pose and the viewport's framing (rising from the low arrival view during the
     // cobalt entrance, which needs no stand-back: it is framed on the boat), then a restrained pointer offset.
@@ -494,6 +464,8 @@ export class HarborDirector {
     // Read position and heading from the same curve on forward and reverse scroll.
     for (let i = 0; i < this.rivals.length; ++i) {
       const rival = this.rivals[i];
+      rival.holder.visible = frame.s <= HarborLayout3D.RIVALS[i].track.length - 1;
+      if (!rival.holder.visible) continue;
       const phase = t * .34 + rival.phase;
       const {x, z} = HarborLayout3D.rivalAt(i, frame.s, tmp);
       HarborLayout3D.rivalAt(i, frame.s + .035, tmp2);
@@ -535,11 +507,29 @@ export class HarborDirector {
     this.boatSwell = swell;
     this.boat.position.set(b.x, 0, b.z);
     this.boat.rotation.y = b.yaw;
-    this.boatBob.position.y = swell * 0.9 + Math.sin(t * 1.3) * 0.035;
-    this.boatBob.rotation.x = Math.sin(t * 0.9) * 0.035 - b.sailing * 0.07;
-    this.boatBob.rotation.z = Math.sin(t * 1.1 + 1) * 0.022;
-    (this.boatWake.material as THREE.MeshBasicMaterial).opacity = (.29 + b.sailing * .61) * (1 - scene.mainDown);
-    this.updateRig(scene.mainDown, scene.boomOut, t);
+    // The original rig grows with the hull. Reveal Sailtru's colours
+    // and portlights only as the boat is refitted.
+    const { refit } = scene;
+    const lengthScale = boatLengthScale(refit);
+    const heightScale = boatHeightScale(refit);
+    this.boat.scale.set(lengthScale, heightScale, heightScale);
+    this.burst.update(refit, b.x, b.z);
+    const paint = smooth((refit - .32) / .24);
+    this.hull.color.lerpColors(this.fleetHull.color, this.cobalt, paint);
+    this.lowerHull.color.lerpColors(this.fleetLowerHull.color, this.swell, paint);
+    this.hull.emissive.copy(this.hullLight).multiplyScalar(paint);
+    this.lowerHull.emissive.copy(this.lowerLight).multiplyScalar(paint);
+    this.ports.visible = paint > .5;
+    this.ports.scale.z = .88 + .12 * smooth(2 * paint - 1);
+    this.cloth.update(t, paint);
+    this.boom.rotation.y = -.225 + .018 * Math.sin(t * .85);
+    const speed = b.sailing;
+    this.boatBob.position.y = (swell * .9 + Math.sin(t * 1.3) * .035) / heightScale;
+    this.boatBob.rotation.x = Math.sin(t * .9) * .035 - speed * .09;
+    const knock = Math.sin(refit * Math.PI * 6) * Math.sin(refit * Math.PI);
+    this.boatBob.rotation.z = Math.sin(t * 1.1 + 1) * .022 + speed * .025 + .052 * knock;
+    (this.boatWake.material as THREE.MeshBasicMaterial).opacity = .29 + speed * .61;
+    this.wake.update(t, refit * speed, b, lengthScale, heightScale);
 
     // Harbour neighbours drift their loops on the ambient clock alone, so scrolling never moves them.
     for (const n of this.drifters) {
@@ -581,10 +571,8 @@ export class HarborDirector {
     this.nextRoute.update(t, scene.nextRoute, 0.85);
     this.nextBuoy.group.scale.setScalar(Math.max(0.001, scene.nextRoute));
 
-    this.updateCrane(scene.crane, scene.hook);
-
     // Workshop windows warm up while we build.
-    const lit = Math.max(scene.workshop, 0.72 * scene.crane);
+    const lit = scene.workshop;
     for (const m of this.windowMaterials) m.color.copy(this.glassColor).lerp(this.warmColor, lit);
     for (const g of this.windowGlows) g.material.opacity = lit * 0.75;
 
@@ -654,71 +642,6 @@ export class HarborDirector {
     }
   }
 
-  /**
-   * Lower the mainsail onto the boom (it folds down to its foot, 0.07 m above the
-   * boom's pivot) and swing the boom out over the water, away from the quay.
-   */
-  private updateRig(down: number, out: number, time: number) {
-    const raised = 1 - smooth(down);
-    this.cloth.update(time, raised);
-    const k = 0.05 + 0.95 * raised;
-    const foot = 1.52;
-    const pivot = 1.45;
-    const node = this.mainsail;
-    if (node) {
-      node.scale.y = k;
-      // Sail vertices are in boat space under a node offset of -pivot: keep the foot fixed while scaling.
-      node.position.y = foot - pivot - foot * k;
-    }
-    const trim = -.225 + .018 * Math.sin(time * .85);
-    if (this.boom) this.boom.rotation.y = trim * raised + smooth(out) * 1.15;
-  }
-
-  private updateCrane(value: number, release: number) {
-    const { lift, slew, lower } = CraneMotion3D.phases(value);
-    const pivot = this.slew.position;
-    // Boat socket in dock space (the boat is at its berth while the crane works).
-    tmp.copy(this.deliverySocket);
-    this.dock.updateWorldMatrix(true, false);
-    this.dock.worldToLocal(tmp);
-    const restAngle = Math.atan2(-(this.crateRest.z - pivot.z), this.crateRest.x - pivot.x);
-    const restR = Math.hypot(this.crateRest.x - pivot.x, this.crateRest.z - pivot.z);
-    const boatAngle = Math.atan2(-(tmp.z - pivot.z), tmp.x - pivot.x);
-    const boatR = Math.hypot(tmp.x - pivot.x, tmp.z - pivot.z);
-    const angle = lerpAngle(restAngle, boatAngle, slew);
-    const r = THREE.MathUtils.clamp(restR + (boatR - restR) * slew, .4, 6.0);
-    this.slew.rotation.y = angle;
-    this.trolley.position.x = r;
-
-    const sling = 1.26;
-    const groundY = this.crateRest.y + sling;
-    const highY = pivot.y - 2.6;
-    const deckY = tmp.y + sling;
-    const landed = value >= 0.999;
-    // Once the crate is aboard, the empty hook rises clear of the mast and sails.
-    const up = release * release * (3 - 2 * release);
-    const y = landed ? deckY + (highY - deckY) * up : lower > 0 ? highY + (deckY - highY) * lower : groundY + (highY - groundY) * lift;
-    const hx = pivot.x + Math.cos(angle) * r;
-    const hz = pivot.z - Math.sin(angle) * r;
-    this.hook.position.set(hx, y, hz);
-    this.crate.position.set(hx, y - sling, hz);
-
-    this.crate.visible = !landed;
-    this.boatCrate.visible = landed;
-
-    // The cable starts at the actual trolley, including its authored height.
-    this.trolley.updateWorldMatrix(true,false);
-    this.trolley.getWorldPosition(tmp2);
-    this.dock.worldToLocal(tmp2);
-    const top = tmp2.y;
-    const bottom = y + 0.3;
-    this.cable.position.set(tmp2.x, (top + bottom) / 2, tmp2.z);
-    this.cable.scale.y = Math.max(0.01, top - bottom);
-
-    const active = value > 0.001 && value < 0.999;
-    this.hookMaterial.color.set(active ? HarborTheme.ACCENT : HarborTheme.INK);
-  }
-
   /** World position of a named overlay anchor. */
   anchorWorld(anchor: HarborAnchor, out: THREE.Vector3): THREE.Vector3 | null {
     switch (anchor) {
@@ -743,15 +666,9 @@ export class HarborDirector {
         this.route.pointAt(0.42, out);
         out.y += 0.1;
         return out;
-      case "crate":
-        (this.crate.visible ? this.crate : this.boatCrate).getWorldPosition(out);
-        out.y += 0.7;
-        return out;
-      case "workshop":
-        return this.workshopFocus.getWorldPosition(out);
       case "boat":
-        this.boat.getWorldPosition(out);
-        out.y += 6.5;
+        this.boatBob.getWorldPosition(out);
+        out.y += this.boat.scale.y * 6.42;
         return out;
       case "landfall":
         return out.set(HarborLayout3D.LANDFALL.x, 1.2, HarborLayout3D.LANDFALL.z);

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { WHATSAPP_URL } from "@/components/ui/whatsapp-cta";
+import { WHATSAPP_URL } from "@/lib/business";
 import { EASE_SILK } from "@/components/ui/motion-primitives";
 import "./floating-contact-stack.css";
 
@@ -70,7 +70,7 @@ export function FloatingContactStack() {
 
   return (
     <ul className="floating-contact" aria-label={t("groupLabel")}>
-      {items.map((item, idx) => (
+      {items.filter(item => item.href).map((item, idx) => (
         <motion.li
           key={item.id}
           initial={{ opacity: 0, y: 12, scale: 0.9 }}

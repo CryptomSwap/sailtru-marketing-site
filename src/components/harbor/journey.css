@@ -12,7 +12,7 @@
 .hs-vignette--build[data-delivered] .hs-lifting,
 .hs-vignette--build.is-3d:not([data-delivered]) .hs-published { display: none; }
 
-/* Keep the status beside the crane and the stem over the crate. */
+/* Offset the refit status to keep the mast clear. */
 .hs-vignette--build .hs-ctx--still {
   --offset: min(82%, 34vw);
   --stem-x: var(--offset);

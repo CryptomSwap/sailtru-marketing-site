@@ -5,12 +5,12 @@ Run with:
   (or: blender --background --python scripts/build-harbor-assets-blender.py)
 
 Exports to public/models/harbor/:
-  sailboat.glb    rounded two-tone hull, articulated boom, cambered sails and CrateSocket
+  sailboat.glb    daysailer with fitted deck, cambered sails and inset portlights
   boats.glb       supporting sloops, fishing vessel and dinghy
   buoy.glb        an evidence buoy (Band material is recoloured in code for the selected finding)
   lighthouse.glb  tower, lantern gallery, breakwater and LighthouseLamp anchor
   dock.glb        quay, jetty, workshop (WorkshopWindow_* nodes), crane (CraneSlew / CraneTrolley /
-                  CraneHook / CraneCrate nodes), Berth and CrateRest empties
+                  CraneHook), Berth and RefitFX
   terrain.glb     Headland, TownHill, FarRidge, Reef, Islet_* (trees and houses baked in)
   props.glb       Rock_A through Rock_C (daylight props remain in the proof)
 
@@ -473,8 +473,7 @@ def sloop(root, prefix=""):
     palette = ["swell","cobalt","alloy","ink","slate"] if hero else ["slate","paper","alloy","ink","stone"]
     finish(f"{prefix}Hull", bm, palette, root, smooth=True)
 
-    # A continuous smoked-glass windscreen with a slim silver lip. Leave
-    # the open cockpit aft of x=-.8 clear for the crane's delivery.
+    # A continuous smoked-glass windscreen with a slim silver lip.
     bm = bmesh.new()
     def oval(x, y, length, width, z, rake=0):
         steps = 40 if hero else 24
@@ -504,9 +503,21 @@ def sloop(root, prefix=""):
 
     mast_x = .04
     bm = bmesh.new()
-    bm_cyl(bm, (mast_x,0,1.02),.043,.014,4.94,16,0)
+    bm_cyl(bm, (mast_x,0,.61),.043,.014,5.35,16,0)
     bm_beam(bm,(1.98,-.07,1.48),(2.31,0,1.11),.014,0)
-    # Companionway and inset skylight. The cockpit stays clear for the crate.
+    if hero:
+        finish("StandingRig", bm, "alloy", root)
+        bm = bmesh.new()
+        # Three recessed portlights on each side, following the sheer.
+        for side in (-1, 1):
+            for angle in (1.30, 1.50, 1.70):
+                x, y, h, _ = station(angle, -2.29, 2.43, 1.035)
+                for radius, depth, mat in ((.089, .039, 0), (.064, .05, 1)):
+                    bm_cyl(bm, (x, side*(y + depth) - .065, h-.244),
+                           radius, radius, .13, 16, mat, "Y")
+        finish("RigPorts", bm, ["ice","ink"], root)
+        bm = bmesh.new()
+    # Companionway and inset skylight. The cockpit stays clear.
     bm_box(bm,(-.717,0,.859),(.109,.47,.371),1,.025)
     bm_box(bm,(-.778,0,.91),(.018,.35,.133),3 if hero else 0)
     bm_box(bm,(-.318,0,1.161),(.405,.535,.043),1,.019)
@@ -551,7 +562,7 @@ def sloop(root, prefix=""):
     if not hero:
         empty("SmallMasthead", (mast_x, 0, 5.96), root)
 
-    # The boom's foot is fixed at 1.52 when the mainsail reefs at the berth.
+    # The original boom and sails stay on the boat throughout the refit.
     gooseneck = (mast_x, 0, 1.45)
     boom = empty(f"{prefix}Boom", gooseneck, root)
     on_boom = tuple(-c for c in gooseneck)
@@ -590,7 +601,8 @@ def sloop(root, prefix=""):
         return (x, y, z)
 
     rows, cols = (36,30) if hero else (16,10)
-    for name, fn, holder, offset in (("Mainsail",main,boom,on_boom),("Jib",jib,root,None)):
+    sails = [("Mainsail",main,boom,on_boom),("Jib",jib,root,None)]
+    for name, fn, holder, offset in sails:
         bm = bmesh.new()
         grid = bm_grid_surface(bm,fn,rows,cols)
         # Preserve cloth coordinates through triangulation and Draco. The
@@ -610,7 +622,6 @@ def build_sailboat():
     reset_scene()
     root = empty("Sailboat")
     mast_x = sloop(root)
-    empty("CrateSocket", (-1.3, 0, 0.64), root)
     empty("BoatTop", (mast_x, 0, 6.1), root)
     export(root, "sailboat.glb")
     preview("sailboat.png", (0, 0, 2.6), 16, 0.2, -0.5)
@@ -860,6 +871,94 @@ def build_lighthouse():
 # ------------------------------------------------------------------ #
 
 
+def build_boatyard(root):
+    """A second boat on stocks behind the jetty and a workbench on the quay."""
+    # Timbers, inclined shores and a keel bed, kept clear of the arriving sloop.
+    slip = empty("RepairSlip", (-5.5, 3.65, .9), root)
+    bm = bmesh.new()
+    for i in range(23):
+        bm_box(bm, (-3.4 + i*.31, 0, -.11), (.297, 3.52, .22), i%2)
+    for x in (-3.22, -.9, 1.2, 3.2):
+        for side in (-1,1):
+            bm_cyl(bm, (x, 1.53*side, -1.95), .145, .145, 2.17, 10, 1)
+    for x in (-1.35,1.12):
+        bm_box(bm, (x,0,.14), (.23,2.22,.26), 2)
+        for side in (-1,1):
+            bm_beam(bm, (x,side,.24), (x,side*.56,1.05), .135, 2)
+            bm_beam(bm, (x,side*.22,.25), (x,side*.69,.86), .097, 1)
+    bm_box(bm, (0,0,.38), (3.55,.21,.28), 1)
+    finish("SlipTimbers", bm, ["wood","woodDark","teak"], slip)
+    hull_loft("RefitHull", [
+        (-2.51,.53,1.5,1),(-1.45,.82,1.45,.68),(0,.96,1.48,.5),
+        (1.22,.75,1.63,.72),(2.4,.17,1.94,1.38),(2.68,.025,2.05,1.92)
+    ], "cream", slip, deck_key="teak")
+    bm = bmesh.new()
+    bm_box(bm, (.13,0,1.67), (1.82,1.1,.4), 0, .06)
+    bm_box(bm, (.1,0,1.92), (1.94,1.22,.1), 1, .03)
+    for side in (-1,1):
+        for x in (-.38,.18,.74):
+            bm_box(bm, (x,.56*side,1.71), (.38,.04,.19), 2)
+        for a,b in zip([(-2.5,.53,1.5),(-1.45,.82,1.45),(0,.96,1.48),(1.22,.75,1.63),(2.4,.17,1.94)],
+                       [(-1.45,.82,1.45),(0,.96,1.48),(1.22,.75,1.63),(2.4,.17,1.94),(2.68,.025,2.05)]):
+            bm_beam(bm,(a[0],side*a[1],a[2]),(b[0],side*b[1],b[2]),.064,1)
+    # A bare mast, stays, and the ladder up to the deck.
+    bm_cyl(bm,(.3,0,1.94),.054,.028,3.45,10,1)
+    bm_beam(bm,(-2.4,0,1.51),(.3,0,5.23),.024,1)
+    bm_beam(bm,(2.61,0,1.97),(.3,0,5.23),.024,1)
+    bm_beam(bm,(-1.8,0,2.28),(.3,0,2.35),.072,1)
+    for x in (-1.94,-1.46):
+        bm_beam(bm,(x,-1.45,.02),(x,-.66,1.74),.07,1)
+    for i in range(6):
+        bm_box(bm,(-1.7,-1.38+i*.126,.18+i*.27),(.49,.08,.066),1)
+    finish("SlipRig", bm, ["paper","alloy","slate"], slip)
+
+    # Loft bench, bolts of sailcloth and spools.
+    bm = bmesh.new()
+    for x in (6.57,8.47):
+        for y in (2.7,3.13):
+            bm_box(bm,(x,y,1.48),(.09,.09,.96),0)
+    bm_box(bm,(7.52,2.91,1.99),(2.2,.64,.1),0)
+    for i in range(3):
+        bm_cyl(bm,(7.58,2.78+.22*(i%2),2.15+.19*(i//2)),.11,.11,1.04,12,1+i%2,"X")
+    for i in range(3):
+        bm_cyl(bm,(8.9+i*.255,3.03,1),.116,.116,1.1+i*.27,12,1+i%2)
+    finish("SailLoft",bm,["teak","ice","paper"],root)
+
+
+def build_refit_fx(root):
+    """Animated at the berth. Tool origins are the hammer grip and spanner jaw."""
+    fx = empty("RefitFX", parent=root)
+    bm = bmesh.new()
+    # Oak grip, iron collar and a polished face on the inside of the swing.
+    bm_cyl(bm,(0,0,-.15),.081,.058,1.25,12,0)
+    bm_cyl(bm,(0,0,-.17),.098,.09,.40,12,1)
+    for z in (-.14,.19,.82):
+        bm_cyl(bm,(0,0,z),.096,.096,.05,12,2)
+    bm_box(bm,(.018,0,1.065),(.43,.29,.315),3,.035)
+    bm_cyl(bm,(.19,0,1.065),.108,.13,.15,12,1,"X")
+    bm_cyl(bm,(.32,0,1.065),.172,.159,.102,12,3,"X")
+    bm_prism(bm,[(-.18,.99),(-.43,1.035),(-.57,.99),(-.46,1.12),
+                 (-.29,1.213),(-.18,1.216)],-.094,.094,3)
+    bm_cyl(bm,(0,-.16,1.065),.054,.054,.32,12,1,"Y")
+    finish("YardHammer",bm,["teak","slate","brass","alloy"],fx)
+
+    # Turn the spanner around its open end. The handle has a recessed channel.
+    bm = bmesh.new()
+    bm_box(bm,(0,0,.76),(.178,.105,1.17),0,.032)
+    bm_box(bm,(0,0,.755),(.092,.111,.84),1,.021)
+    bm_cyl(bm,(0,-.07,1.365),.16,.16,.14,16,0,"Y")
+    bm_cyl(bm,(0,-.076,1.365),.087,.087,.152,8,1,"Y")
+    bm_prism(bm,[(-.1,.31),(-.26,.18),(-.30,.015),(-.255,-.126),
+                 (-.179,-.19),(-.15,.046),(0,.128),(.15,.046),
+                 (.179,-.19),(.255,-.126),(.30,.015),(.26,.18),(.1,.31)],
+             -.086,.086,0)
+    finish("YardSpanner",bm,["alloy","slate"],fx)
+    # One small billow, reused on both sides and lit by the harbor lights.
+    metaball_cloud("YardMist", [
+        (-.68,.0,-.05,.64),(-.16,.08,.14,.94),(.43,.0,.04,.66),
+        (.75,-.07,-.04,.44),(.1,-.27,-.1,.68)],fx,resolution=.087)
+
+
 def build_dock():
     reset_scene()
     rng = random.Random(9)
@@ -1021,7 +1120,7 @@ def build_dock():
     bm_ico(bm, (3.2, 2.6, quay_top + 2.86), 0.15, 1, mat_index=0)
     finish("QuayLamp", bm, "glow", root, smooth=True)
 
-    # Crane: lattice tower on the quay corner, a slewing jib, trolley, hook and the built change.
+    # Crane: lattice tower on the quay corner, a slewing jib, trolley, hook and a clear berth.
     cx, cy = 1.3, 3.3
     tower_h = 7.4
     s = 0.42
@@ -1103,31 +1202,19 @@ def build_dock():
     bm_cyl(bm, (0, 0, -0.12), 0.07, 0.07, 0.06, 8, 0)
     finish("CraneTrolleyBody", bm, "ink", trolley)
 
-    hook = empty("CraneHook", (5.0, 0, quay_top + 3.0), root)
+    hook = empty("CraneHook", (4.0, 0, -2.6), slew)
     bm = bmesh.new()
     bm_box(bm, (0, 0, 0.15), (0.24, 0.14, 0.3), 0, 0.03)
     bm_beam(bm, (0, 0, 0), (0, 0, -0.18), 0.04, 1)
     bm_beam(bm, (0, 0, -0.18), (0.1, 0, -0.26), 0.04, 1)
-    for corner in ((-0.4, -0.4), (0.4, -0.4), (0.4, 0.4), (-0.4, 0.4)):
-        bm_beam(bm, (0, 0, -0.2), (corner[0], corner[1], -0.62), 0.015, 0)
+    bm_cyl(bm,(0,0,.28),.017,.017,2.42,8,0)
     finish("CraneHookBlock", bm, ["ink", "beak"], hook)
-    crate = empty("CraneCrate", (5.2, 2.7, quay_top), root)
-    bm = bmesh.new()
-    bm_box(bm, (0, 0, 0.32), (0.86, 0.86, 0.64), 0, 0.03)
-    # the built change: a cobalt panel on every visible face
-    bm_box(bm, (0, -0.44, 0.38), (0.6, 0.03, 0.26), 1)
-    bm_box(bm, (0.44, 0, 0.38), (0.03, 0.6, 0.26), 1)
-    bm_box(bm, (0, 0, 0.655), (0.6, 0.6, 0.02), 1)
-    for k in (-0.31, 0.31):
-        bm_box(bm, (k, 0, 0.32), (0.06, 0.9, 0.66), 2)
-    for side in (-1,1):
-        bm_box(bm,(0,side*.462,.38),(.38,.026,.049),3)
-        for x in (-.406,.406):
-            bm_box(bm,(x,side*.42,.323),(.061,.046,.663),2)
-    finish("CraneCrateBody", bm, ["cream", "cobalt", "ink","ice"], crate)
 
-    empty("Berth", (-1.6, -0.75, 0), root)
-    empty("CrateRest", (5.2, 2.7, quay_top), root)
+    # Park the empty hook above the quay, away from the berth.
+    slew.rotation_euler.z = -.30
+    build_boatyard(root)
+    build_refit_fx(root)
+    empty("Berth", (-1.6,-2.65,0),root)
     export(root, "dock.glb")
     preview("dock.png", (4, 2, 2.6), 30, 0.3, -0.25)
 

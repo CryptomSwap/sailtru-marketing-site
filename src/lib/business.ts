@@ -4,9 +4,8 @@ export const SITE_URL = "https://sailtru.com";
 export const BUSINESS_NAME = "Sailtru";
 export const LEGAL_NAME = BUSINESS_NAME;
 export const EMAIL = "team@sailtru.com";
-export const PHONE_E164 = "+972547634464";
-export const PHONE_DISPLAY = "+972 54-763-4464";
-export const WHATSAPP_URL = "https://wa.me/972547634464";
+// Leave blank until the business WhatsApp destination is confirmed.
+export const WHATSAPP_URL = "";
 export const CALENDLY_URL = "https://calendly.com/sailtrue";
 export const TELEGRAM_URL = "https://t.me/Tom_Iram";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/sailtru/";

@@ -879,9 +879,9 @@
 }
 
 /* ==========================================================================
-   Founder introduction and link to client work
+   Client results
    ========================================================================== */
-.hb-sec.hb-team {
+.hb-sec.hb-results {
   padding-block: clamp(76px, 9.5vw, 132px);
   background:
     radial-gradient(ellipse 52% 65% at 86% 18%, rgba(56, 108, 255, 0.24), transparent 64%),
@@ -889,57 +889,6 @@
   color: #fffdf8;
   border-top: 1.5px solid var(--ink);
   border-bottom: 1.5px solid var(--ink);
-}
-
-.hb-team__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 24px;
-  margin-bottom: clamp(36px, 5vw, 56px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hb-team__top .hb-eyebrow {
-  margin: 0;
-  color: #8fb4ff;
-}
-
-.hb-team__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-color: rgba(255, 255, 255, 0.36);
-  transition: text-decoration-color 0.18s ease, color 0.18s ease;
-}
-
-.hb-team__link:hover {
-  color: #7ee7ff;
-  text-decoration-color: #7ee7ff;
-}
-
-.hb-team__figure {
-  display: grid;
-  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr);
-  gap: 32px 68px;
-  margin: 0;
-  align-items: center;
-}
-
-.hb-team .hb-title, .hb-team .hb-lede {
-  color: inherit;
-  margin: 0;
-}
-
-.hb-team .hb-lede {
-  margin-bottom: 1.25rem;
-  max-width: 51ch;
 }
 
 .hb-faq {
@@ -1283,13 +1232,6 @@
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .hb-team__figure {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-
 
   .hb-faq__grid {
     grid-template-columns: 1fr;
