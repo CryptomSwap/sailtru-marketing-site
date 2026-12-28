@@ -1,3 +1,4 @@
+import { DemoPicker } from "./demo-controls";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { BrandMark } from "@/components/sections/home-v2/workspace-icons";
@@ -72,11 +73,10 @@ function FollowUp() {
     <div className="sd-task">
       <strong><BrandMark name="hubspot" size={22} />{t("task")}</strong>
       <h4>{t("todo")}</h4>
-      <label>{t("owner")}
-        <select value={assigned} onChange={e => setAssigned(e.target.value)} disabled={sent}>
-          <option>Mia Chen</option><option>Alex Ross</option>
-        </select>
-      </label>
+      <div className="sd-owner">{t("owner")}
+        <DemoPicker label={t("owner")} value={assigned} onChange={setAssigned} disabled={sent}
+          options={["Mia Chen", "Alex Ross"].map(name => ({ value: name, label: name }))} />
+      </div>
       <p>{t("due")} <b>{t("friday")}</b></p>
       {sent && <output>✓ {t("assigned", { name: assigned })}</output>}
       <button type="button" onClick={() => setSent(!sent)}>{t(sent ? "reset" : "sync")}</button>

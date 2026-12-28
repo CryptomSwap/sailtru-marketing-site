@@ -17,31 +17,12 @@ import { RevealHeading } from "@/components/ui/reveal-heading";
 
 export { SampleReportSection } from "./sailtru-demo";
 
-export function TeamSection() {
-  const t = useTranslations("harbor.team");
+export function ResultsSection() {
+  const t = useTranslations("workPage");
   return (
-    <section id="work" className="hb-sec hb-team" aria-labelledby="hb-team-title">
+    <section id="work" className="hb-sec hb-results" aria-label={t("resultLabel")}>
       <div className="hb-shell">
         <ClientResults revealTitle />
-        <Reveal className="hb-team__top" y={14} duration={0.65}>
-          <p className="hb-eyebrow">
-            {t("eyebrow")}
-          </p>
-          <Link href="/about" className="hb-team__link" data-conversion="work">
-            {t("link")} <span aria-hidden="true">↗</span>
-          </Link>
-        </Reveal>
-        <div className="hb-team__figure">
-          <div>
-            <RevealHeading id="hb-team-title" className="hb-title" text={t("title")} />
-          </div>
-          <Reveal delay={0.08} y={18} duration={0.7}>
-            <p className="hb-lede">{t("body")}</p>
-            <a href={CALENDLY_URL} className="hb-team__link" data-conversion="calendly" target="_blank" rel="noopener noreferrer">
-              {t("cta")} <span aria-hidden="true">↗</span>
-            </a>
-          </Reveal>
-        </div>
       </div>
     </section>
   );
@@ -147,10 +128,14 @@ export function ClosingSection() {
             <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-conversion="calendly">
               {t("calendly")} ↗
             </a>
-            <span className="hb-close__sep" aria-hidden="true">·</span>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp">
-              {t("whatsapp")} ↗
-            </a>
+            {WHATSAPP_URL && (
+              <>
+                <span className="hb-close__sep" aria-hidden="true">·</span>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp">
+                  {t("whatsapp")} ↗
+                </a>
+              </>
+            )}
           </div>
         </Reveal>
       </div>
@@ -171,8 +156,6 @@ export function HarborFooter() {
         </p>
         <p className="hb-footer__nap">
           <a href={`mailto:${CONTACT_EMAIL}`} data-conversion="email">{CONTACT_EMAIL}</a>
-          <span aria-hidden="true"> · </span>
-          <a href="tel:+972547634464" data-conversion="call" dir="ltr">+972 54-763-4464</a>
         </p>
         <nav aria-label={nav("navLabel")}>
           <ul>

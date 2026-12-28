@@ -2,12 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { Reveal } from "@/components/ui/motion-primitives";
-
-const WHATSAPP_URL = "https://wa.me/972547634464";
-const CONTACT_EMAIL = "team@sailtru.com";
+import { CALENDLY_URL, EMAIL as CONTACT_EMAIL } from "@/lib/business";
 
 export function ServicesContactSection() {
   const t = useTranslations("servicesPage.contact");
+  const closing = useTranslations("harbor.closing");
 
   return (
     <section id="services-contact" className="sp-section sp-close">
@@ -21,13 +20,13 @@ export function ServicesContactSection() {
               {t("emailCta")}
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="sp-link"
-              data-conversion="whatsapp"
+              data-conversion="calendly"
             >
-              {t("whatsappCta")}
+              {closing("calendly")}
             </a>
           </div>
           <p className="sp-close__note">{t("note")}</p>

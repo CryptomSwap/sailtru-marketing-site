@@ -13,8 +13,6 @@ export type HarborAnchor =
   | "source2"
   | "marker"
   | "route"
-  | "crate"
-  | "workshop"
   | "boat"
   /** Where Sailtru's boat is sailing on the cobalt entrance, just beyond the opening stop (the cobalt opens around it). */
   | "landfall"
@@ -35,7 +33,7 @@ export type HarborFrame = {
   dive?: number;
   /** Eased story position (camera, boat). */
   s: number;
-  /** Linear story position (route drawing, crane). */
+  /** Linear story position (route drawing, refit). */
   u: number;
   scene: SceneState;
   /** Ambient clock in seconds; it only advances while ambient motion is allowed. */

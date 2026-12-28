@@ -14,10 +14,10 @@ import {
   MainLayer,
   MidLayer,
   SkyLayer,
-  DOCK_SHIFT,
   boatTransform,
   fleetTransform,
-  cranePose,
+  finishTransform,
+  refitTransform,
   type LayerName
 } from "./harbor-world";
 import {
@@ -27,6 +27,7 @@ import {
   SOURCE_BUOYS,
   CHAPTERS,
   chapterFor,
+  boatHeightScale,
   STEP_IDS,
   STEP_LENGTH,
   StoryCues,
@@ -50,6 +51,7 @@ import { PlatformNetwork } from "./platform-network";
 // Keep the water entry at its original speed. The rest of the scroll
 // builds the network while the camera stays submerged.
 const NETWORK_TRAVEL = 1.75;
+const MOBILE_FINISH = .34;
 function updateDive(network: HTMLDivElement | null, progress: number) {
   if (!network) return progress;
   const depth = progress * NETWORK_TRAVEL;
@@ -90,9 +92,9 @@ const OVERLAYS: OverlaySpec[] = [
     show: (_, scene) => scene.sources, stills: [2], stem: 22
   })),
   { key: "route", anchor: "marker", show: b => b.step === 3 ? 1 : 0 },
-  { key: "lifting", anchor: "crate", show: b => b.step === 4 && b.sub === 0 ? 1 : 0 },
-  { key: "published", anchor: "crate", accent: true, show: b => b.step === 4 && b.sub > 0 ? 1 : 0, stills: [4] },
-  { key: "ready", anchor: "workshop", accent: true, show: b => b.step === 5 ? 1 : 0 },
+  { key: "lifting", anchor: "boat", show: (b, scene) => b.step === 4 && scene.refit < 1 ? 1 : 0 },
+  { key: "published", anchor: "boat", accent: true, show: (b, scene) => b.step === 4 && scene.refit === 1 ? 1 : 0, stills: [4] },
+  { key: "ready", anchor: "boat", accent: true, show: b => b.step === 5 ? 1 : 0 },
 ];
 
 /** The same anchors in the illustrated (SVG) harbor's main-layer world units. */
@@ -105,8 +107,6 @@ const SVG_ANCHORS: Record<HarborAnchor, { x: number; y: number }> = {
   source2: { x: SOURCE_BUOYS[2].x, y: SOURCE_BUOYS[2].y - 96 },
   marker: { x: SvgReach.x(2060, SvgReach.EVIDENCE), y: 640 },
   route: { x: SvgReach.x(2700, SvgReach.REPORT) + (SvgReach.shift(SvgReach.SHIPYARD) - SvgReach.shift(SvgReach.REPORT)) * 0.55, y: 822 },
-  crate: { x: SvgReach.x(3022, SvgReach.SHIPYARD), y: 700 },
-  workshop: { x: SvgReach.x(3594, SvgReach.SHIPYARD), y: 676 },
   boat: { x: SvgReach.x(1100, SvgReach.FIND), y: 414 },
   landfall: { x: 640, y: 720 },
   rival0: { x: SvgReach.x(1735, SvgReach.FIND), y: 480 },
@@ -179,7 +179,9 @@ const Vignette = memo(function Vignette({ step, live, texts }: { step: number; l
       </svg>
       {live}
       {overlays.map((o) => {
-        const a = SVG_ANCHORS[o.anchor];
+        const a = step === 4 && o.anchor === "boat"
+          ? { x: scene.boat.x, y: scene.boat.y - 330 * boatHeightScale(scene.refit) }
+          : SVG_ANCHORS[o.anchor];
         const p = projectMain(cam, focus, a.x, a.y);
         return (
           <span
@@ -435,7 +437,9 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const nodes = {
       bob: q<SVGGElement>('[data-hw="boat-bob"]'),
       boat: q<SVGGElement>('[data-hw="boat"]'),
-      boatCrate: q<SVGGElement>('[data-hw="boat-crate"]'),
+      refit: q<SVGGElement>('[data-hw="refit"]'),
+      trim: q<SVGGElement>('[data-hw="trim"]'),
+      finish: q<SVGGElement>('[data-hw="finish"]'),
       routeMask: q<SVGPathElement>('[data-hw="route-mask"]'),
       routeEnd: q<SVGGElement>('[data-hw="route-end"]'),
       nextRoute: q<SVGPathElement>('[data-hw="next-route"]'),
@@ -443,10 +447,6 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       pings: q<SVGGElement>('[data-hw="source-pings"]'),
       marker: q<SVGGElement>('[data-hw="marker-ring"]'),
       fleet: q<SVGGElement>('[data-hw="fleet"]'),
-      craneLoad: q<SVGGElement>('[data-hw="crane-load"]'),
-      trolley: q<SVGRectElement>('[data-hw="crane-trolley"]'),
-      cable: q<SVGLineElement>('[data-hw="crane-cable"]'),
-      crate: q<SVGGElement>('[data-hw="crane-crate"]'),
       glow: q<SVGRectElement>('[data-hw="workshop-glow"]'),
       waves: q<SVGGElement>(".hw-waves")
     };
@@ -708,22 +708,15 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       nodes.pings?.setAttribute("opacity", scene.sources.toFixed(3));
       nodes.marker?.setAttribute("opacity", scene.marker.toFixed(3));
       nodes.fleet?.setAttribute("transform", fleetTransform(scene));
+      nodes.fleet?.setAttribute("opacity", String(1 - scene.buoyReveal));
       nodes.glow?.setAttribute("opacity", scene.workshop.toFixed(3));
-      const landed = scene.crane >= 0.999;
-      nodes.boatCrate?.setAttribute("opacity", landed ? "1" : "0");
-      nodes.craneLoad?.setAttribute("opacity", landed ? "0" : "1");
-      const crane = cranePose(scene.crane);
-      nodes.trolley?.setAttribute("x", (crane.x + 7).toFixed(1));
-      if (nodes.cable) {
-        nodes.cable.setAttribute("x1", (crane.x + 22).toFixed(1));
-        nodes.cable.setAttribute("x2", (crane.x + 22).toFixed(1));
-        nodes.cable.setAttribute("y2", (crane.y - 10).toFixed(1));
-      }
-      nodes.crate?.setAttribute("transform", `translate(${crane.x.toFixed(1)} ${crane.y.toFixed(1)})`);
+      nodes.refit?.setAttribute("transform", refitTransform(scene));
+      nodes.trim?.setAttribute("opacity", String(scene.refit));
+      nodes.finish?.setAttribute("transform", finishTransform(scene));
+      nodes.finish?.setAttribute("opacity", String(scene.nextRoute));
 
       drawOverlays(scene, (a) => {
-        if (a === "crate") return projectMain(cam, focus, crane.x + DOCK_SHIFT + 22, crane.y - 26);
-        if (a === "boat") return projectMain(cam, focus, scene.boat.x, scene.boat.y - 330);
+        if (a === "boat") return projectMain(cam, focus, scene.boat.x, scene.boat.y - 330 * boatHeightScale(scene.refit));
         return projectMain(cam, focus, SVG_ANCHORS[a].x, SVG_ANCHORS[a].y);
       });
       return uDisp === uTarget && Math.abs(pointer.x - pointerTarget.x) < 0.002 && Math.abs(pointer.y - pointerTarget.y) < 0.002;
@@ -899,13 +892,16 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       kick();
     }
 
-    /** Scroll to a step's centre, so every jump lands on the same settled state. */
+    /** Land on a settled shot. At the yard the refit must be complete. */
     jumpRef.current = (index: number, smooth: boolean) => {
       if (!cinematic) return false;
       const el = markRefs.current[index];
       if (!el) return false;
       const r = el.getBoundingClientRect();
-      const top = index === 0 ? anchors[0] : r.top + window.scrollY + (r.height - window.innerHeight) / 2;
+      const center = index === 0 ? anchors[0] : r.top + window.scrollY + (r.height - window.innerHeight) / 2;
+      const top = STEP_IDS[index] === "build"
+        ? center + (StoryCues.REFIT_END - index) * (anchors[index + 1] - anchors[index])
+        : center;
       // Lenis when it runs (a timed, eased jump), native otherwise; instant when motion is reduced.
       SmoothScroll.scrollTo(top, { smooth: smooth && !reduceQuery.matches });
       return true;
@@ -1115,9 +1111,10 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
           const run = nearest.parentElement!.getBoundingClientRect();
           const height = nearest.clientHeight;
           const travel = run.height - height;
-          if (travel > 1) {
-            u = 6 + clamp(1 - run.top / (viewport * .72));
-            dive = clamp(-run.top / travel);
+          const finish = MOBILE_FINISH * height;
+          if (travel > finish) {
+            u = 6 + clamp((.25 * height - run.top) / (.25 * height + finish));
+            dive = clamp((-run.top - finish) / (travel - finish));
           }
         }
         dive = updateDive(networkRef.current, dive);
@@ -1145,7 +1142,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       });
       snap = false;
       live.classList.add("is-3d");
-      if (step === 4) live.toggleAttribute("data-delivered", frame.scene.crane >= 1);
+      if (step === 4) live.toggleAttribute("data-delivered", frame.scene.refit >= 1);
       for (const tag of tags) {
         const point = stage.project(tag.dataset.anchor as HarborAnchor);
         tag.style.opacity = point ? "1" : "0";
@@ -1299,7 +1296,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       data-gap-active={gap}
       onPointerOver={inspect}
       onClick={inspect}
-      style={{ "--hs-steps": STEP_IDS.length, "--network-travel": NETWORK_TRAVEL } as CSSProperties}
+      style={{ "--hs-steps": STEP_IDS.length, "--network-travel": NETWORK_TRAVEL, "--finish-travel": MOBILE_FINISH } as CSSProperties}
     >
       {/* Stream the first viewport before any of the harbor illustration. */}
       {hero ? (

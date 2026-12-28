@@ -171,7 +171,7 @@ function Implementation({ example, delivered }: { example: Example; delivered: b
   const [change, setChange] = useState<(typeof changes)[number]>("site");
   const [manual, setManual] = useState<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
-  // The crane reveals the new site once. A manual choice always wins, even on reverse scroll.
+  // The refit reveals the new site once. A manual choice always wins, even on reverse scroll.
   const reveal = manual ?? (delivered ? 100 : 0);
   function scrub(event: PointerEvent<HTMLDivElement>) {
     const target = event.currentTarget;

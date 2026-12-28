@@ -393,6 +393,52 @@ class RadialTextures {
   }
 }
 
+/** Bow spray peeling down both sides of the hull. The spray falls back into streaks of foam
+ * that follow the same swell as the sea. Both trails share one draw call. */
+export class RacingWake {
+  private readonly count = 288;
+  private readonly vertices = new THREE.BufferAttribute(new Float32Array(this.count * 9), 3);
+  readonly mesh = new THREE.Mesh(
+    new THREE.BufferGeometry(),
+    new THREE.MeshBasicMaterial({
+      color: "#befaff", transparent: true, depthWrite: false, side: THREE.DoubleSide
+    })
+  );
+
+  constructor() {
+    this.vertices.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.geometry.setAttribute("position", this.vertices);
+    this.mesh.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(-4, 0, 0), 6);
+    this.mesh.material.forceSinglePass = true;
+    this.mesh.renderOrder = 2;
+  }
+
+  update(t: number, speed: number, boat: XZ & { yaw: number }, length: number, height: number) {
+    this.mesh.visible = speed > 0;
+    if (!this.mesh.visible) return;
+    this.mesh.material.opacity = .74 * speed;
+    const c = Math.cos(boat.yaw), s = Math.sin(boat.yaw);
+    for (let i = 0; i < this.count; i++) {
+      const side = i % 2 ? 1 : -1;
+      const spray = i < this.count / 2;
+      const phase = (i * .618034 + t * (spray ? 1.8 : .54)) % 1;
+      const spread = (i * .414214) % 1;
+      const x = 1.5 - phase * (spray ? 2.8 : 8);
+      const z = side * (.48 + Math.min(phase * (spray ? 1.3 : 3), .51) + spread * (.1 + phase * (spray ? .45 : 1.3)));
+      const surface = HarborWave.height(boat.x + x * length * c + z * height * s, boat.z - x * length * s + z * height * c, t) / height;
+      const arc = spray ? .49 * spread * spread * speed : 0;
+      const y = surface + .045 + 4 * arc * phase * (1 - phase);
+      const width = (.04 + .065 * spread) * (1 - phase);
+      const streak = spray ? .19 : .7;
+      const j = i * 3;
+      this.vertices.setXYZ(j, x, y, z - width);
+      this.vertices.setXYZ(j + 1, x, y + width, z + width);
+      this.vertices.setXYZ(j + 2, x - streak, y + arc * .22 * (1 - 2 * phase), z);
+    }
+    this.vertices.needsUpdate = true;
+  }
+}
+
 /** Flat decals that sit on the water: contact shadows and foam rings. */
 export class WaterDecal {
   static shadow(width: number, depth: number, opacity = 0.5): THREE.Mesh {

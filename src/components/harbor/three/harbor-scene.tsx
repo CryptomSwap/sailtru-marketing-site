@@ -5,7 +5,7 @@ import { useGLTF } from "@react-three/drei/core/Gltf";
 import { Component, memo, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { HarborTheme } from "../harbor-theme";
-import { CameraRig3D, CobaltArrival, StoryCues, sceneAt, storyFromLinear } from "../story-model";
+import { CameraRig3D, CobaltArrival, StoryCues, advanceRefit, sceneAt, storyFromLinear } from "../story-model";
 import { HarborDirector, type HarborModels } from "./harbor-director";
 import type { HarborAnchor, HarborFrame, HarborFrameInput, HarborFrameResult, HarborStage } from "./stage-types";
 import { ToonKit } from "./toon";
@@ -143,7 +143,9 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
     }
     const result = resultRef.current;
     const s = storyFromLinear(m.u);
+    const refit = advanceRefit(result.scene.refit, m.u, dt, snap);
     sceneAt(s, m.u, result.scene);
+    result.scene.refit = refit;
     const { width, height } = state.size;
     const frame = frameRef.current;
     frame.scene = result.scene;
@@ -163,6 +165,7 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
     result.s = s;
     result.arrival = m.arrival;
     result.settled =
+      (refit === 0 || refit === 1) &&
       m.u === input.uTarget &&
       m.arrival === arrivalTarget &&
       near(m.pointer, input.pointerTarget, 0.002) &&

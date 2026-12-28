@@ -1,13 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { WHATSAPP_URL } from "@/lib/business";
 import "./whatsapp-cta.css";
-
-const WHATSAPP_NUMBER = "972547634464";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export function WhatsAppCta() {
   const t = useTranslations("whatsapp");
+  if (!WHATSAPP_URL) return null;
 
   return (
     <a

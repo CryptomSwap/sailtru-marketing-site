@@ -26,7 +26,6 @@
 }
 .harbor .hb-title :is(.hb-title__accent,em) { color: #9cf9eb; font-style: normal; }
 .harbor .hb-sec .hb-eyebrow { color: #88d9ff; line-height: 1.4; }
-.harbor .hb-team .hb-eyebrow { text-transform: none; letter-spacing: .04em; }
 .harbor .hb-sec .hs-btn {
   border-radius: 999px;
   font-weight: 620;
@@ -46,13 +45,9 @@
   background: linear-gradient(#020918,#06152e 34rem,#040d1f);
 }
 .harbor .hb-faq :is(.hb-faq__list, .hb-faq__item) { border-color: var(--rule); }
-.harbor .hb-team {
+.harbor .hb-results {
   background: radial-gradient(ellipse at 14% 32%, #07394860,transparent 55%), linear-gradient(#040d1f,#030a19);
 }
-.hb-team .client-results { margin-bottom: clamp(5rem,10vw,9rem); }
-.harbor .hb-team__top { border-color: var(--rule); }
-.harbor .hb-team .hb-lede { color: var(--ink-2); }
-.harbor .hb-team .hb-title { font-size: clamp(2rem,3.4vw,3.1rem); }
 .harbor .hb-faq { background: linear-gradient(#030a19,#020816); }
 .harbor .hb-faq__cta { display: flex; width: fit-content; padding-block: .65rem; gap: .45rem; }
 .harbor .hb-faq__intro .hb-title { margin-bottom: 1.2rem; }
@@ -76,7 +71,7 @@
 [dir="rtl"] .harbor .hb-sec .hb-title { letter-spacing: -.02em; }
 .harbor .hb-close__aurora { opacity: .35; }
 .harbor .hb-footer__mark { width: 2rem; height: 2rem; scale: 2; }
-.harbor .hb-team .client-results a { color: var(--cobalt-deep); }
+.harbor .hb-results .client-results a { color: var(--cobalt-deep); }
 .harbor .hb-close .hb-title { max-width: 16em; }
 .harbor .hb-close .hb-title em { display: block; }
 .harbor .hb-footer__nap { width: auto; }
@@ -126,7 +121,8 @@
       display: block;
       margin: 1.5rem calc(-1 * var(--gutter)) 0;
       width: calc(100% + 2 * var(--gutter));
-      height: calc(100svh + var(--descent, 65svh));
+      /* Leave a short pinned run for the overtake before the descent. */
+      height: calc(100svh * (1 + var(--finish-travel)) + var(--descent, 65svh));
       flex: none;
     }
     & .hj-deck .hs-step--review .hs-vignette {

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useDiagnosticScanContext } from "@/components/diagnostics/diagnostic-scan-context";
 import { PageHero } from "@/components/sections/site-page/page-hero";
 import { SiteNapFooter } from "@/components/layout/site-nap-footer";
-import { CALENDLY_URL, EMAIL, PHONE_DISPLAY, PHONE_E164, WHATSAPP_URL } from "@/lib/business";
+import { CALENDLY_URL, EMAIL, WHATSAPP_URL } from "@/lib/business";
 import { Link } from "@/i18n/navigation";
 import "./site-page/site-page.css";
 import "./contact-page.css";
@@ -82,15 +82,17 @@ export function ContactPageSection({ initialIntent }: { initialIntent: Intent })
                   >
                     {t("draft")}
                   </a>
-                  <a
-                    href={`${WHATSAPP_URL}?text=${body}`}
-                    data-conversion="whatsapp"
-                    data-detail={intent}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp ↗
-                  </a>
+                  {WHATSAPP_URL && (
+                    <a
+                      href={`${WHATSAPP_URL}?text=${body}`}
+                      data-conversion="whatsapp"
+                      data-detail={intent}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      WhatsApp ↗
+                    </a>
+                  )}
                 </div>
                 <p>{t("sendHint")}</p>
                 <a className="enquiry__email" dir="ltr" href={`mailto:${EMAIL}`} data-conversion="email">{EMAIL}</a>
@@ -99,7 +101,6 @@ export function ContactPageSection({ initialIntent }: { initialIntent: Intent })
                 <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-conversion="calendly">
                   {t("calendlyCta")} ↗
                 </a>
-                <a href={`tel:${PHONE_E164}`} data-conversion="call" dir="ltr">{PHONE_DISPLAY}</a>
                 {!project && <Link href="/analysis" data-conversion="sample">{t("sample")}</Link>}
               </div>
             </>

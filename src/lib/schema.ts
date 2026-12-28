@@ -6,7 +6,6 @@ import {
   LABA_REVIEW,
   LEGAL_NAME,
   LOGO_URL,
-  PHONE_E164,
   SAME_AS,
   SERVICE_OFFERINGS,
   SITE_URL,
@@ -29,7 +28,6 @@ export function organizationNode(): Node {
     url: SITE_URL,
     logo: LOGO_URL,
     email: EMAIL,
-    telephone: PHONE_E164,
     description: DESCRIPTION,
     sameAs: [...SAME_AS],
     founder: { "@id": FOUNDER_ID }
@@ -56,7 +54,6 @@ export function localBusinessNode(pageUrl: string): Node {
     url: SITE_URL,
     image: LOGO_URL,
     email: EMAIL,
-    telephone: PHONE_E164,
     description: DESCRIPTION,
     sameAs: [...SAME_AS],
     parentOrganization: { "@id": ORG_ID }

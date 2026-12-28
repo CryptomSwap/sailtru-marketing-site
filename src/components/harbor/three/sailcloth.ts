@@ -3,13 +3,21 @@ import * as THREE from "three";
 /** One wind field for the harbor. Both renders of the opening boat share it. */
 export class Sailcloth {
   private readonly time = { value: 0 };
-  private readonly raised = { value: 1 };
+  private readonly wind = { value: .62 };
   readonly primary = this.material(true);
   readonly distant = this.material(false);
 
-  update(seconds: number, raised: number) {
+  private readonly white = this.primary.color.clone();
+  private readonly light = this.primary.emissive.clone();
+  private readonly glint = this.primary.specular.clone();
+
+  update(seconds: number, refit: number) {
     this.time.value = seconds;
-    this.raised.value = raised;
+    this.wind.value = .62 + .38 * refit;
+    this.primary.color.lerpColors(this.distant.color, this.white, refit);
+    this.primary.emissive.lerpColors(this.distant.emissive, this.light, refit);
+    this.primary.specular.lerpColors(this.distant.specular, this.glint, refit);
+    this.primary.shininess = 12 + 4 * refit;
   }
 
   private material(primary: boolean) {
@@ -20,11 +28,10 @@ export class Sailcloth {
     cloth.customProgramCacheKey = () => "harbor-sailcloth";
     cloth.onBeforeCompile = (shader) => {
       shader.uniforms.uWindTime = this.time;
-      shader.uniforms.uMainRaised = primary ? this.raised : { value: 1 };
-      shader.uniforms.uWindStrength = { value: primary ? 1 : 0.62 };
+      shader.uniforms.uWindStrength = primary ? this.wind : { value: .62 };
       shader.vertexShader = shader.vertexShader
         .replace("#include <common>", `#include <common>
-          uniform float uWindTime, uMainRaised, uWindStrength;
+          uniform float uWindTime, uWindStrength;
           varying vec2 vCloth;`)
         .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>
           // Blender UVs run from mast to leech and foot to head. glTF flips V.
@@ -34,7 +41,7 @@ export class Sailcloth {
           float height = vCloth.y;
           float freeEdge = vCloth.x;
           float pin = smoothstep(0.0, 0.18, height) * (1.0 - smoothstep(0.65, 1.0, height));
-          float weight = pin * freeEdge * mix(1.0, uMainRaised, mainSail);
+          float weight = pin * freeEdge;
           float t = uWindTime + mainSail * 0.72;
           float gust = 0.83 + 0.17 * sin(t * 0.77);
           vec2 phase = vec2(1.68, 3.05) * t

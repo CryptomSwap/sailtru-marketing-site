@@ -635,7 +635,7 @@
   "contactFab": {
     "groupLabel": "Contact and social links",
     "whatsappAria": "Contact Sailtru on WhatsApp",
-    "telegramAria": "Message Tom on Telegram",
+    "telegramAria": "Send a message on Telegram",
     "linkedinAria": "Sailtru on LinkedIn",
     "instagramAria": "Sailtru on Instagram"
   },
@@ -760,7 +760,6 @@
       "title": "Where should we start?",
       "body": "Share your website and the decision your customers are trying to make. We’ll help you choose a starting point.",
       "emailCta": "Email us",
-      "whatsappCta": "WhatsApp",
       "note": "Typical response · within 2 business days"
     }
   },
@@ -873,18 +872,18 @@
     "review": {
       "label": "Site & AI review",
       "title": "Where do your buyers [[find you?]]",
-      "intro": "Send Tom your website and a question buyers ask before they decide. Together you’ll choose which answers, pages and competitors to review and agree on cost and timing.",
+      "intro": "Send our team a link to your website and a question buyers ask before they decide. Together, we’ll choose which answers, pages and competitors to review and agree on cost and timing.",
       "subject": "Site and AI search review",
-      "greeting": "Hi Tom, I’d like to discuss a review of our website and AI search presence.",
+      "greeting": "Hi Sailtru team,\n\nI’d like to discuss a review of our website and AI search presence.",
       "question": "What would a buyer ask?",
       "hint": "Which invoicing tools support multiple currencies?"
     },
     "project": {
       "label": "Build a project",
       "title": "What do you want [[to build?]]",
-      "intro": "Bring a page, a workflow or a campaign idea directly to Tom. We’ll agree on the deliverables, timing and cost before we start. No audit required.",
+      "intro": "Share your idea for a page, workflow or campaign with our team. We’ll agree on deliverables, timing and cost before we start. No audit required.",
       "subject": "Project enquiry",
-      "greeting": "Hi Tom, I’d like to discuss a project with Sailtru.",
+      "greeting": "Hi Sailtru team,\n\nI’d like to discuss a project with you.",
       "question": "What should change for your team?",
       "hint": "We want new enquiries to arrive in our CRM with a draft brief for approval."
     },
@@ -892,7 +891,7 @@
     "optionalSite": "Website (optional)",
     "draft": "Open email draft",
     "sendHint": "You’ll review and send the message in your app. Or email us at",
-    "calendlyCta": "Book a call with Tom"
+    "calendlyCta": "Book a call with our team"
   },
   "workPage": {
     "metadata": {
@@ -1002,7 +1001,7 @@
     "items": [
       {
         "q": "What happens when I request a review?",
-        "a": "Send your site and a buyer question by email or WhatsApp, or book a call. Tom reviews the request with you. We agree on scope, cost and timing before starting the audit. Implementation is optional."
+        "a": "Email our team a link to your website and a buyer question, or book a call. We’ll review your request together and agree on scope, cost and timing before starting the audit. Implementation is optional."
       },
       {
         "q": "What’s the difference between a mention and a citation?",
@@ -1997,13 +1996,6 @@
     "guide": {
       "enter": "How Sailtru works"
     },
-    "team": {
-      "eyebrow": "Your team at Sailtru",
-      "title": "Meet Tom, our founder.",
-      "body": "Bring the question buyers ask when they’re deciding between you and a competitor. Tom will help you choose what to investigate first and scope the work with the team that will implement it.",
-      "link": "About Sailtru",
-      "cta": "Book a call with Tom"
-    },
     "journey": {
       "intro": "Your competitors are [[already in the race.]]",
       "introBody": "A buyer asks AI for a recommendation. Before they visit a single website, one business already has a head start.",
@@ -2011,7 +2003,7 @@
         "own": "You · 19%",
         "leader": "Rival A · 68%",
         "challenger": "Rival B · 47%",
-        "sample": "Share of AI answers mentioning each brand · Example",
+        "sample": "Example · Your share of AI mentions against seven rivals",
         "numbers": "Your business 19%, Rival A 68%, Rival B 47%.",
         "question": "Where do you stand?",
         "gapLabel": "Explore a competitive gap",
@@ -2024,7 +2016,7 @@
         "route": "Priorities set",
         "lifting": "Implementing changes",
         "published": "Changes published",
-        "ready": "Ready for launch"
+        "ready": "Tracking results"
       },
       "app": {
         "brands": "Brands mentioned",

@@ -2,7 +2,7 @@
  * One narrative model for the harbor story.
  *
  * Scroll produces a story position. Every visual consumer — camera, boat,
- * route, crane, artifact beats — derives its state from that position here,
+ * route, refit, artifact beats — derives its state from that position here,
  * so a paused, reversed, or jumped scroll always resolves to one coherent scene.
  */
 
@@ -168,7 +168,7 @@ export function storyFromLinear(u: number) {
   const cu = clamp(u, 0, max);
   const i = Math.min(Math.floor(cu), max - 1);
   const t = cu - i;
-  // Keep the crane's landing locked. At sea, use most of the scroll for travel.
+  // Keep the boat stationary at the quay. At sea, use most of the scroll for travel.
   const start = i === 4 ? HOLD : 0.10;
   const end = i === 3 ? HOLD : 0.11;
   const held = clamp((t - start) / (1 - start - end));
@@ -223,14 +223,9 @@ export type SceneState = {
   marker: number;
   /** 0..1 the F01 marker turning from ink to the accent once the finding is located; it stays selected. */
   selected: number;
-  /** Crane phase: 0 = crate on the quay, 1 = crate lowered onto the boat. */
-  crane: number;
-  /** 0..1 the empty hook lifting clear once the crate is aboard. */
-  hook: number;
-  /** 0..1 the mainsail lowered onto the boom while the boat is alongside (Build, Custom systems). */
-  mainDown: number;
-  /** 0..1 the boom swung out over the water so the crate can be lowered into the cockpit. */
-  boomOut: number;
+  /** Refit playback (0 = grey, 1 = finished) and progress through the last pass. */
+  refit: number;
+  pass: number;
   /** Workshop lamp / activity. */
   workshop: number;
 };
@@ -254,12 +249,14 @@ export class StoryCues {
     find: [-0.5, -0.06, 0.16],
     evidence: [-0.5, -0.08, 0.15],
     report: [-0.5, -0.08, 0.15],
-    // The crane works from the camera's arrival (-HOLD) until the second line, when the page changes.
-    build: [-0.5, -0.04, 0.18],
+    // Start the timed build just after the camera reaches the yard.
+    build: [-0.5, -0.10, 0.18],
     workflow: [-0.5, -0.14, 0.04, 0.21],
     review: [-0.5, -0.08, 0.15],
     close: [-0.5]
   };
+
+  static get REFIT_END() { return StoryCues.cue("build", 2); }
 
   /** Absolute linear position where line `sub` of `step` starts. */
   static cue(step: StepId, sub: number): number {
@@ -286,12 +283,12 @@ export class StoryCues {
     return step + Math.max(start, Math.min(end - 0.02, start + 0.06 + (end - start) * 0.4));
   }
 
-  /** The mobile crane works during the camera hold. Its first frame is also
+  /** The mobile refit runs during the camera hold. Its first frame is also
    * the still seen before the live canvas reaches this chapter. */
   static vignette(step: number, entry = 0): number {
     if (STEP_IDS[step] !== "build") return step;
     const start = step - HOLD;
-    const released = StoryCues.cue("build", 1) + .14;
+    const released = StoryCues.REFIT_END;
     return start + (released - start) * clamp(entry);
   }
 }
@@ -303,7 +300,6 @@ const cue = StoryCues.cue;
  * `out` is filled in place when given (the per-frame callers reuse one object).
  */
 export function sceneAt(s: number, u: number, out?: SceneState): SceneState {
-  const holdIn = 4 - HOLD;
   const scene = out ?? ({ boat: { x: 0, y: 0, heading: 0, sailing: 0 } } as SceneState);
   boatAt(s, scene.boat);
   // Clear the field for the fleet, then light the three opportunities.
@@ -313,14 +309,10 @@ export function sceneAt(s: number, u: number, out?: SceneState): SceneState {
   scene.marker = clamp((s - 2.35) / .48) * (1 - clamp((s - 3.4) / 0.5));
   // Report's second line chooses F01: the route draws from the chart to the shipyard.
   scene.route = clamp((u - cue("report", 1)) / 0.22);
-  // The crane lifts as the camera settles on the shipyard and lands on Build's second line.
-  scene.crane = clamp((u - holdIn) / (cue("build", 1) - holdIn));
-  scene.hook = clamp((u - cue("build", 1)) / 0.14);
-  // Sails stay coherent with the crane: the main comes down as the boat berths and goes up as it leaves,
-  // and the boom swings clear for the crate and back once the hook has lifted away.
-  scene.mainDown = clamp((s - 3.45) / 0.35) * (1 - clamp((s - 5.05) / 0.35));
-  scene.boomOut = clamp((s - 3.72) / 0.26) * (1 - clamp((u - cue("build", 1) - 0.12) / 0.12));
-  scene.workshop = clamp((s - 4.4) / 0.5) * (1 - clamp((s - 5.6) / 0.4));
+  // Stills get the finished pose. The live stage plays the change on its own clock.
+  scene.refit = u >= cue("build", 1) ? 1 : 0;
+  scene.pass = clamp(s - 6);
+  scene.workshop = clamp((s - 3.55) / .45) * (1 - clamp((s - 5.6) / .4));
   // Review's third line: the next decision.
   scene.nextRoute = clamp((s - 5.18) / 0.83);
   return scene;
@@ -328,6 +320,8 @@ export function sceneAt(s: number, u: number, out?: SceneState): SceneState {
 
 /** Static scene for a step (used by vignettes and reduced motion): its last line, settled. */
 export function sceneForStep(index: number): SceneState {
+  // Reduced motion shows the result of the overtake, without the chase.
+  if (STEP_IDS[index] === "review") return sceneAt(7, 7);
   return sceneAt(index, StoryCues.settled(index, STEP_BEATS[STEP_IDS[index]] - 1));
 }
 
@@ -505,7 +499,7 @@ export class HarborLayout3D {
   /** The working dock's origin (dock.glb is authored around it). */
   static readonly DOCK: XZ = { x: spread(24, REACH.shipyard), z: -2 };
   /** Where the boat moors while we build (dock.glb "Berth"). */
-  static readonly BERTH: XZ = { x: spread(22.4, REACH.shipyard), z: -1.25 };
+  static readonly BERTH: XZ = { x: spread(22.4, REACH.shipyard), z: .65 };
 
   /** Boat stations per story step; yaw turns the bow (+x) toward (-) or away from (+) the viewer. */
   static readonly STATIONS: { x: number; z: number; yaw: number }[] = [
@@ -513,10 +507,10 @@ export class HarborLayout3D {
     { x: spread(-23, REACH.find), z: 3.2, yaw: -0.1 },
     { x: spread(-6.2, REACH.evidence), z: 2.6, yaw: -0.08 },
     { x: spread(3, REACH.report), z: 3.2, yaw: -0.05 },
-    { x: spread(22.4, REACH.shipyard), z: -1.25, yaw: 0 },
+    { ...HarborLayout3D.BERTH, yaw: 0 },
     { x: spread(26.4, REACH.shipyard), z: 2.0, yaw: -0.08 },
     { x: 54, z: 4.5, yaw: .09 },
-    { x: 59, z: 3.4, yaw: -0.06 }
+    { x: 66.4, z: 4.5, yaw: 0 }
   ];
 
   /** Intermediate points for the passage between step i and i + 1. */
@@ -527,7 +521,7 @@ export class HarborLayout3D {
       { x: spread(9.5), z: 4.1 },
       { x: spread(16), z: 2.4 },
       // The approach to the berth belongs to the shipyard.
-      { x: spread(19.6, REACH.shipyard), z: -0.7 }
+      { x: spread(19.6, REACH.shipyard), z: .95 }
     ],
     5: [{ x: 46.5, z: 4.5 }]
   };
@@ -539,18 +533,35 @@ export class HarborLayout3D {
   static readonly MARKER: XZ = { x: 10.4, z: 1.2 };
   static readonly REEF: XZ = { x: 12, z: -1.6 };
 
-  /** Independent tracks in world metres. Both rivals round the outside of
-   * the shipyard. One is overtaken on the run home, one remains in reach. */
+  /** Independent tracks in world metres. Two leaders round the outside of
+   * the shipyard. Sailtru passes the challenger on approach and the leader in Impact. */
   static readonly RIVALS = [
     { scale: .93, track: [
-      { x: -30, z: -4.7 }, { x: -18.6, z: -8 }, { x: 21, z: -5.6 },
-      { x: 29.5, z: 3.5 }, { x: 51, z: 5.2 }, { x: 55.3, z: 2.1 },
-      { x: 60.6, z: 1.6 }, { x: 65.8, z: 3.4 }
+      { x: -30, z: -4.7 }, { x: -17.35, z: -12.6 }, { x: 21, z: -5.6 },
+      { x: 29.5, z: 3.5 }, { x: 51, z: 5.2 }, { x: 55.3, z: -2.1 },
+      { x: 59.5, z: -5.4 }, { x: 61.2, z: -6.3 }
     ] },
     { scale: .86, track: [
-      { x: -39.2, z: -.4 }, { x: -25.3, z: -3.2 }, { x: 15.9, z: -7.8 },
-      { x: 23, z: -.4 }, { x: 45.6, z: 3.4 }, { x: 49.2, z: 1.1 },
-      { x: 51.3, z: -.1 }, { x: 54.7, z: 1.1 }
+      { x: -39.2, z: -.4 }, { x: -24.7, z: -10.7 }, { x: 15.9, z: -7.8 },
+      { x: 23, z: -.4 }, { x: 45.6, z: 3.4 }, { x: 48.1, z: .25 },
+      { x: 49.25, z: -.1 }, { x: 53.5, z: 1.1 }
+    ] },
+    // The rest of the fleet holds its lanes as the camera follows the two
+    // leaders. These tracks end well behind the camera, west of the shipyard.
+    { scale: .55, track: [
+      { x: -35, z: .4 }, { x: -27.7, z: -.6 }, { x: -23, z: -2 }, { x: -17, z: -2 }
+    ] },
+    { scale: .57, track: [
+      { x: -30, z: .2 }, { x: -22.65, z: -3.6 }, { x: -18, z: -2.8 }, { x: -12, z: -3 }
+    ] },
+    { scale: .49, track: [
+      { x: -25.7, z: -3 }, { x: -17.25, z: -1.5 }, { x: -12, z: -3.6 }, { x: -7, z: -4 }
+    ] },
+    { scale: .55, track: [
+      { x: -39, z: 6.8 }, { x: -27, z: 7.5 }, { x: -20, z: 8 }, { x: -14, z: 8.4 }
+    ] },
+    { scale: .61, track: [
+      { x: -33, z: 7.4 }, { x: -21.6, z: 7.9 }, { x: -14.4, z: 8.1 }, { x: -9, z: 7.8 }
     ] }
   ];
 
@@ -563,7 +574,7 @@ export class HarborLayout3D {
   static readonly CLIENT = { x: spread(35.5, REACH.town), y: 6.2, z: -21 };
 
   /** The onward route toward the next decision, and the buoy that ends it. */
-  static readonly NEXT_BUOY: XZ = { x: 70, z: 2.2 };
+  static readonly NEXT_BUOY: XZ = { x: 74, z: 2.2 };
 
   /**
    * The cobalt entrance (CobaltArrival): the boat sails away from the viewer to
@@ -724,17 +735,17 @@ export class CameraRig3D {
   /** Desktop opening swings out from the boat's stern to frame the distant light. */
   static readonly DESKTOP: CameraPose3D[] = [
     { target: [spread(-28, REACH.opening), 3.1, 2.2], distance: 33, yaw: -51, pitch: 3.7 },
-    { target: [-27.5, 2.8, 0.2], distance: 38, yaw: -12, pitch: 7 },
+    { target: [-26, 2.2, -1.6], distance: 44, yaw: -6, pitch: 18 },
     { target: [-2.65, 3.4, .2], distance: 40, yaw: -12, pitch: 6.4 },
     // Report: high and wide over the whole recommended route, from the chart out to the shipyard.
     { target: [spread(7.4, REACH.report), 0.6, 0.8], distance: 46, yaw: -6, pitch: 10 },
-    // Build: the boat at its berth on the left, the crane and the crate on the quay beside it.
-    { target: [spread(25, REACH.shipyard), 4.1, -2.6], distance: 36, yaw: 18, pitch: 7 },
-    // Custom systems: the lit workshop, with the loaded boat lying off the quay in front of it.
-    { target: [spread(27, REACH.shipyard), 3.6, -4], distance: 32, yaw: 14, pitch: 7 },
+    // Build: the boat at its berth on the left, the workshop and repair slip in view.
+    { target: [spread(24.6, REACH.shipyard), 3.85, -2.4], distance: 37, yaw: -15, pitch: 9 },
+    // Custom systems: the lit workshop, with the refitted boat sailing past the quay in front of it.
+    { target: [spread(27, REACH.shipyard), 3.4, -4], distance: 37, yaw: 14, pitch: 7 },
     // Review: the boat at the client's harbor, the town above and the next decision's buoy ahead.
-    { target: [55.6, 3.1, 1.8], distance: 42, yaw: -11, pitch: 7 },
-    { target: [61, 3.1, 1.3], distance: 39, yaw: -41, pitch: 5 }
+    { target: [56.7, 3.1, 1.8], distance: 44, yaw: 6, pitch: 12 },
+    { target: [64.5, 3.2, 1.6], distance: 44, yaw: -10, pitch: 12 }
   ];
 
   /**
@@ -743,13 +754,13 @@ export class CameraRig3D {
    */
   static readonly MOBILE: CameraPose3D[] = [
     { target: [spread(-32.6, REACH.opening), 3.4, 3.2], distance: 25, yaw: -50, pitch: 3.8 },
-    { target: [-26.6, 3.6, 0], distance: 30, yaw: -10, pitch: 7 },
+    { target: [-26, 2.3, -1.6], distance: 37, yaw: -6, pitch: 19 },
     { target: [-1.6, 3.2, .7], distance: 31, yaw: -9, pitch: 5 },
     { target: [spread(11), 0.8, 0.6], distance: 54, yaw: -20, pitch: 22 },
-    { target: [spread(23.6, REACH.shipyard), 4.4, -2.6], distance: 34, yaw: 6, pitch: 9 },
-    { target: [spread(28.4, REACH.shipyard), 3.2, -4.4], distance: 22, yaw: 9, pitch: 8 },
-    { target: [55.3, 3.2, 1.6], distance: 30, yaw: -10, pitch: 7 },
-    { target: [60.4, 3.1, 1.4], distance: 29, yaw: -43, pitch: 6 }
+    { target: [spread(24.4, REACH.shipyard), 4.25, -2.4], distance: 34, yaw: -13, pitch: 9 },
+    { target: [spread(28.4, REACH.shipyard), 3.8, -4.4], distance: 22, yaw: 9, pitch: 8 },
+    { target: [56.5, 3.3, 1.6], distance: 42, yaw: 3, pitch: 12 },
+    { target: [64.4, 3.3, 1.6], distance: 42, yaw: -4, pitch: 12 }
   ];
 
   /**
@@ -779,7 +790,11 @@ export class CameraRig3D {
     const max = poses.length - 1;
     const cs = clamp(s, 0, max);
     const i = Math.min(Math.floor(cs), max - 1);
-    return CameraRig3D.blend(poses[i], poses[i + 1], cs - i, out);
+    const pose = CameraRig3D.blend(poses[i], poses[i + 1], cs - i, out);
+    // Look down into the two lanes as the boats draw level so the
+    // leader stays visible above the near sail, then return to the horizon.
+    if (cs > 6) pose.pitch += 14 * Math.sin((cs - 6) * Math.PI) ** 2;
+    return pose;
   }
 
   /** A pose between two poses (`out` may be either of them). */
@@ -817,14 +832,29 @@ export class CameraRig3D {
   }
 }
 
-/** Crane phases from the scene's crane value: lift off the quay, slew over the boat, lower onto the deck. */
-export class CraneMotion3D {
-  static phases(crane: number) {
-    const smooth = (t: number) => t * t * (3 - 2 * t);
-    return {
-      lift: smooth(clamp(crane / 0.28)),
-      slew: smooth(clamp((crane - 0.28) / 0.44)),
-      lower: smooth(clamp((crane - 0.72) / 0.28))
-    };
-  }
+/** Play through the build even when the reader stops scrolling. A long
+ * jump skips the effect, and a fast exit finishes it before the next shot. */
+export function advanceRefit(previous: number, u: number, dt: number, snap: boolean) {
+  const building = u >= cue("build", 1);
+  if (u <= 4 - HOLD || u >= 4.5 || (snap && previous > 0)) return building ? 1 : 0;
+  if (!building) return Math.min(clamp(previous - dt / .38), clamp((u - (4 - HOLD)) / .12));
+  return Math.max(clamp(previous + dt / .64), clamp((u - (4 + HOLD)) / (.5 - HOLD)));
+}
+
+// Three quick beats: wind up, lengthen the hull, then snap the rig upright.
+function beat(t: number, start: number, end: number) {
+  const x = clamp((t - start) / (end - start));
+  return x * x * (3 - 2 * x);
+}
+
+export function boatLengthScale(refit: number) {
+  if (refit === 0 || refit === 1) return .76 + .60 * refit;
+  return .76 + .34 * beat(refit, .15, .28) + .26 * beat(refit, .38, .51)
+    + .08 * Math.sin(2 * Math.PI * clamp((refit - .51) / .38));
+}
+
+export function boatHeightScale(refit: number) {
+  if (refit === 0 || refit === 1) return .76 + .44 * refit;
+  return .76 - .09 * beat(refit, 0, .14) + .27 * beat(refit, .28, .39)
+    + .26 * beat(refit, .47, .62) + .10 * Math.sin(2 * Math.PI * clamp((refit - .52) / .43));
 }

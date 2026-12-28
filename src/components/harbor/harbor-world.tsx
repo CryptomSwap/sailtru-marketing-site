@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { HarborTheme } from "./harbor-theme";
-import { BOAT_DOCKED, SOURCE_BUOYS, SvgReach, type SceneState } from "./story-model";
+import { boatHeightScale, boatLengthScale, SOURCE_BUOYS, SvgReach, type SceneState } from "./story-model";
 
 /**
  * The Sailtru harbor, drawn as layered vector illustration.
@@ -140,14 +140,17 @@ function SloopArt({ primary = false }: { primary?: boolean }) {
         fill={primary ? COBALT : "#284263"} />
       <path d="M-120 -17 Q-24 -6 125 -46 L99 -4 Q47 9 -97 7 L-117 -8Z"
         fill={primary ? "#40a9ff" : "#476087"} stroke="none" />
+      {primary && <g fill={INK} stroke="#90cfff">
+        <circle cx="-27" cy="-26" r="4" /><circle cy="-28" r="4" /><circle cx="27" cy="-31" r="4" />
+      </g>}
       <path d="M-126 -40 V-50 Q-18 -44 137 -72 V-62 M-81 -49 V-39 M-10 -52 V-42 M69 -61 V-51
                M-126 -40 Q-18 -34 137 -62" fill="none" stroke="#a0c4e4" />
     </g>
   );
 }
 
-/** Sailtru's boat: a sloop with a cobalt hull, drawn bow toward +x. */
-export function Boat() {
+/** Sailtru's boat: the same grey sloop as its rivals until the refit. */
+export function Boat({ scene }: { scene: SceneState }) {
   return (
     <g className="hw-boat-art">
       {/* reflection and shadow */}
@@ -159,7 +162,10 @@ export function Boat() {
         <path d="M-120 20 C-176 30 -236 30 -310 40" strokeOpacity="0.22" strokeWidth="1.8" />
         <path d="M-150 4 C-180 6 -200 4 -226 8" strokeOpacity="0.2" strokeWidth="1.6" />
       </g>
-      <SloopArt primary />
+      <g data-hw="refit" transform={refitTransform(scene)}>
+        <SloopArt />
+        <g data-hw="trim" opacity={scene.refit}><SloopArt primary /></g>
+      </g>
     </g>
   );
 }
@@ -179,17 +185,6 @@ function RivalBoat({ x, y, s }: { x: number; y: number; s: number }) {
   );
 }
 
-/** The built improvement (F01), carried from the dock to the client's harbor. */
-function Crate({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(0.76)`}>
-      <rect x="0" y="0" width="58" height="40" rx="3" fill="#e2edff" stroke={INK} strokeWidth="2.4" />
-      <rect x="6" y="6" width="46" height="13" rx="2" fill={COBALT} />
-      <rect x="6" y="23" width="28" height="4" rx="2" fill={INK} opacity="0.55" />
-      <rect x="6" y="30" width="20" height="4" rx="2" fill={INK} opacity="0.35" />
-    </g>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Layers                                                              */
@@ -387,7 +382,12 @@ export function MainLayer({ scene, routeMaskId }: { scene: SceneState; routeMask
         </g>
       </g>
 
-      <g data-hw="fleet" transform={fleetTransform(scene)}>
+      <g data-hw="fleet" opacity={1 - scene.buoyReveal} transform={fleetTransform(scene)}>
+        <RivalBoat x={171} y={-140} s={.34} />
+        <RivalBoat x={426} y={-178} s={.37} />
+        <RivalBoat x={566} y={-111} s={.33} />
+        <RivalBoat x={480} y={55} s={.42} />
+        <RivalBoat x={176} y={72} s={.4} />
         <RivalBoat x={635} y={-57} s={.55} />
         <RivalBoat x={305} y={-8} s={.62} />
       </g>
@@ -463,13 +463,14 @@ export function MainLayer({ scene, routeMaskId }: { scene: SceneState; routeMask
         <Dock scene={scene} />
       </g>
 
+      <g data-hw="finish" transform={finishTransform(scene)} opacity={scene.nextRoute}>
+        <RivalBoat x={0} y={-92} s={.78} />
+        <RivalBoat x={-441} y={-40} s={.67} />
+      </g>
       {/* the boat */}
       <g data-hw="boat" transform={boatTransform(scene)}>
         <g data-hw="boat-bob">
-          <Boat />
-          <g data-hw="boat-crate" opacity={scene.crane >= 0.999 ? 1 : 0}>
-            <Crate x={-112} y={-56} />
-          </g>
+          <Boat scene={scene} />
         </g>
       </g>
     </g>
@@ -481,23 +482,15 @@ export function boatTransform(scene: SceneState) {
   return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${heading.toFixed(2)})`;
 }
 
-/** Crane geometry from phase 0..1 (dock coordinates; add DOCK_SHIFT for the world): lift from the pier, traverse, lower onto the boat. */
-export function cranePose(phase: number) {
-  const lift = Math.min(1, phase / 0.3);
-  const traverse = Math.min(1, Math.max(0, (phase - 0.3) / 0.4));
-  const lower = Math.min(1, Math.max(0, (phase - 0.7) / 0.3));
-  const startX = 3150;
-  const endX = BOAT_DOCKED.x - DOCK_SHIFT - 112;
-  const restY = 736;
-  const topY = 560;
-  const deckY = BOAT_DOCKED.y - 56 + 10;
-  const x = startX + (endX - startX) * traverse;
-  const y = phase < 0.3 ? restY + (topY - restY) * lift : phase < 0.7 ? topY : topY + (deckY - topY) * lower;
-  return { x, y };
+export function refitTransform(scene: SceneState) {
+  return `scale(${boatLengthScale(scene.refit)} ${boatHeightScale(scene.refit)})`;
+}
+
+export function finishTransform(scene: SceneState) {
+  return `translate(${scene.boat.x + 255 - 532 * scene.pass} ${scene.boat.y})`;
 }
 
 function Dock({ scene }: { scene: SceneState }) {
-  const crane = cranePose(scene.crane);
   return (
     <g>
       {/* shore and quay behind the dock */}
@@ -578,23 +571,8 @@ function Dock({ scene }: { scene: SceneState }) {
         <line x1="3290" y1="380" x2="2970" y2="418" stroke={INK} strokeWidth="1.4" />
         <line x1="3290" y1="380" x2="3396" y2="418" stroke={INK} strokeWidth="1.4" />
         <path d="M3282 414 L3290 380 L3298 414 Z" fill={INK} />
-        {/* trolley, cable, hook and crate */}
-        <g data-hw="crane-load" opacity={scene.crane >= 0.999 ? 0 : 1}>
-          <rect data-hw="crane-trolley" x={crane.x + 7} y="432" width="30" height="10" fill={INK} />
-          <line
-            data-hw="crane-cable"
-            x1={crane.x + 22}
-            y1="442"
-            x2={crane.x + 22}
-            y2={crane.y - 10}
-            stroke={INK}
-            strokeWidth="1.8"
-          />
-          <g data-hw="crane-crate" transform={`translate(${crane.x} ${crane.y})`}>
-            <path d="M15 -10 L22 -18 L29 -10" fill="none" stroke={INK} strokeWidth="2" />
-            <Crate x={0} y={-10} />
-          </g>
-        </g>
+        <rect x="3162" y="432" width="30" height="10" fill={INK} />
+        <path d="M3177 442V530q0 13 9 4" stroke={INK} strokeWidth="2.5" fill="none" />
       </g>
 
       {/* bollards and crates on the quay */}

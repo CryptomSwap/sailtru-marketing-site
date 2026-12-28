@@ -8,8 +8,6 @@ import {
   EMAIL,
   INSTAGRAM_URL,
   LINKEDIN_URL,
-  PHONE_DISPLAY,
-  PHONE_E164,
   TELEGRAM_URL,
   WHATSAPP_URL
 } from "@/lib/business";
@@ -42,12 +40,11 @@ export function SiteNapFooter() {
           <a href={`mailto:${EMAIL}`} data-conversion="email">
             {EMAIL}
           </a>
-          <a href={`tel:${PHONE_E164}`} data-conversion="call" dir="ltr">
-            {PHONE_DISPLAY}
-          </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp">
-            WhatsApp
-          </a>
+          {WHATSAPP_URL && (
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp">
+              WhatsApp
+            </a>
+          )}
           <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" data-conversion="calendly">
             Calendly
           </a>
