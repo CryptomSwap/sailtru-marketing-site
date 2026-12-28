@@ -30,5 +30,16 @@ Sizes: chatgpt.svg 1,687 B (910 B gzip -9), google.svg 920 B (548 B), perplexity
 
 - The marks are trademarks of their owners (OpenAI, Google, Perplexity AI). The package licenses cover the SVG files, not the trademarks; simple-icons' DISCLAIMER makes the same point.
 - Use: nominative, to name the platforms being examined in an illustrative example. Each mark sits unaltered on the same neutral circular badge (ivory fill, charcoal outline). Marks are not recoloured, stretched or combined with SailTru's logo.
-- Claude and Gemini marks are not used: no story beat needs them.
-- `public/images/brands/` (used elsewhere on the site) is unchanged.
+
+## Underwater network
+
+The network after the boat story adds four more files from the same
+`@lobehub/icons-static-svg@1.101.0` package (MIT, LobeHub). These copies
+are unchanged. The monochrome Grok marks display in white via CSS.
+
+| File in `public/images/providers/` | Package path | SHA-256 |
+|---|---|---|
+| `claude-color.svg` | `icons/claude-color.svg` | `a3101f3047a119aa11825ad9369510f0c472428c8c52d420e31bc62db44a8364` |
+| `gemini-color.svg` | `icons/gemini-color.svg` | `8ab0a9bafec11f7e69bcb9fc4ffd8f1bc927d1ddcbbb6ff36dee5ae8b5a9d602` |
+| `grokbot.svg` | `icons/grokbot.svg` | `f9a0eb8ce13421e9b5e372b6e60401600c05484a35aaadc65a539ec7b9f891e6` |
+| `grok.svg` | `icons/grok.svg` | `9175fc90c22655160231976c849f25a03b888d7cc0e04c5f1b987b659bb07c95` |

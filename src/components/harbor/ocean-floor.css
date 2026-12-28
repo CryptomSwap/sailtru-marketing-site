@@ -101,7 +101,7 @@
 /* The submerged view stays behind the start of the example. Its background
    becomes fully opaque before the sticky stage leaves the viewport. */
 @media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .hs[data-dive] .hs-descent { height: 108svh; }
+  .hs[data-dive] .hs-descent { height: var(--descent, 108svh); }
   .harbor .hs-stage::after,
   .harbor .hs-stage .hs-overlays,
   .harbor .hs-stage .hs-stage__veil {
@@ -126,7 +126,7 @@
       display: block;
       margin: 1.5rem calc(-1 * var(--gutter)) 0;
       width: calc(100% + 2 * var(--gutter));
-      height: 165svh;
+      height: calc(100svh + var(--descent, 65svh));
       flex: none;
     }
     & .hj-deck .hs-step--review .hs-vignette {
@@ -144,7 +144,12 @@
   }
 }
 
-.harbor .hs[data-dive] + .hb-sample {
-  margin-top: calc(-1 * var(--overlap, 0px));
-  background: linear-gradient(transparent, #06152e min(var(--overlap, 0px), 35rem), #040d1f);
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .harbor .hs[data-dive] + .hb-sample {
+    margin-top: calc(-1 * var(--overlap, 0px));
+    background: linear-gradient(transparent, #06152e min(var(--overlap, 0px), 35rem), #040d1f);
+  }
+  .harbor .hs.hs--cobalt-arrival[data-dive] + .hb-sample {
+    --overlap: 4svh;
+  }
 }

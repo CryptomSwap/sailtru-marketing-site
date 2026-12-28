@@ -12,7 +12,7 @@ export const rival = { name: "Briefkit", domain: "briefkit.example" };
 export type Project = keyof typeof projects;
 const ids = Object.keys(projects) as Project[];
 type Engine = "all" | Project;
-type View = "overview" | "answers" | "competitors";
+type View = "overview" | "answers" | "breakdown" | "competitors";
 
 // Sampled every two days, across the same three providers for each brand.
 const brands = [
@@ -42,14 +42,13 @@ function curve(values: number[]) {
 }
 
 type Series = ReturnType<typeof chartData>;
-function Chart({ series, inspect, engine }: { series: Series; inspect: boolean; engine: Engine }) {
+function Chart({ series, engine }: { series: Series; engine: Engine }) {
   const t = useTranslations("harbor.sample");
   const [selected, setSelected] = useState<number | null>(null);
   const fill = useId();
   const own = series[2];
   const last = own.values.length - 1;
-  const aim = last - 2;
-  const point = selected ?? (inspect ? aim : null);
+  const point = selected;
   const day = (i: number) => t("date", {day: 29 - (last-i)*2});
   const x = (i: number) => i / last * 100 + "%";
   const y = (v: number) => (80-v) * 1.25 + "%";
@@ -66,7 +65,7 @@ function Chart({ series, inspect, engine }: { series: Series; inspect: boolean; 
           {series.map(b => <span key={b.name}><i style={{background:b.color}}/>{b.name} <b>{b.score}%</b></span>)}
         </div>
       </div>
-      <div className="sd-plot" dir="ltr" data-aim="chart">
+      <div className="sd-plot" dir="ltr">
         {[80,60,40,20,0].map(n => <span key={n} style={{top:y(n)}}>{n}%</span>)}
         <svg viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id={fill} x2="0" y2="1">
@@ -77,7 +76,6 @@ function Chart({ series, inspect, engine }: { series: Series; inspect: boolean; 
             strokeWidth={b === own ? 2.5 : 1.55} vectorEffect="non-scaling-stroke" />)}
         </svg>
         {series.map(b => <i key={b.name} style={{top:y(b.score),background:b.color}}/>)}
-        <em data-aim="point" style={{left:x(aim),top:y(own.values[aim])}} />
         {[0, .25, .5, .75, 1].map(f => <small key={f} style={{left:f*100+"%"}}>{t("date",{day:29-Math.round((1-f)*last*2)})}</small>)}
         {point !== null && <div className="sd-marker" style={{left:x(point)}}>
           <i style={{top:y(own.values[point])}}/>
@@ -98,11 +96,35 @@ function Chart({ series, inspect, engine }: { series: Series; inspect: boolean; 
       </div>
       <div className="sd-stats">
         <span><BrandMark name={projects[top].logo} size={14}/>{engine === "all" ? t("leader") : t("engine")} <b dir="ltr">{projects[top].engine} {engine === "all" && "(34%)"}</b></span>
-        <span>{t("tracked")} <b>120</b></span>
+        <span>{t("tracked")} <b>{engine === "all" ? 120 : 40}</b></span>
         <span>{t("cites")} <b dir="ltr">+{citations}</b></span>
       </div>
     </section>
   );
+}
+
+function EngineComparison({ short, inspect }: { short: boolean; inspect: (id: Project) => void }) {
+  const t = useTranslations("harbor.sample");
+  const rows = ids.map(id => {
+    const [leader, , own] = chartData(id, short);
+    return { id, own, leader, gap: leader.score - own.score };
+  }).sort((a, b) => b.gap - a.gap);
+
+  return <section className="sd-comparison">
+    <h4>{t("comparison")}</h4>
+    <p>{t("score")}</p>
+    {rows.map(({ id, own, leader, gap }) => (
+      <button key={id} type="button" onClick={() => inspect(id)}>
+        <strong><BrandMark name={projects[id].logo} size={18} />{projects[id].engine}</strong>
+        <bdi>{t("gap", { gap })}</bdi>
+        {[own, leader].map(brand => <span key={brand.name}>
+          {brand.name}<i><i style={{ width: brand.score + "%", backgroundColor: brand.color }} /></i>
+          <bdi>{brand.score}%</bdi>
+        </span>)}
+        <small>{t(`${id}.query`)} ↗</small>
+      </button>
+    ))}
+  </section>;
 }
 
 function Competitors({ series }: { series: Series }) {
@@ -119,12 +141,12 @@ function Competitors({ series }: { series: Series }) {
   </div>;
 }
 
-export function Visibility({ project, choose, compact, inspect, pause }: {
-  project: Project; choose: (project: Project) => void; compact: boolean; inspect: boolean; pause: () => void;
+export function Visibility({ initial, detail, open }: {
+  initial: Project; detail: boolean; open: (project: Project) => void;
 }) {
   const t = useTranslations("harbor.sample");
-  const [tab, setView] = useState<View>("overview");
-  const view = compact ? "overview" : tab;
+  const [project, choose] = useState(initial);
+  const [view, setView] = useState<View>(detail ? "answers" : "overview");
   const [filtered, setEngine] = useState<Engine>("all");
   const [short, setShort] = useState(false);
   const series = chartData(filtered, short);
@@ -132,26 +154,29 @@ export function Visibility({ project, choose, compact, inspect, pause }: {
   const items = filtered === "all" ? ids : [filtered];
   return <div className="sd-dashboard" data-view={view}>
     <div className="sd-heading">
-      <h3>{t("steps.0")}</h3>
-      <select value={filtered} aria-label={t("engine")} onChange={e => {
+      <h3>{t("analysis")}</h3>
+      {view !== "breakdown" && <select value={filtered} aria-label={t("engine")} onChange={e => {
         const next=e.target.value as Engine;
         setEngine(next);
         if (next !== "all") choose(next);
-        else pause();
       }}>
         <option value="all">{t("engines")}</option>
         {ids.map(id => <option key={id} value={id}>{projects[id].engine}</option>)}
-      </select>
-      <select value={short ? "short":"range"} aria-label={t("period")} onChange={e=>{setShort(e.target.value==="short");pause();}}>
+      </select>}
+      {view !== "answers" && <select value={short ? "short":"range"} aria-label={t("period")} onChange={e=>setShort(e.target.value==="short")}>
         <option value="range">{t("range")}</option><option value="short">{t("short")}</option>
-      </select>
+      </select>}
     </div>
     <div className="sd-tabs" role="group" aria-label={t("workspace")}>
-      {(["overview","answers","competitors"] as const).map(id=>
-        <button key={id} type="button" aria-pressed={view===id} onClick={()=>{setView(id);pause();}}>{t(id)}</button>)}
+      {(["overview","answers","breakdown","competitors"] as const).map(id=>
+        <button key={id} type="button" aria-pressed={view===id} onClick={()=>setView(id)}>{t(id)}</button>)}
     </div>
-    {view !== "answers" && <div onFocus={pause}><Chart key={filtered+String(short)} inspect={inspect} series={series} engine={filtered} /></div>}
-    {view === "competitors" ? <Competitors series={series}/> :
+    {(view === "overview" || view === "competitors") && <Chart key={filtered+String(short)} series={series} engine={filtered} />}
+    {view === "breakdown" ? <EngineComparison short={short} inspect={id => {
+      setEngine(id);
+      choose(id);
+      setView("answers");
+    }} /> : view === "competitors" ? <Competitors series={series}/> :
       <section className="sd-questions">
         <div className="sd-qhead"><h4>{t("questions")}</h4><small>{t("date",{day:29})}</small></div>
         <div className="sd-evidence">
@@ -170,7 +195,16 @@ export function Visibility({ project, choose, compact, inspect, pause }: {
             <p>{t(`${project}.sample`)}</p>
             <bdi dir="ltr">[1] {rival.domain}{current.path}</bdi>
             {current.status === "cited" && <bdi dir="ltr"> [2] {product.domain}{current.path}</bdi>}
-            <div data-aim="finding"><b>{t("opportunity")}</b> {t(`${project}.issue`)}</div>
+            <div><b>{t("opportunity")}</b> {t(`${project}.issue`)}</div>
+            {view === "answers" && <section className="sd-source-detail">
+              <strong>{t("citation")} · {rival.name}</strong>
+              <blockquote>“{t(`${project}.quote`)}”</blockquote>
+              <strong>{t("original")} · {product.name}</strong>
+              <blockquote>“{t(`${project}.old`)}”</blockquote>
+            </section>}
+            <button className="sd-investigate" type="button" onClick={() => open(project)}>
+              {t("openProject")} · {t(`${project}.name`)} <span aria-hidden>↗</span>
+            </button>
           </div>
         </div>
       </section>}
