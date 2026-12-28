@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 540" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="edge" x2="1" y2="0">
+      <stop stop-color="#52dffa" />
+      <stop offset=".23" stop-color="#2572f2" />
+      <stop offset=".5" stop-color="#2148a2" stop-opacity=".1" />
+      <stop offset=".84" stop-color="#218cf7" />
+      <stop offset="1" stop-color="#62e7ff" />
+    </linearGradient>
+    <path id="shelf" d="M-5 120 C204 110 273 466 662 447 S1017 392 1194 331 S1390 64 1605 53" stroke="url(#edge)" />
+    <g id="ridge">
+      <use href="#shelf" transform="translate(0 0) scale(1 1.000)" />
+      <use href="#shelf" transform="translate(0 7) scale(1 0.985)" />
+      <use href="#shelf" transform="translate(0 15) scale(1 0.970)" />
+      <use href="#shelf" transform="translate(0 24) scale(1 0.955)" />
+      <use href="#shelf" transform="translate(0 33) scale(1 0.940)" />
+      <use href="#shelf" transform="translate(0 42) scale(1 0.925)" />
+      <use href="#shelf" transform="translate(0 52) scale(1 0.910)" />
+      <use href="#shelf" transform="translate(0 63) scale(1 0.895)" />
+      <use href="#shelf" transform="translate(0 75) scale(1 0.880)" />
+      <use href="#shelf" transform="translate(0 86) scale(1 0.865)" />
+      <use href="#shelf" transform="translate(0 99) scale(1 0.850)" />
+      <use href="#shelf" transform="translate(0 112) scale(1 0.835)" />
+      <use href="#shelf" transform="translate(0 126) scale(1 0.820)" />
+      <use href="#shelf" transform="translate(0 140) scale(1 0.805)" />
+      <use href="#shelf" transform="translate(0 155) scale(1 0.790)" />
+      <use href="#shelf" transform="translate(0 170) scale(1 0.775)" />
+      <use href="#shelf" transform="translate(0 186) scale(1 0.760)" />
+      <use href="#shelf" transform="translate(0 203) scale(1 0.745)" />
+      <use href="#shelf" transform="translate(0 220) scale(1 0.730)" />
+      <use href="#shelf" transform="translate(0 238) scale(1 0.715)" />
+      <use href="#shelf" transform="translate(0 256) scale(1 0.700)" />
+      <use href="#shelf" transform="translate(0 275) scale(1 0.685)" />
+      <use href="#shelf" transform="translate(0 294) scale(1 0.670)" />
+      <use href="#shelf" transform="translate(0 314) scale(1 0.655)" />
+      <use href="#shelf" transform="translate(0 335) scale(1 0.640)" />
+      <use href="#shelf" transform="translate(0 356) scale(1 0.625)" />
+      <use href="#shelf" transform="translate(0 378) scale(1 0.610)" />
+      <use href="#shelf" transform="translate(0 400) scale(1 0.595)" />
+      <use href="#shelf" transform="translate(0 423) scale(1 0.580)" />
+      <use href="#shelf" transform="translate(0 447) scale(1 0.565)" />
+      <use href="#shelf" transform="translate(0 471) scale(1 0.550)" />
+      <use href="#shelf" transform="translate(0 496) scale(1 0.535)" />
+    </g>
+  </defs>
+  <use href="#ridge" opacity=".52" />
+  <use href="#ridge" transform="translate(1600 234) scale(-1 .65)" opacity=".38" />
+</svg>

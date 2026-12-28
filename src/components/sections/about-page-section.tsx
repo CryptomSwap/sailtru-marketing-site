@@ -18,7 +18,7 @@ export function AboutPageSection() {
 
   return (
     <>
-      <PageHero variant="field" kicker={t("kicker")} title={t("title")} body={t("answer")} />
+      <PageHero jellyfish variant="field" kicker={t("kicker")} title={t("title")} body={t("answer")} />
       <div className="sp-below">
         <div className="sp-shell">
           <PageBreadcrumbs
@@ -30,7 +30,7 @@ export function AboutPageSection() {
         </div>
         <section className="sp-section">
           <div className="sp-shell sp-shell--narrow">
-            <p className="sp-eyebrow">{t("storyKicker")}</p>
+            <p className="sp-eyebrow sp-eyebrow--brand">{t("storyKicker")}</p>
             <h2 className="sp-heading">{t("storyTitle")}</h2>
             <p className="sp-lede">{t("storyBody")}</p>
           </div>

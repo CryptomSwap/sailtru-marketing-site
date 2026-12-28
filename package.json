@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "test:scan": "node --experimental-strip-types --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/homepage-scan.test.ts",
     "test:heading": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/boat-heading.test.ts"
   },
   "keywords": [],
@@ -20,6 +21,8 @@
     "@react-three/fiber": "^9.8.1",
     "framer-motion": "^12.42.2",
     "gsap": "^3.15.0",
+    "htmlparser2": "^10.1.0",
+    "ipaddr.js": "^2.5.0",
     "lenis": "^1.3.27",
     "next": "^16.5.3",
     "next-intl": "^4.13.1",

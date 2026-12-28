@@ -17,7 +17,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-/** Signature SailTru easing: decisive launch, weightless architectural settle. */
+/** Signature Sailtru easing: decisive launch, weightless architectural settle. */
 export const EASE_SILK = [0.22, 1, 0.36, 1] as const;
 
 /** Tight, critically damped spring for sliding indicators and tactile pills. */
@@ -59,21 +59,17 @@ export function Reveal({
   const reduced = useReducedMotion();
   const Component = motion[as] as typeof motion.div;
 
-  if (reduced) {
-    return (
-      <Component className={className} {...rest}>
-        {children}
-      </Component>
-    );
-  }
-
+  // Keep the initial styles identical on the server and client. With
+  // reduced motion, reveal immediately without waiting for the viewport.
+  const shown = { opacity: 1, y: 0, scale: 1 };
   return (
     <Component
       className={className}
       initial={{ opacity: 0, y, scale }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      animate={reduced ? shown : undefined}
+      whileInView={reduced ? undefined : shown}
       viewport={VIEWPORT_REVEAL}
-      transition={{ duration, delay, ease: EASE_SILK }}
+      transition={reduced ? { duration: 0 } : { duration, delay, ease: EASE_SILK }}
       {...rest}
     >
       {children}
@@ -98,22 +94,19 @@ export function StaggerGroup({
   const reduced = useReducedMotion();
   const Component = motion[as] as typeof motion.div;
 
-  if (reduced) {
-    return <Component className={className}>{children}</Component>;
-  }
-
   return (
     <Component
       className={className}
       initial="hidden"
-      whileInView="show"
+      animate={reduced ? "show" : undefined}
+      whileInView={reduced ? undefined : "show"}
       viewport={VIEWPORT_REVEAL}
       variants={{
         hidden: {},
         show: {
           transition: {
-            staggerChildren: stagger,
-            delayChildren,
+            staggerChildren: reduced ? 0 : stagger,
+            delayChildren: reduced ? 0 : delayChildren,
           },
         },
       }}
@@ -144,12 +137,11 @@ export function StaggerItem({
   const reduced = useReducedMotion();
   const Component = motion[as] as typeof motion.div;
 
-  if (reduced) {
-    return <Component className={className}>{children}</Component>;
-  }
-
+  const variants = reduced
+    ? { hidden: staggerItemVariants.hidden, show: { opacity: 1, y: 0, transition: { duration: 0 } } }
+    : staggerItemVariants;
   return (
-    <Component className={className} variants={staggerItemVariants}>
+    <Component className={className} variants={variants}>
       {children}
     </Component>
   );

@@ -17,7 +17,7 @@ export function FaqPageSection() {
 
   return (
     <>
-      <PageHero variant="field" kicker={t("kicker")} title={t("title")} body={t("answer")} />
+      <PageHero jellyfish variant="field" kicker={t("kicker")} title={t("title")} body={t("answer")} />
       <div className="sp-below">
         <div className="sp-shell">
           <PageBreadcrumbs items={[{ label: tNap("home"), href: "/" }, { label: t("kicker") }]} />

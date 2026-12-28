@@ -2,26 +2,21 @@ import type { ReactNode } from "react";
 import { HarborHeader } from "./harbor-header";
 import { HarborStory } from "./harbor-story";
 import {
-  BuildSection,
   ClosingSection,
   FaqSection,
   HarborFooter,
-  ManifestoBand,
-  ProofSection,
+  TeamSection,
   SampleReportSection
 } from "./harbor-sections";
 import "@/components/sections/home-v2/mobile-home.css";
-import "./harbor.css";
-import "./story-demos.css";
-import "./site-finish.css";
-import "./report-workspace.css";
+import "./harbor-page.css";
 import "@/components/ui/motion-polish.css";
 
 /** Selector of the cobalt hero that opens /en and /he. */
 const HERO_SELECTOR = "#hero";
 
 /**
- * The SailTru homepage: one illustrated harbor story, then the conversion paths.
+ * The Sailtru homepage: one illustrated harbor story, then the conversion paths.
  *
  * With `hero` (the cobalt above-the-fold section) the hero comes first, outside
  * the harbor's own theme, and the harbor story follows directly below it.
@@ -44,10 +39,8 @@ export function HarborHome({ skipLabel, hero, scene3d = false }: { skipLabel: st
         <HarborHeader afterHero={hero ? HERO_SELECTOR : undefined} />
         <main id="main-content" className="harbor-main">
           <HarborStory belowHero={Boolean(hero)} scene3d={scene3d} hero={hero} />
-          <ManifestoBand />
           <SampleReportSection />
-          <BuildSection />
-          <ProofSection />
+          <TeamSection />
           <FaqSection />
           <ClosingSection />
         </main>
@@ -56,4 +49,3 @@ export function HarborHome({ skipLabel, hero, scene3d = false }: { skipLabel: st
     </>
   );
 }
-

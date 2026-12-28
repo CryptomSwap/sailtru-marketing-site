@@ -1,0 +1,123 @@
+/* ——— Unified product preview window ——— */
+.service-preview {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  isolation: isolate;
+  color: #10182e;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:dir(rtl) .service-preview {
+  width: 100%;
+  padding: 0;
+}
+
+.preview-bloom {
+  position: absolute;
+  inset: 4% -2% 2% -2%;
+  border-radius: 46%;
+  background: radial-gradient(circle, rgb(170 220 255 / 0.36), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.preview-rig {
+  position: relative;
+  z-index: 2;
+}
+
+.preview-device {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: #ffffff;
+  outline: 1px solid rgb(255 255 255 / 0.58);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.75) inset,
+    0 18px 36px rgb(8 16 50 / 0.22),
+    0 36px 76px rgb(8 16 50 / 0.34);
+}
+
+.preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 2rem;
+  padding-inline: 0.9rem;
+  direction: ltr;
+  background: linear-gradient(180deg, #f8f9fd, #eef1f7);
+  border-bottom: 1px solid #dde3ee;
+  color: #6b7a94;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.preview-chrome i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.preview-chrome i:nth-child(1) { background: #ff7b72; }
+.preview-chrome i:nth-child(2) { background: #ffc048; }
+.preview-chrome i:nth-child(3) { background: #62c554; }
+.preview-chrome span { margin-inline-start: 0.45rem; letter-spacing: -0.02em; color: #4f5f7c; }
+.preview-chrome b {
+  margin-inline: auto;
+  color: #7d8ba5;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.preview-viewport {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(32rem, 60vh, 36.5rem);
+  overflow: hidden;
+  background: #f4f6fa;
+}
+
+.preview-pane {
+  container-type: inline-size;
+  grid-area: 1 / 1;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preview-pane[aria-hidden="true"] {
+  content-visibility: hidden;
+}
+
+.preview-pane[data-pane="analysis"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media (max-width: 760px) {
+  .service-preview, :dir(rtl) .service-preview {
+    grid-area: 3 / 1;
+    width: 100%;
+    padding: 0;
+  }
+
+  .preview-bloom { display: none; }
+  .preview-viewport { min-height: 0; }
+  .preview-pane[aria-hidden="true"] { position: absolute; inset: 0; }
+}

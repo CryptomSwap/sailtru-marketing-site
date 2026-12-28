@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 type BrandItem = {
@@ -11,7 +11,6 @@ type BrandItem = {
   tone: "color" | "light";
 };
 
-/** Surfaces SailTrue actually reads — credibility via logos, not GEO “win in” copy. */
 const BRANDS: BrandItem[] = [
   { id: "chatgpt", label: "ChatGPT", src: "/images/brands/openai-white.svg", tone: "light" },
   { id: "claude", label: "Claude", src: "/images/brands/claude-color.svg", tone: "color" },
@@ -25,62 +24,56 @@ type RotatingBrandSlotProps = {
   className?: string;
 };
 
-/**
- * Profound craft: stem + rotating logo/name slot (blur ↔ sharp).
- * SailTrue identity: signals we observe, not “win in AI search.”
- */
+/** Keep every logo in the same grid slot so rotations never resize the line. */
 export function RotatingBrandSlot({ className = "" }: RotatingBrandSlotProps) {
   const t = useTranslations("hero.mobile.credibility");
-  const reduceMotion = useReducedMotion() ?? false;
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (reduceMotion) return;
-    const id = window.setInterval(() => {
-      setActive((i) => (i + 1) % BRANDS.length);
-    }, HOLD_MS);
-    return () => window.clearInterval(id);
-  }, [reduceMotion]);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (motion.matches || document.hidden) return;
+      timer = window.setInterval(() => setActive((i) => (i + 1) % BRANDS.length), HOLD_MS);
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
 
   const aria = t("aria", {
     brands: BRANDS.map((b) => b.label).join(", ")
   });
 
   return (
-    <p className={`rotating-brand ${className}`.trim()} aria-label={aria}>
-      <span className="rotating-brand__stem">{t("stem")}</span>
+    <p className={`rotating-brand ${className}`.trim()}>
+      <span className="sr-only">{aria}</span>
+      <span aria-hidden className="rotating-brand__stem">{t("stem")}</span>
       <span className="rotating-brand__slot" aria-hidden>
-        {reduceMotion ? (
-          <span className="rotating-brand__item" data-active>
-            <img
-              src={BRANDS[0].src}
+        {BRANDS.map((brand, index) => (
+          <span
+            key={brand.id}
+            className="rotating-brand__item"
+            data-active={index === active ? "" : undefined}
+          >
+            <Image
+              src={brand.src}
               alt=""
               width={16}
               height={16}
-              className={`rotating-brand__mark rotating-brand__mark--${BRANDS[0].tone}`}
+              className={`rotating-brand__mark rotating-brand__mark--${brand.tone}`}
               draggable={false}
+              unoptimized
             />
-            <span className="rotating-brand__name">{BRANDS[0].label}</span>
+            <span className="rotating-brand__name">{brand.label}</span>
           </span>
-        ) : (
-          BRANDS.map((brand, index) => (
-            <span
-              key={brand.id}
-              className="rotating-brand__item"
-              data-active={index === active ? "" : undefined}
-            >
-              <img
-                src={brand.src}
-                alt=""
-                width={16}
-                height={16}
-                className={`rotating-brand__mark rotating-brand__mark--${brand.tone}`}
-                draggable={false}
-              />
-              <span className="rotating-brand__name">{brand.label}</span>
-            </span>
-          ))
-        )}
+        ))}
       </span>
     </p>
   );

@@ -3,7 +3,7 @@ import { HarborTheme } from "../harbor-theme";
 import type { XZ } from "../story-model";
 
 /**
- * Hand-built (not Blender) pieces of the harbor: water, sky and sun, route
+ * Hand-built (not Blender) pieces of the harbor: water, night sky, route
  * ribbons, foam rings, contact shadows and the lighthouse beam.
  */
 
@@ -27,22 +27,25 @@ function fogUniforms() {
   return THREE.UniformsUtils.clone(THREE.UniformsLib.fog);
 }
 
-/** Stylised sea: vertex swell, a light crest band and sparse hand-drawn ink ripples. */
+/** The hero mesh continues as a perspective grid on the moving surface. */
 export class HarborWater {
   readonly mesh: THREE.Mesh;
   readonly uniforms: Record<string, THREE.IUniform>;
 
   constructor() {
-    const geometry = new THREE.PlaneGeometry(220, 150, 110, 55);
+    const geometry = new THREE.PlaneGeometry(220, 150, 220, 150);
     geometry.rotateX(-Math.PI / 2);
     this.uniforms = {
       ...fogUniforms(),
       uTime: { value: 0 },
       uCam: { value: new THREE.Vector3() },
+      uBeacon: { value: new THREE.Vector2() },
+      uHull: { value: new THREE.Vector2() },
+      uPower: { value: 1 },
       uNear: { value: new THREE.Color(HarborTheme.SEA_NEAR) },
       uFar: { value: new THREE.Color(HarborTheme.SEA_FAR) },
       uCrest: { value: new THREE.Color(HarborTheme.SEA_CREST) },
-      uInk: { value: new THREE.Color(HarborTheme.INK) }
+      uSignal: { value: new THREE.Color(HarborTheme.SIGNAL) }
     };
     const material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
@@ -69,40 +72,60 @@ export class HarborWater {
         #include <fog_pars_fragment>
         uniform float uTime;
         uniform vec3 uCam;
+        uniform vec2 uHull, uBeacon;
+        uniform float uPower;
         uniform vec3 uNear;
         uniform vec3 uFar;
         uniform vec3 uCrest;
-        uniform vec3 uInk;
+        uniform vec3 uSignal;
         varying vec3 vWorld;
         varying float vH;
-        float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-        // One short wavy ink stroke per occupied cell, drifting slowly downwind.
-        float ripple(vec2 p, vec2 cell, float density, float width) {
-          vec2 q = p / cell;
-          vec2 id = floor(q);
-          vec2 f = fract(q);
-          float on = step(1.0 - density, hash2(id));
-          float cx = 0.25 + 0.5 * hash2(id + 3.1);
-          float len = 0.16 + 0.16 * hash2(id + 7.7);
-          float dx = (f.x - cx) / len;
-          float wave = 0.09 * sin(dx * 3.14159 * 2.0);
-          float d = abs((f.y - 0.5 - wave) * cell.y);
-          float aa = fwidth(d) * 1.2 + 1e-4;
-          float line = 1.0 - smoothstep(width - aa, width + aa, d);
-          float ends = 1.0 - smoothstep(0.75, 1.0, abs(dx));
-          return on * line * ends;
-        }
         void main() {
-          float dist = length(vWorld.xz - uCam.xz);
-          vec3 col = mix(uNear, uFar, smoothstep(6.0, 75.0, dist));
-          // Toon crest: the top of each swell turns paper-light.
-          col = mix(col, uCrest, smoothstep(0.085, 0.1, vH) * 0.55);
-          vec2 p = vWorld.xz + vec2(uTime * 0.22, 0.0);
-          float near = 1.0 - smoothstep(22.0, 58.0, dist);
-          float r = ripple(p, vec2(2.4, 0.95), 0.36, 0.035) * near;
-          r = max(r, ripple(p + vec2(17.3, 4.1), vec2(5.6, 1.6), 0.3, 0.05) * (1.0 - smoothstep(30.0, 90.0, dist)));
-          // Strokes right under the camera stay lighter so they never dominate the foreground.
-          col = mix(col, uInk, r * 0.3 * mix(0.45, 1.0, smoothstep(8.0, 22.0, dist)));
+          vec2 p = vWorld.xz;
+          vec2 ray = p - uCam.xz;
+          float dist = max(length(ray), 0.01);
+          vec2 direction = ray / dist;
+          float crest = smoothstep(-0.14, 0.18, vH);
+          vec3 col = mix(uNear, uFar, smoothstep(12., 74., dist));
+          col = mix(col, uCrest, crest * crest * .15);
+
+          // Anchored survey lines follow the swell, thinning to lights at the horizon.
+          vec2 grid = p * .76;
+          grid.y += sin(grid.x * .48 + uTime * .63) * .13;
+          vec2 pixels = max(fwidth(grid), vec2(.0001));
+          vec2 d = abs(fract(grid + .5) - .5) / pixels;
+          float mesh = 1. - smoothstep(0., .83, min(d.x, d.y));
+          float node = 1. - smoothstep(.05, 1.42, length(d));
+          float fade = 1. - smoothstep(.055, .38, max(pixels.x, pixels.y));
+          float pulse = pow(.5 + .5 * cos(length(p-uBeacon)*1.3 - uTime*1.45), 12.);
+          col += vec3(.05,.29,1.) * (.122*mesh + .88*node) * fade * (.12 + crest*crest + .65*pulse);
+
+          // Break up the beacon's reflection with intersecting trains of ripples.
+          // This is evaluated in world space so the shimmer stays under the lamp
+          // through camera sweeps, without an extra reflection render.
+          vec2 lamp = uBeacon - uCam.xz;
+          float range = max(.01, length(lamp));
+          vec2 axis = lamp / range;
+          float across = dot(direction, vec2(-axis.y, axis.x));
+          // Long crests with a second, shorter chop. Domain warping stops
+          // the highlights from repeating like a checkerboard.
+          float wind = 1.3*sin(p.x*.87 - p.y*.61 + uTime*.86)
+                     + .78*sin(p.x*2.5 + p.y*1.43 - uTime*.68);
+          float phase = 14.8*p.y - 8.3*p.x + wind*2.6 - uTime*2.1;
+          float ripples = .46*sin(phase) + .32*sin(phase*1.72 + p.x*4.4 + uTime)
+                        + .22*sin(p.y*21.2 + wind*4. + uTime*1.4);
+          float detail = 1. - smoothstep(1.6, 6., fwidth(phase));
+          float glints = smoothstep(.31,.95,ripples + .17*crest);
+          float trail = across + .022*ripples + vH*.09;
+          // Distant ripples are narrower than one pixel. Fade to the average
+          // intensity there to avoid temporal aliasing as the camera moves.
+          float reflection = (.05 + mix(.075, glints, detail)*2.35) / (1. + 3400.*trail*trail);
+          reflection *= smoothstep(0.,range*.65,dist) * (1.-smoothstep(range-3.,range+4.,dist));
+          col += vec3(.17,.85,1.) * reflection * uPower * step(0.,dot(direction,axis));
+          col += vec3(.05,.28,.72) * glints * crest * .048 * fade * detail;
+          vec2 hull = p - uHull;
+          col += vec3(.015,.21,.66) * exp(-.12*dot(hull,hull)) * (.12 + glints*.63);
+
           gl_FragColor = vec4(col, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -110,13 +133,15 @@ export class HarborWater {
         }
       `
     });
-    material.extensions = { ...material.extensions } as typeof material.extensions;
     this.mesh = new THREE.Mesh(geometry, material);
     this.mesh.name = "Water";
     this.mesh.frustumCulled = false;
   }
 
-  update(time: number, camera: THREE.Camera) {
+  update(time: number, camera: THREE.Camera, beacon: THREE.Vector3, boat: XZ, power: number) {
+    this.uniforms.uBeacon.value.set(beacon.x, beacon.z);
+    this.uniforms.uHull.value.set(boat.x, boat.z);
+    this.uniforms.uPower.value = power;
     this.uniforms.uTime.value = time;
     this.uniforms.uCam.value.copy(camera.position);
     // Follow the camera in whole grid steps so the swell never slides.
@@ -125,11 +150,11 @@ export class HarborWater {
   }
 }
 
-/** Paper sky: a warm gradient and a hand-drawn sun (disc, ink ring and rays). */
+/** Fixed celestial sphere with two scales of starlight and a narrow band of sea mist. */
 export class HarborSky {
   readonly mesh: THREE.Mesh;
 
-  constructor(sunDirection: THREE.Vector3) {
+  constructor() {
     const geometry = new THREE.SphereGeometry(500, 32, 16);
     const material = new THREE.ShaderMaterial({
       side: THREE.BackSide,
@@ -139,8 +164,7 @@ export class HarborSky {
         uTop: { value: new THREE.Color(HarborTheme.SKY_TOP) },
         uMid: { value: new THREE.Color(HarborTheme.SKY_MID) },
         uHorizon: { value: new THREE.Color(HarborTheme.SKY_HORIZON) },
-        uInk: { value: new THREE.Color(HarborTheme.INK) },
-        uSun: { value: sunDirection.clone().normalize() }
+        uTime: { value: 0 }
       },
       vertexShader: /* glsl */ `
         varying vec3 vDir;
@@ -154,25 +178,27 @@ export class HarborSky {
         uniform vec3 uTop;
         uniform vec3 uMid;
         uniform vec3 uHorizon;
-        uniform vec3 uInk;
-        uniform vec3 uSun;
+        uniform float uTime;
         varying vec3 vDir;
+        float stars(vec2 uv, float threshold) {
+          vec2 cell = floor(uv);
+          vec3 h = fract(vec3(cell.xyx) * vec3(.1031, .1030, .0973));
+          h += dot(h, h.yzx + 33.33);
+          vec3 seed = fract((h.xxy + h.yzz) * h.zyx);
+          vec2 px = (fract(uv) - (.15 + .7*seed.xy)) / max(vec2(.001), fwidth(uv));
+          float sparkle = .8 + .2 * sin(seed.y * 50. + uTime * .85);
+          return smoothstep(threshold, 1., seed.z) * sparkle * exp(-dot(px,px)*1.65);
+        }
         void main() {
           vec3 d = normalize(vDir);
-          float e = d.y;
-          vec3 col = mix(uHorizon, uMid, smoothstep(-0.02, 0.12, e));
-          col = mix(col, uTop, smoothstep(0.12, 0.45, e));
-          // Sun: tangent frame around its direction.
-          vec3 right = normalize(cross(uSun, vec3(0.0, 1.0, 0.0)));
-          vec3 up = cross(right, uSun);
-          float a = acos(clamp(dot(d, uSun), -1.0, 1.0));
-          float ang = atan(dot(d, up), dot(d, right));
-          float aa = fwidth(a) * 1.5;
-          float disc = 1.0 - smoothstep(0.052 - aa, 0.052 + aa, a);
-          col = mix(col, vec3(0.985, 0.955, 0.89), disc * 0.9);
-          float ring = 1.0 - smoothstep(0.0, aa * 1.2 + 0.0012, abs(a - 0.053));
-          float rays = step(0.5, fract(ang / 6.28318 * 36.0)) * step(0.066, a) * step(a, mix(0.08, 0.088, step(0.5, fract(ang / 6.28318 * 18.0))));
-          col = mix(col, uInk, (ring + rays * 0.7) * 0.32);
+          float e = max(0., d.y);
+          vec2 uv = d.xz / (1. + e);
+          vec3 col = mix(uHorizon, uMid, smoothstep(.0, .105, e));
+          col = mix(col, uTop, smoothstep(.07, .23, e));
+          float band = e - .055 + .023*sin(uv.x*15.) + .022*sin(uv.y*23.);
+          col += vec3(.001,.007,.023) * exp(-band*band*220.);
+          float light = stars(uv*69., .86) * .28 + stars(uv*171., .91) * .09;
+          col += vec3(.63,.81,1.) * light * smoothstep(.013,.088,e);
           gl_FragColor = vec4(col, 1.0);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
@@ -185,12 +211,13 @@ export class HarborSky {
     this.mesh.renderOrder = -10;
   }
 
-  update(camera: THREE.Camera) {
+  update(camera: THREE.Camera, time: number) {
+    (this.mesh.material as THREE.ShaderMaterial).uniforms.uTime.value = time;
     this.mesh.position.copy(camera.position);
   }
 }
 
-/** A dashed cobalt route ribbon lying on the water, drawn progressively. */
+/** A dashed mint route ribbon lying on the water, drawn progressively. */
 export class RouteRibbon {
   readonly mesh: THREE.Mesh;
   readonly uniforms: Record<string, THREE.IUniform>;
@@ -228,7 +255,7 @@ export class RouteRibbon {
       uLength: { value: length },
       uDash: { value: options.dash ?? 0.9 },
       uOpacity: { value: options.opacity ?? 1 },
-      uColor: { value: new THREE.Color(HarborTheme.ACCENT) }
+      uColor: { value: new THREE.Color(HarborTheme.SIGNAL) }
     };
     const material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
@@ -313,15 +340,15 @@ class RadialTextures {
       g.addColorStop(0.55, "rgba(34,37,43,0.22)");
       g.addColorStop(1, "rgba(34,37,43,0)");
     } else if (kind === "foam") {
-      g.addColorStop(0, "rgba(255,253,246,0)");
-      g.addColorStop(0.62, "rgba(255,253,246,0)");
-      g.addColorStop(0.74, "rgba(255,253,246,0.95)");
-      g.addColorStop(0.84, "rgba(255,253,246,0.35)");
-      g.addColorStop(1, "rgba(255,253,246,0)");
+      g.addColorStop(0, "rgba(183,251,255,0)");
+      g.addColorStop(0.62, "rgba(183,251,255,0)");
+      g.addColorStop(0.74, "rgba(183,251,255,0.95)");
+      g.addColorStop(0.84, "rgba(183,251,255,0.35)");
+      g.addColorStop(1, "rgba(183,251,255,0)");
     } else {
-      g.addColorStop(0, "rgba(255,236,190,0.9)");
-      g.addColorStop(0.4, "rgba(255,230,170,0.35)");
-      g.addColorStop(1, "rgba(255,230,170,0)");
+      g.addColorStop(0, "rgba(179,255,243,0.9)");
+      g.addColorStop(0.4, "rgba(118,247,255,0.35)");
+      g.addColorStop(1, "rgba(118,247,255,0)");
     }
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, size, size);
@@ -344,12 +371,12 @@ class RadialTextures {
       const t = (w - x) / w;
       const fade = Math.pow(1 - t, 2);
       // The churned trail right astern.
-      ctx.fillStyle = `rgba(255,253,246,${(0.55 * fade * fade).toFixed(3)})`;
+      ctx.fillStyle = `rgba(183,251,255,${(0.55 * fade * fade).toFixed(3)})`;
       const trail = 6 + t * 14;
       ctx.fillRect(x, h / 2 - trail, 2, trail * 2);
       // The two arms, broken by the swell.
       const swell = 0.75 + 0.25 * Math.sin(t * 38);
-      ctx.fillStyle = `rgba(255,253,246,${(0.85 * fade * swell).toFixed(3)})`;
+      ctx.fillStyle = `rgba(183,251,255,${(0.85 * fade * swell).toFixed(3)})`;
       const spread = 8 + t * 50 + Math.sin(t * 23) * 2;
       const arm = 3 + t * 6;
       ctx.fillRect(x, h / 2 - spread - arm / 2, 2, arm);
@@ -403,7 +430,7 @@ export class WaterDecal {
   /** A billboard glow (lamps, lit windows). */
   static glow(size: number, opacity = 0.8): THREE.Sprite {
     const sprite = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: RadialTextures.get("glow"), transparent: true, opacity, depthWrite: false, fog: true })
+      new THREE.SpriteMaterial({ map: RadialTextures.get("glow"), blending: THREE.AdditiveBlending, transparent: true, opacity, depthWrite: false, fog: false })
     );
     sprite.scale.set(size, size, 1);
     return sprite;
@@ -415,19 +442,28 @@ export class LighthouseBeam {
   readonly group = new THREE.Group();
 
   constructor(length = 16, radius = 1.6) {
-    const geometry = new THREE.ConeGeometry(radius, length, 20, 1, true);
+    const geometry = new THREE.ConeGeometry(radius, length, 64, 1, true);
     // Apex at the lamp, opening outward along +x.
     geometry.translate(0, -length / 2, 0);
     geometry.rotateZ(Math.PI / 2);
     const material = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
+      blending: THREE.AdditiveBlending,
       uniforms: { uColor: { value: new THREE.Color(HarborTheme.LAMP) }, uLength: { value: length } },
       vertexShader: /* glsl */ `
         varying float vAlong;
+        varying float vEdge;
         void main() {
           vAlong = position.x;
+          // The edge softens relative to the projected cone even when the
+          // camera is nearly aligned with the beam illuminating the buoy.
+          vec3 axis = normalize(modelViewMatrix[0].xyz);
+          vec3 toCamera = -modelViewMatrix[3].xyz;
+          vec3 side = toCamera - axis * dot(toCamera,axis);
+          vec3 radial = normalize(normalMatrix * vec3(0.,normal.yz));
+          vEdge = dot(radial, side) / max(.001,length(side));
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
@@ -435,9 +471,10 @@ export class LighthouseBeam {
         uniform vec3 uColor;
         uniform float uLength;
         varying float vAlong;
+        varying float vEdge;
         void main() {
           float t = clamp(vAlong / uLength, 0.0, 1.0);
-          float a = (1.0 - t) * (1.0 - t) * 0.42;
+          float a = pow(max(0., 1. - t), 1.55) * smoothstep(.06,.96,vEdge) * .51;
           gl_FragColor = vec4(uColor, a);
           #include <colorspace_fragment>
         }

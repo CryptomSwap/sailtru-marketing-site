@@ -1,0 +1,150 @@
+/* The submerged palette starts after the last camera stop. */
+.harbor .harbor-main { background: #020918; }
+.harbor :is(.hb-sec, .hb-footer, .hh:not(.is-on-water)) {
+  --paper: #041127;
+  --paper-2: #0a1a34;
+  --card: #0b213d;
+  --ink: #f2f8ff;
+  --ink-2: #c1d3ea;
+  --ink-3: #9fb6d4;
+  --rule: #99c9ff30;
+  --cobalt: #82dcff;
+  --cobalt-deep: #92f5e5;
+  --cobalt-wash: #102749;
+  --display: var(--sans);
+  color: var(--ink);
+  color-scheme: dark;
+}
+.harbor .hh:not(.is-on-water) { background: #030d20; }
+.harbor .hh:not(.is-on-water) .hh__active-pill { background: #ffffff18; }
+.harbor .hb-sec .hb-title {
+  font-family: var(--sans);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 560;
+  text-wrap: balance;
+}
+.harbor .hb-title :is(.hb-title__accent,em) { color: #9cf9eb; font-style: normal; }
+.harbor .hb-sec .hb-eyebrow { color: #88d9ff; line-height: 1.4; }
+.harbor .hb-team .hb-eyebrow { text-transform: none; letter-spacing: .04em; }
+.harbor .hb-sec .hs-btn {
+  border-radius: 999px;
+  font-weight: 620;
+  min-height: 50px;
+  box-shadow: none;
+}
+.harbor .hb-sec .hs-btn--primary {
+  color: white;
+  border: 1px solid #81a6ff80;
+  background: #2855db;
+}
+.harbor .hb-sec .hs-btn--primary:hover { background: #3568ee; transform: translateY(-2px); }
+.harbor .hb-sec { border-color: var(--rule); }
+.harbor .hb-sample {
+  border: none;
+  padding-top: 0;
+  background: linear-gradient(#020918,#06152e 34rem,#040d1f);
+}
+.harbor .hb-faq :is(.hb-faq__list, .hb-faq__item) { border-color: var(--rule); }
+.harbor .hb-team {
+  background: radial-gradient(ellipse at 14% 32%, #07394860,transparent 55%), linear-gradient(#040d1f,#030a19);
+}
+.hb-team .client-results { margin-bottom: clamp(5rem,10vw,9rem); }
+.harbor .hb-team__top { border-color: var(--rule); }
+.harbor .hb-team .hb-lede { color: var(--ink-2); }
+.harbor .hb-team .hb-title { font-size: clamp(2rem,3.4vw,3.1rem); }
+.harbor .hb-faq { background: linear-gradient(#030a19,#020816); }
+.harbor .hb-faq__cta { display: flex; width: fit-content; padding-block: .65rem; gap: .45rem; }
+.harbor .hb-faq__intro .hb-title { margin-bottom: 1.2rem; }
+.harbor .hb-faq__trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.45rem 0; width: 100%; text-align: start;
+  font-size: clamp(1.1rem,1.52vw,1.3rem); font-weight: 550; line-height: 1.35; cursor: pointer;
+}
+.harbor .hb-faq__trigger:is(:hover,[aria-expanded="true"]) { color: var(--cobalt-deep); }
+.hb-faq__trigger[aria-expanded="true"] .hb-faq__icon::after { opacity: 0; }
+.hb-faq__panel { overflow: hidden; }
+.harbor .hb-sec.hb-close {
+  background: radial-gradient(ellipse at 50% 85%,#052950a1,transparent 65%),linear-gradient(#020816,#01040b);
+  border-top: 0;
+}
+.harbor .hb-close__inner { position: relative; }
+.harbor .hb-footer { background: #01040b; padding-block: 2.5rem; }
+@media (max-width: 760px) {
+  .harbor .hb-sec .hb-title { letter-spacing: -.035em; }
+}
+[dir="rtl"] .harbor .hb-sec .hb-title { letter-spacing: -.02em; }
+.harbor .hb-close__aurora { opacity: .35; }
+.harbor .hb-footer__mark { width: 2rem; height: 2rem; scale: 2; }
+.harbor .hb-team .client-results a { color: var(--cobalt-deep); }
+.harbor .hb-close .hb-title { max-width: 16em; }
+.harbor .hb-close .hb-title em { display: block; }
+.harbor .hb-footer__nap { width: auto; }
+.harbor .hb-footer__nap, .harbor .hb-footer__tag, .harbor .hb-footer ul { font-size: .94rem; }
+.harbor .hb-footer__nap a { font-weight: 500; }
+.harbor .hb-footer__rights { color: var(--ink-3); }
+.harbor .hb-footer__tag { gap: .65rem; }
+@media (min-width: 961px) {
+  .harbor .hb-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: .9rem;
+  }
+  .harbor .hb-footer__inner :is(.hb-footer__nap,.hb-footer__rights) { justify-self: end; }
+  .harbor .hb-footer ul { column-gap: clamp(1rem, 2vw, 2rem); }
+}
+@media (max-width: 640px) {
+  .harbor .hb-footer__tag { align-items: center; flex-wrap: wrap; column-gap: .4rem; }
+  .harbor .hb-footer__nap { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+}
+
+/* The submerged view stays behind the start of the example. Its background
+   becomes fully opaque before the sticky stage leaves the viewport. */
+@media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hs[data-dive] .hs-descent { height: 108svh; }
+  .harbor .hs-stage::after,
+  .harbor .hs-stage .hs-overlays,
+  .harbor .hs-stage .hs-stage__veil {
+    opacity: var(--above-water, 1);
+    transition: none;
+  }
+  .harbor .hs[data-arriving=true] .hs-stage .hs-stage__veil { opacity: 0; }
+  .harbor .hs[data-dive] + .hb-sample { --overlap: 76svh; }
+}
+
+@media (max-width: 959px) and (prefers-reduced-motion: no-preference),
+       (max-height: 599px) and (prefers-reduced-motion: no-preference) {
+  /* Reserve the final shot before the mobile canvas mounts. Changes to its
+     height after anchor navigation would move the examples under the reader. */
+  .harbor .hs[data-dive] {
+    & .hj-chapter.hs-step--review { padding-bottom: 0; }
+    & .hs-step--review .hs-step__pin { max-width: none; display: flex; flex-direction: column; gap: 0; }
+    & .hs-step--review .hs-step__copy { position: static; }
+    & .hj-deck .hj-chapter.hs-step--review .hs-step__demo {
+      order: 3;
+      max-width: none;
+      display: block;
+      margin: 1.5rem calc(-1 * var(--gutter)) 0;
+      width: calc(100% + 2 * var(--gutter));
+      height: 165svh;
+      flex: none;
+    }
+    & .hj-deck .hs-step--review .hs-vignette {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      max-height: none;
+      aspect-ratio: auto;
+      margin: 0;
+      animation: none;
+      mask-image: linear-gradient(transparent, black 13% 85%, transparent);
+    }
+    & + .hb-sample { --overlap: 70svh; }
+  }
+}
+
+.harbor .hs[data-dive] + .hb-sample {
+  margin-top: calc(-1 * var(--overlap, 0px));
+  background: linear-gradient(transparent, #06152e min(var(--overlap, 0px), 35rem), #040d1f);
+}

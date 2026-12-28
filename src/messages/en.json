@@ -80,10 +80,22 @@
           "outputTitle": "Northwind · Qualified opportunity",
           "outputBody": "40-person office move planned for March. Strong fit. Ask for the floor plan and budget before preparing the proposal.",
           "steps": [
-            { "title": "Read the submission", "detail": "Extract company, need, timing, and missing fields." },
-            { "title": "Research the account", "detail": "Check the website, headcount, location, and current office." },
-            { "title": "Score fit", "detail": "Apply your qualification rules and explain the score." },
-            { "title": "Stage the handoff", "detail": "Draft the CRM deal, follow-up, and owner task for approval." }
+            {
+              "title": "Read the submission",
+              "detail": "Extract company, need, timing, and missing fields."
+            },
+            {
+              "title": "Research the account",
+              "detail": "Check the website, headcount, location, and current office."
+            },
+            {
+              "title": "Score fit",
+              "detail": "Apply your qualification rules and explain the score."
+            },
+            {
+              "title": "Stage the handoff",
+              "detail": "Draft the CRM deal, follow-up, and owner task for approval."
+            }
           ]
         },
         "support": {
@@ -96,10 +108,22 @@
           "outputTitle": "Cited reply staged for review",
           "outputBody": "A source-backed reply has been drafted from approved docs. The uncertain delivery detail is flagged for human sign-off.",
           "steps": [
-            { "title": "Triage the ticket", "detail": "Detect urgency, account tier, and customer intent." },
-            { "title": "Search company context", "detail": "Pull from approved policies, product docs, and past resolutions." },
-            { "title": "Draft with citations", "detail": "Write the reply and attach every source used." },
-            { "title": "Escalate edge cases", "detail": "Flag unresolved details for the right owner before sending." }
+            {
+              "title": "Triage the ticket",
+              "detail": "Detect urgency, account tier, and customer intent."
+            },
+            {
+              "title": "Search company context",
+              "detail": "Pull from approved policies, product docs, and past resolutions."
+            },
+            {
+              "title": "Draft with citations",
+              "detail": "Write the reply and attach every source used."
+            },
+            {
+              "title": "Escalate edge cases",
+              "detail": "Flag unresolved details for the right owner before sending."
+            }
           ]
         },
         "watch": {
@@ -112,10 +136,22 @@
           "outputTitle": "Three shifts worth acting on",
           "outputBody": "A rival launched an office-design page, earned two new Answer Engine citations, and updated its positioning. Suggested response attached.",
           "steps": [
-            { "title": "Monitor tracked rivals", "detail": "Watch their sites, campaigns, and AI Visibility." },
-            { "title": "Filter signal from noise", "detail": "Flag positioning, offer, and citation shifts." },
-            { "title": "Explain the impact", "detail": "Connect each move to your tracked prompts and current plan." },
-            { "title": "Stage a response", "detail": "Draft the counter-action and send the weekly Slack brief." }
+            {
+              "title": "Monitor tracked rivals",
+              "detail": "Watch their sites, campaigns, and AI Visibility."
+            },
+            {
+              "title": "Filter signal from noise",
+              "detail": "Flag positioning, offer, and citation shifts."
+            },
+            {
+              "title": "Explain the impact",
+              "detail": "Connect each move to your tracked prompts and current plan."
+            },
+            {
+              "title": "Stage a response",
+              "detail": "Draft the counter-action and send the weekly Slack brief."
+            }
           ]
         }
       },
@@ -126,7 +162,12 @@
       "socialProfiles": "Social channels",
       "competitorResearch": "Competitor benchmark",
       "threeCompetitors": "3 rivals scanned",
-      "studioAgentSteps": ["Ingest brand context", "Spot content & citation gaps", "Set creative direction", "Stage assets for review"],
+      "studioAgentSteps": [
+        "Ingest brand context",
+        "Spot content & citation gaps",
+        "Set creative direction",
+        "Stage assets for review"
+      ],
       "campaignWorkspace": "Campaign workspace",
       "springCampaign": "Spring launch",
       "agentDecision": "Agent-selected angle",
@@ -248,7 +289,7 @@
       "agentOpsQ": "Reads the question",
       "agentOpsA": "Drafts from approved docs",
       "agentOpsLog": "Logs every source",
-      "studioLead": "SailTru Studio pairs your campaign agent with creative execution.",
+      "studioLead": "Sailtru Studio pairs your campaign agent with creative execution.",
       "studioHow": "One brand brief becomes paid ads, social cutdowns, and the landing page they send buyers to.",
       "studioStep": "Step {n}",
       "offerAds": "Paid creative",
@@ -322,18 +363,19 @@
     },
     "title": "Be the one AI recommends.",
     "accent": "Build what actually works.",
-    "intro": "See how ChatGPT, Perplexity, and Google describe your business, build custom AI workflows your team trusts, and launch campaigns with SailTru Studio.",
+    "intro": "See how ChatGPT, Perplexity, and Google describe your business, build custom AI workflows your team trusts, and launch campaigns with Sailtru Studio.",
     "services": "Choose an area",
     "meta": {
-      "title": "SailTru | AI Search, Custom AI & Studio",
-      "description": "See how buyers find you in Google and AI search, fix what slows your site down, and build custom AI workflows and campaigns that actually ship."
+      "title": "SEO & AI Search Optimization Services | Sailtru",
+      "description": "Sailtru finds where competitors appear ahead of you in Google Search and AI answers, then updates your website’s content and code to improve your visibility."
     },
     "analysis": {
       "label": "Search & AI",
       "lead": "Be the one\n[[AI recommends.]]",
       "accent": "",
-      "line": "See how ChatGPT, Perplexity, and Google describe you — and what to fix first.",
-      "report": "See a sample report"
+      "line": "<strong>Rank higher in search. Get cited in AI answers.</strong> We pinpoint what’s holding you back and implement the changes.",
+      "report": "Try the demo",
+      "cta": "Request a review"
     },
     "solutions": {
       "label": "Custom AI",
@@ -345,23 +387,57 @@
       "brief": "The workflow we want help automating is: "
     },
     "studio": {
-      "label": "SailTru Studio",
+      "label": "Sailtru Studio",
       "lead": "Campaigns that actually\n[[sound like you.]]",
       "accent": "",
-      "line": "Using your website, social channels, and competitor research, SailTru Studio turns what sets you apart into video ads, social posts, and landing pages ready for your review.",
+      "line": "Using your website, social channels, and competitor research, Sailtru Studio turns what sets you apart into video ads, social posts, and landing pages ready for your review.",
       "cta": "Start a Studio setup",
-      "subject": "SailTru Studio setup",
+      "subject": "Sailtru Studio setup",
       "brief": "Our website, social channels, and what we want to create (video ads, social content, or landing pages): "
     },
-    "proof": "Laba Records: +275% traffic after SailTru shipped the site work. Read the review."
+    "proof": "Website traffic at Laba Records",
+    "scan": {
+      "label": "Website address",
+      "placeholder": "yourdomain.com",
+      "submit": "Scan for free",
+      "ready": "Ready to scan",
+      "clear": "Clear website address",
+      "hint": "The free scan checks your homepage title, description, main heading and structured data.",
+      "invalid": "Enter a domain like example.com.",
+      "report": "Homepage check",
+      "close": "Close results",
+      "loading": "Checking your homepage…",
+      "limited": "Too many scans. Try again in a minute.",
+      "unavailable": "We couldn’t read this homepage.",
+      "retry": "Check the address or ask us to review the site with you.",
+      "summary": "{count} of {total} signals found",
+      "scope": "We checked the public HTML. Content added later by JavaScript may be missing here.",
+      "found": "Found",
+      "missing": "Not found",
+      "fields": {
+        "title": "Page title",
+        "description": "Meta description",
+        "heading": "Main heading",
+        "schema": "Structured data (JSON-LD)"
+      },
+      "tips": {
+        "title": "Include your brand and the product or service people search for in your page title.",
+        "description": "Write a short summary of who you help and what you offer.",
+        "heading": "Use a clear H1 that tells visitors what you do.",
+        "schema": "Describe your business in JSON-LD with a name, website and relevant type."
+      },
+      "next": "Want to see which brands AI recommends when buyers search for what you offer?",
+      "again": "Scan another site"
+    },
+    "attribution": "Client-reported after our updates"
   },
   "metadata": {
-    "title": "SailTru | AI Search, Custom AI & Studio",
-    "description": "SailTru shows where you lose buyers in Google, ChatGPT, and on your own site, then builds the fixes, custom AI workflows, and campaigns."
+    "title": "Sailtru | AI Search, Custom AI & Studio",
+    "description": "Sailtru shows where you lose buyers in Google, ChatGPT, and on your own site, then builds the fixes, custom AI workflows, and campaigns."
   },
   "common": {
     "skipToContent": "Skip to main content",
-    "brandHome": "SailTru home",
+    "brandHome": "Sailtru home",
     "primaryNav": "Primary navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
@@ -377,12 +453,13 @@
     "approach": "Approach",
     "proof": "Work",
     "about": "About",
-    "beginDiagnosis": "Check my site",
+    "beginDiagnosis": "Request a review",
     "work": "Work",
-    "contact": "Contact"
+    "contact": "Contact",
+    "project": "Discuss a project"
   },
   "hero": {
-    "railLabel": "Search & AI · Custom AI · SailTru Studio",
+    "railLabel": "Search & AI · Custom AI · Sailtru Studio",
     "headlineAria": "Be the one AI recommends.",
     "headlineLineA": "Be the one",
     "headlineLineB": "AI recommends.",
@@ -397,8 +474,8 @@
       "subtitle": "See how ChatGPT, Perplexity, and Google talk about your business, where your site loses visitors, and what to fix first.",
       "cta": "Check my site",
       "credibility": {
-        "stem": "Checked across",
-        "aria": "Checked across {brands}"
+        "stem": "Full analysis covers",
+        "aria": "Our full analysis covers {brands}. The free scan checks website HTML."
       }
     },
     "urlScan": {
@@ -464,7 +541,7 @@
     "index": "04",
     "kicker": "Audit coverage",
     "title": "Visibility and conversion work as one system.",
-    "description": "SailTru audits every layer together—from Google SEO and Answer Engine citations to page speed, proof, and conversion flow.",
+    "description": "Sailtru audits every layer together—from Google SEO and Answer Engine citations to page speed, proof, and conversion flow.",
     "navLabel": "Audit layers",
     "layers": [
       "AI Visibility (AEO)",
@@ -482,7 +559,7 @@
     "index": "05",
     "kicker": "Capabilities",
     "title": "Audits start the work. Shipped systems win.",
-    "description": "We partner with teams end-to-end—from AEO and website audits to custom AI agent workflows, software, and SailTru Studio.",
+    "description": "We partner with teams end-to-end—from AEO and website audits to custom AI agent workflows, software, and Sailtru Studio.",
     "paths": [
       {
         "title": "AEO & conversion audits",
@@ -497,7 +574,7 @@
         "body": "Specialist agents and automations wired into your stack—researching, drafting, and staging work with human approval gates."
       },
       {
-        "title": "Websites, apps & SailTru Studio",
+        "title": "Websites, apps & Sailtru Studio",
         "body": "High-converting pages, internal tools, and AI-powered creative campaigns built around how your business actually grows."
       }
     ]
@@ -510,8 +587,8 @@
     "stats": [],
     "metric": "+275% traffic",
     "metricLabel": "Laba Records",
-    "implementNote": "SailTru doesn't stop at an audit. We ship the improvements and track the impact.",
-    "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+    "implementNote": "Sailtru doesn't stop at an audit. We ship the improvements and track the impact.",
+    "quote": "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
     "attribution": "Laba Records",
     "logos": []
   },
@@ -523,7 +600,7 @@
     "steps": [
       {
         "label": "Onboard",
-        "body": "Align on your market, tracked prompts, growth priorities, and where AEO, Custom AI, or SailTru Studio fits."
+        "body": "Align on your market, tracked prompts, growth priorities, and where AEO, Custom AI, or Sailtru Studio fits."
       },
       {
         "label": "Baseline",
@@ -546,32 +623,32 @@
     "body": "Book a demo or email us. Share your website and what you want to win next.",
     "button": "Book a demo",
     "observeCta": "Run AEO scan",
-    "buildCta": "Build with SailTru",
+    "buildCta": "Build with Sailtru",
     "note": "team@sailtru.com · Calendly available",
     "calendlyUrl": "https://calendly.com/sailtrue",
     "email": "team@sailtru.com"
   },
   "whatsapp": {
     "label": "WhatsApp",
-    "ariaLabel": "Contact SailTru on WhatsApp"
+    "ariaLabel": "Contact Sailtru on WhatsApp"
   },
   "contactFab": {
     "groupLabel": "Contact and social links",
-    "whatsappAria": "Contact SailTru on WhatsApp",
+    "whatsappAria": "Contact Sailtru on WhatsApp",
     "telegramAria": "Message Tom on Telegram",
-    "linkedinAria": "SailTru on LinkedIn",
-    "instagramAria": "SailTru on Instagram"
+    "linkedinAria": "Sailtru on LinkedIn",
+    "instagramAria": "Sailtru on Instagram"
   },
   "servicesPage": {
     "metadata": {
-      "title": "What we do | SailTru",
-      "description": "Search and AI visibility, website and conversion fixes, custom AI workflows, and SailTru Studio. One team from audit to launch."
+      "title": "What we do | Sailtru",
+      "description": "Search and AI visibility, website and conversion fixes, custom AI workflows, and Sailtru Studio. One team from audit to launch."
     },
     "hero": {
       "kicker": "What we do",
-      "title": "From search clarity to [[working AI systems.]]",
-      "body": "SailTru helps teams show up in Google and Answer Engines, convert more of those visits, and ship Custom AI plus SailTru Studio campaigns. You get a ranked plan from live evidence, then pages, workflows, and creative that actually go live.",
-      "cta": "Book a call"
+      "title": "Get found. [[Get chosen.]]",
+      "body": "We find out where competitors win recommendations, build the pages buyers need and connect new enquiries to your team.",
+      "cta": "Discuss a project"
     },
     "philosophy": {
       "kicker": "How we work",
@@ -620,7 +697,7 @@
           ]
         },
         {
-          "title": "Websites & SailTru Studio",
+          "title": "Websites & Sailtru Studio",
           "body": "Fast, clear landing pages, internal tools, and video or social campaigns grounded in how your business actually sounds.",
           "features": [
             "Focused service pages",
@@ -634,37 +711,37 @@
     },
     "process": {
       "index": "02",
-      "kicker": "Our process",
-      "title": "How we work",
+      "kicker": "Example project",
+      "title": "Which invoicing software works across currencies?",
       "railLabel": "Engagement process",
       "steps": [
         {
-          "label": "Check",
-          "title": "See where things actually stand",
-          "body": "We review your live site, search and AI answers, competitors, and daily bottlenecks, then rank what is worth fixing first."
+          "label": "Buyer question",
+          "title": "“Can I invoice in euros and get paid in dollars?”",
+          "body": "A business selling overseas is comparing invoicing tools. Your product supports both currencies, but the answer only mentions two competitors."
         },
         {
-          "label": "Build",
-          "title": "Ship the highest-value fixes",
-          "body": "Updated pages, technical SEO and schema fixes, custom AI workflows, or Studio campaigns. Clear scope, one owner, real launch dates."
+          "label": "Sources",
+          "title": "The competitor shows how it works.",
+          "body": "Your pricing page lists multi-currency support. The guide cited in the answer explains which currencies are supported and how exchange rates are applied."
         },
         {
-          "label": "Connect",
-          "title": "Fit cleanly into your tools",
-          "body": "We do not build isolated demos. Everything plugs into your CRM, Slack, inbox, and CMS with clear review steps your team trusts."
+          "label": "Implementation",
+          "title": "Show one transaction from start to finish.",
+          "body": "We build a public guide with a sample invoice, supported currencies and verified conversion rules. We link it from pricing and give buyers a way to try it."
         },
         {
-          "label": "Follow up",
-          "title": "Compare results against day one",
-          "body": "We check real numbers against the baseline we saved, keep what worked, adjust what did not, and pick the next move."
+          "label": "Measurement",
+          "title": "Check the answer and the sign-ups.",
+          "body": "We repeat the question and record whether the guide earns a citation. Separately, we track how many buyers visit the guide and how many start a trial."
         }
       ]
     },
     "outcomes": {
       "index": "03",
       "kicker": "Results",
-      "title": "Real work, honestly reported.",
-      "description": "Verified client outcomes we have permission to share. We never publish numbers we cannot stand behind.",
+      "title": "What changed for Laba Records",
+      "description": "Laba Records reported these results after our work on its website.",
       "cards": [
         {
           "title": "Laba Records",
@@ -680,8 +757,8 @@
     "contact": {
       "index": "04",
       "kicker": "Contact",
-      "title": "Tell us what you’re trying to fix.",
-      "body": "Send over your website and what you want help with: a search and AI audit, site updates, a custom AI workflow, or SailTru Studio. We will reply with a straight answer and a practical next step.",
+      "title": "Where should we start?",
+      "body": "Share your website and the decision your customers are trying to make. We’ll help you choose a starting point.",
       "emailCta": "Email us",
       "whatsappCta": "WhatsApp",
       "note": "Typical response · within 2 business days"
@@ -750,84 +827,108 @@
   },
   "homeTestimonial": {
     "ariaLabel": "Client testimonial",
-    "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+    "quote": "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
     "attribution": "Laba Records",
     "moreLink": "See client stories"
   },
   "howWeWorkPage": {
     "metadata": {
-      "title": "How we work | SailTru",
-      "description": "How SailTru checks your search and AI presence, builds fixes and custom AI workflows, and checks what actually improved."
+      "title": "How we work | Sailtru",
+      "description": "How Sailtru checks your search and AI presence, builds fixes and custom AI workflows, and checks what actually improved."
     },
     "index": "01",
     "kicker": "How we work",
-    "title": "We find what’s broken, then [[help you fix it.]]",
-    "intro": "First we check where you lose buyers in Google, AI tools, and on your own site. Then we rank the fixes and build them with your team.",
+    "title": "From a buyer’s question [[to a live change.]]",
+    "intro": "You see the same evidence we do. We decide together what deserves attention, then our team builds it and measures the result.",
     "sections": {
       "loop": {
-        "title": "Check, prioritize, build",
-        "body": "See how buyers find you today. Pick the highest-value fixes first. Launch the updates and check the results."
+        "title": "Choose the questions",
+        "body": "We start with the comparisons buyers make before a purchase. We record which brands appear and which websites earn links."
       },
       "diagnosis": {
-        "title": "Audits backed by real screenshots",
-        "body": "We test real buyer questions, review your live pages, and compare local competitors so every recommendation comes with proof."
+        "title": "Compare the sources",
+        "body": "We open the pages AI cites. If a competitor explains pricing or compatibility better, we show you exactly what’s missing on your site."
       },
       "implementation": {
-        "title": "Working systems with human review",
-        "body": "We build updated web pages, cleaner schema, custom AI workflows, and Studio campaigns, with your team approving before anything goes out."
+        "title": "Build and publish",
+        "body": "We agree on scope and cost, then build the comparison page, update the technical details or connect the enquiry form. You approve the work before launch."
       },
       "verification": {
-        "title": "Honest follow-up after launch",
-        "body": "We compare before and after against the starting numbers we agreed on, sharing clear wins and honest flat results alike."
+        "title": "Repeat the test",
+        "body": "We run the same questions again and compare mentions, citations, visits and conversions with the starting point. We report what stayed flat, too."
       }
     },
-    "cta": "Book a call"
+    "cta": "Discuss your website",
+    "nextTitle": "See the evidence behind a decision.",
+    "example": "See examples"
   },
   "contactPage": {
     "metadata": {
-      "title": "Contact | SailTru",
-      "description": "Book a call or email SailTru to review your site, scope a custom AI workflow, or set up SailTru Studio."
+      "title": "Contact | Sailtru",
+      "description": "Book a call or email Sailtru to review your site, scope a custom AI workflow, or set up Sailtru Studio."
     },
-    "index": "01",
-    "kicker": "Contact",
-    "title": "Tell us what you’re [[trying to fix.]]",
-    "intro": "Share your website and what you have in mind: a search and AI audit, a custom AI workflow, or SailTru Studio. We will get back to you with a clear, practical next step.",
-    "steps": [
-      "Share your site and what you want to improve",
-      "We take a first look at your pages and search presence",
-      "We send back a short scope and a sensible next step"
-    ],
-    "calendlyCta": "Book a time on Calendly",
-    "panelTitle": "Book a call or send a note."
+    "kicker": "Talk to Sailtru",
+    "sample": "See examples",
+    "choose": "What would you like to discuss?",
+    "review": {
+      "label": "Site & AI review",
+      "title": "Where do your buyers [[find you?]]",
+      "intro": "Send Tom your website and a question buyers ask before they decide. Together you’ll choose which answers, pages and competitors to review and agree on cost and timing.",
+      "subject": "Site and AI search review",
+      "greeting": "Hi Tom, I’d like to discuss a review of our website and AI search presence.",
+      "question": "What would a buyer ask?",
+      "hint": "Which invoicing tools support multiple currencies?"
+    },
+    "project": {
+      "label": "Build a project",
+      "title": "What do you want [[to build?]]",
+      "intro": "Bring a page, a workflow or a campaign idea directly to Tom. We’ll agree on the deliverables, timing and cost before we start. No audit required.",
+      "subject": "Project enquiry",
+      "greeting": "Hi Tom, I’d like to discuss a project with Sailtru.",
+      "question": "What should change for your team?",
+      "hint": "We want new enquiries to arrive in our CRM with a draft brief for approval."
+    },
+    "site": "Website",
+    "optionalSite": "Website (optional)",
+    "draft": "Open email draft",
+    "sendHint": "You’ll review and send the message in your app. Or email us at",
+    "calendlyCta": "Book a call with Tom"
   },
   "workPage": {
     "metadata": {
-      "title": "Work | SailTru",
-      "description": "Client stories and verified outcomes from SailTru projects."
+      "title": "Work | Sailtru",
+      "description": "Laba Records shares what changed in traffic, conversions and paying clients after working with Sailtru on its website."
     },
     "index": "01",
     "kicker": "Work",
-    "title": "What [[clients]] say about working with us.",
-    "intro": "Real words from teams we have worked with. We only share numbers when clients give us permission.",
+    "title": "More visitors. [[More paying clients.]]",
+    "intro": "For Laba Records, the question was whether the website could bring in business. Here’s what the team reported after working with Sailtru.",
     "testimonials": [
       {
-        "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+        "quote": "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
         "attribution": "Laba Records"
       }
     ],
-    "cta": "Book a call",
-    "reviewsLink": "See reviews"
+    "cta": "Request a review",
+    "reviewsLink": "See examples",
+    "resultLabel": "Client-reported results",
+    "readReview": "Read the client’s words",
+    "traffic": "Increase in website traffic",
+    "conversions": "Conversions and paying clients",
+    "limits": "These figures cover the whole website. The share attributable to AI search is unknown.",
+    "nextTitle": "What counts as growth for you?",
+    "nextBody": "For an online store it might be completed orders. For a sales team, qualified enquiries. We agree on what to measure before we change your website."
   },
   "proofCta": {
     "aria": "Client proof",
-    "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+    "quote": "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
     "attribution": "Laba Records",
-    "note": "Published with client permission. We do not invent ratings or extra testimonials.",
-    "more": "Read SailTru reviews"
+    "note": "Website project · Client-reported results",
+    "more": "Read the client review"
   },
   "nap": {
     "home": "Home",
-    "tagline": "AI Search, Custom AI & SailTru Studio.",
+    "tagline": "AI Search, Custom AI & Sailtru Studio.",
     "navLabel": "Footer",
     "services": "Services",
     "coreService": "AI Search, Custom AI & Studio",
@@ -835,121 +936,125 @@
     "reviews": "Reviews",
     "faq": "FAQ",
     "contact": "Contact",
-    "rights": "© SailTru"
+    "rights": "© Sailtru"
   },
   "aboutPage": {
     "metadata": {
-      "title": "About SailTru | AI Search, Custom AI & Studio",
-      "description": "SailTru is the team behind AI Visibility & AEO, supervised Custom AI workflows, and SailTru Studio. Founded by Tom. Evidence first, then shipped systems."
+      "title": "About Sailtru | AI Search, Custom AI & Studio",
+      "description": "Meet Tom and the Sailtru team. We study how buyers find you in search and AI answers, then build the pages and workflows that help them choose you."
     },
     "kicker": "About",
-    "title": "SailTru connects [[intelligence to execution.]]",
-    "answer": "SailTru helps companies see where they lose buyers in Google and Answer Engines, decide what to improve next, and implement the work: page and schema fixes, supervised Custom AI workflows, and SailTru Studio campaigns. The public brand is SailTru; the company name is SailTrue.",
-    "storyKicker": "What we are",
-    "storyTitle": "Not a dashboard. Not a slide-deck agency.",
-    "storyBody": "The platform gathers evidence across a company’s digital presence, market, and competitors. On top of that, SailTru builds bespoke AI systems — automations, specialist agents, and agent teams around real workflows. The question we protect: what should this business improve next, and can we implement it?",
+    "title": "The team behind [[Sailtru.]]",
+    "answer": "We study how buyers discover your business, then build the pages, tools and campaigns that help them choose you.",
+    "storyKicker": "Why Sailtru",
+    "storyTitle": "A missing recommendation is a starting point.",
+    "storyBody": "Imagine a buyer asking which product works with the software they already use. Your product does, but only a signed-in customer can see the instructions. We find gaps like that, build a public guide and check how the answer changes.",
     "pillars": {
       "observe": {
-        "title": "Observe and prioritize",
-        "body": "Live site, Google, and Answer Engine checks become a ranked action plan — not a generic SEO score."
+        "title": "Look at the answers",
+        "body": "We save the questions, the answers and the pages cited so you can see what a buyer sees."
       },
       "understand": {
-        "title": "Explain in plain language",
-        "body": "Every recommendation comes with evidence: screenshots, citations, conversion leaks, and why it matters now."
+        "title": "Explain the gap",
+        "body": "We compare your pages with the sources behind competing recommendations and highlight missing details."
       },
       "build": {
-        "title": "Ship, then measure",
-        "body": "Pages, schema, Custom AI, and Studio campaigns go live with human approval. Then we compare against the baseline."
+        "title": "Put the work live",
+        "body": "With your approval we publish the changes, repeat the search and check the impact on enquiries or sales."
       }
     },
     "bioKicker": "Who you talk to",
-    "bioTitle": "{name} founded SailTru.",
-    "bioBody": "{name} is the founder you reach on Telegram, WhatsApp, email, and Calendly. SailTru stays a practitioner-led studio: audits, implementation, and follow-up from the same team — not a self-serve free trial.",
+    "bioTitle": "{name} founded Sailtru.",
+    "bioBody": "{name} is your first point of contact. Tell him where customers get stuck or which competitor keeps appearing ahead of you. Together you’ll decide what’s worth changing first.",
     "telegram": "Message Tom on Telegram",
-    "ctaTitle": "Talk before you commit to a build.",
-    "ctaBody": "Share the website and whether you need AI Search visibility, a Custom AI workflow, or SailTru Studio.",
-    "cta": "Contact SailTru"
+    "ctaTitle": "Bring us a question buyers ask.",
+    "ctaBody": "A website address and one example are enough to start the conversation.",
+    "cta": "Contact Sailtru"
   },
   "reviewsPage": {
     "metadata": {
-      "title": "SailTru reviews | Client proof",
-      "description": "Client-permitted outcomes from SailTru work. Laba Records: +275% traffic and roughly 10× more conversions."
+      "title": "Sailtru reviews | Client proof",
+      "description": "Client-permitted outcomes from Sailtru work. Laba Records: +275% traffic and roughly 10× more conversions."
     },
     "kicker": "Reviews",
-    "title": "Proof we have [[permission to share.]]",
-    "answer": "SailTru only publishes client numbers with permission. The review below is from Laba Records after SailTru turned their website into a growth channel: +275% traffic and roughly 10× more conversions and paying clients.",
-    "transparency": "No star aggregate is shown because we do not collect public star ratings. If a result is not listed here, we have not been given permission to publish it.",
+    "title": "In the words of [[Laba Records.]]",
+    "answer": "What changed when a record label put its website to work bringing in new clients?",
+    "transparency": "Client review · Website performance",
     "testimonials": [
       {
-        "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
+        "quote": "Sailtru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
         "attribution": "Laba Records",
         "metric": "+275% traffic"
       }
     ],
-    "ctaTitle": "Want the same kind of evidence on your site?",
-    "cta": "Start an enquiry"
+    "ctaTitle": "Which pages bring you customers?",
+    "cta": "Request a review"
   },
   "faqPage": {
     "metadata": {
-      "title": "AI Search, Custom AI & Studio FAQ | SailTru",
-      "description": "Direct answers on SailTru audits, AEO vs SEO, Custom AI approval gates, SailTru Studio, and how impact is measured."
+      "title": "AI Search, Custom AI & Studio FAQ | Sailtru",
+      "description": "Direct answers on Sailtru audits, AEO vs SEO, Custom AI approval gates, Sailtru Studio, and how impact is measured."
     },
     "kicker": "FAQ",
-    "title": "Straight answers [[before you book.]]",
-    "answer": "SailTru audits live sites and Answer Engines, then ships SEO/AEO fixes, supervised Custom AI, and SailTru Studio campaigns. You do not need an audit first if you already know the workflow or campaign to build. Rankings are never guaranteed.",
-    "listTitle": "High-intent questions",
+    "title": "Questions about [[working together.]]",
+    "answer": "How we check AI answers, what we can build and how we measure the difference after launch.",
+    "listTitle": "What would you like to know?",
     "items": [
       {
-        "q": "What does SailTru actually do?",
-        "a": "SailTru measures how your brand appears in Google and Answer Engines (ChatGPT, Perplexity, Claude, Gemini, Google AI Overviews), ranks what to fix, and implements the work: pages, schema, Custom AI workflows, and SailTru Studio campaigns."
+        "q": "What happens when I request a review?",
+        "a": "Send your site and a buyer question by email or WhatsApp, or book a call. Tom reviews the request with you. We agree on scope, cost and timing before starting the audit. Implementation is optional."
       },
       {
-        "q": "What do you actually check in an audit?",
-        "a": "We review your live website, Google SEO, competitors, and how ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business. You get a ranked list of what is holding back visibility and enquiries, with screenshots for every point."
+        "q": "What’s the difference between a mention and a citation?",
+        "a": "A mention is your brand’s name in an answer. A citation is a link to your website as a source. AI can name you without linking to you, or cite your guide while recommending a competitor. We track both separately."
       },
       {
-        "q": "What’s the difference between AEO and SEO?",
-        "a": "SEO helps your pages show up in Google search results. AEO (Answer Engine Optimization) helps AI tools understand your business and recommend you accurately. We work on both together because they reinforce each other."
+        "q": "Will Sailtru make the changes?",
+        "a": "Yes. Once we agree on scope and cost, we can build pages, resolve technical issues and connect your website to your tools. You approve the work before launch. Your own team can also take on any part of the plan."
       },
       {
-        "q": "Do we have to do an audit before building Custom AI or Studio?",
-        "a": "No. If you already know the workflow you want automated or the campaign system you need in SailTru Studio, tell us what you have in mind and we will scope the project directly."
+        "q": "How do you compare us with competitors?",
+        "a": "We ask the same buyer questions across multiple AI tools, record who gets recommended and open the cited pages. Then we compare their product details, examples and pricing with what buyers can find on your website."
       },
       {
-        "q": "How do you make sure custom AI doesn’t send something off-brand?",
-        "a": "Every workflow pulls from your approved company docs and past work, and stops at a human review step. The AI handles the research and first draft; your team approves before anything reaches a client or updates your CRM."
+        "q": "Can you guarantee a recommendation?",
+        "a": "No. Answers vary across providers and even between repeated searches. We retest the same questions to see whether your visibility changes over time."
       },
       {
-        "q": "What does SailTru actually build?",
-        "a": "Three things that work together: clearer web pages built for search and AI, custom AI workflows wired into your CRM and inbox, and SailTru Studio campaigns (video ads, social content, and landing pages)."
+        "q": "How do you know if it brings in customers?",
+        "a": "We look at mentions and links alongside referral visits, purchases and qualified enquiries. When a sale can’t be traced to a particular source, we say so."
       },
       {
-        "q": "How do we know if the work actually paid off?",
-        "a": "Before launching, we record starting numbers: search and AI visibility, page speed, and enquiries. Then we compare before and after over an agreed window and report what moved honestly, without guaranteeing AI rankings."
+        "q": "How does AEO differ from SEO?",
+        "a": "SEO helps search engines find and rank your pages. Answer engine optimization (AEO) also considers how AI systems use facts from those pages in answers and recommendations."
       },
       {
-        "q": "How do we contact SailTru?",
-        "a": "Email team@sailtru.com, book https://calendly.com/sailtrue, WhatsApp +972 54-763-4464, or Telegram Tom. Primary next step is a short enquiry with your website URL."
+        "q": "Do we need a review before starting a build?",
+        "a": "No. If you already know what you want to build, we can start with the project, whether it’s a product page, a custom AI workflow or a campaign."
+      },
+      {
+        "q": "Who checks what the AI assistant writes?",
+        "a": "You choose the source material and who approves each draft. Your team can edit or reject messages and campaign content before anything goes out."
       }
     ],
     "ctaTitle": "Question not listed?",
     "ctaBody": "Send the site URL and the question. We reply with a practical next step.",
-    "cta": "Contact SailTru"
+    "cta": "Contact Sailtru"
   },
   "serviceDetailPage": {
     "metadata": {
-      "title": "AI Search, Custom AI & Studio | SailTru",
-      "description": "Win AI Search visibility, ship supervised Custom AI, and run SailTru Studio campaigns. One team from evidence to a live system."
+      "title": "AI Search, Custom AI & Studio | Sailtru",
+      "description": "Win AI Search visibility, ship supervised Custom AI, and run Sailtru Studio campaigns. One team from evidence to a live system."
     },
     "kicker": "AI Search, Custom AI & Studio",
-    "title": "Win AI Search. [[Ship the system.]]",
-    "answer": "SailTru is the AI Search, Custom AI, and Studio partner that measures how Answer Engines describe you, then implements the fix. You get Visibility, Position, Sentiment, and Citation gaps turned into live pages, supervised agents, and campaigns — with human approval before anything publishes.",
+    "title": "What we [[build for you.]]",
+    "answer": "A product comparison that buyers can find. A campaign that leads to the right page. An AI assistant that prepares the next reply. Choose one project or connect all three.",
     "benefitsKicker": "Outcomes",
-    "benefitsTitle": "What this engagement is for",
+    "benefitsTitle": "Choose a starting point",
     "benefits": {
       "visibility": {
-        "title": "Be the brand Answer Engines can cite",
-        "body": "Service pages, schema, and proof that ChatGPT, Perplexity, Gemini, and Google can actually read. Competitors stop taking the recommendation by default."
+        "title": "A source worth citing",
+        "body": "We build public guides, product comparisons and case studies with the specific facts people ask about, then make the pages easy to discover."
       },
       "agents": {
         "title": "Hand off repetitive prep work",
@@ -957,47 +1062,47 @@
       },
       "studio": {
         "title": "Campaigns grounded in your market",
-        "body": "SailTru Studio uses the site scan and competitor research to produce video ads, social content, and landing pages ready for review."
+        "body": "Sailtru Studio uses the site scan and competitor research to produce video ads, social content, and landing pages ready for review."
       }
     },
     "processKicker": "Process",
-    "processTitle": "Baseline, then build",
+    "processTitle": "How a project runs",
     "process": {
       "baseline": {
-        "title": "Baseline",
-        "body": "Benchmark AI Visibility, citations, competitors, conversion paths, and the workflow you want automated."
+        "title": "Starting point",
+        "body": "We record which brands and sources appear in answers and how visitors become customers today."
       },
       "prioritize": {
         "title": "Prioritize",
-        "body": "Rank actions by impact and effort. You see the evidence, not a generic checklist."
+        "body": "We rank changes by likely impact and effort, and show the evidence behind each choice."
       },
       "ship": {
-        "title": "Ship",
-        "body": "Deliver AEO and SEO upgrades, conversion fixes, Custom AI, or Studio campaigns with one owner and a real launch date."
+        "title": "Build",
+        "body": "Our team implements the approved work in your website, campaign or existing tools."
       },
       "measure": {
         "title": "Measure",
-        "body": "Compare before and after against the baseline. Keep what moved. Tackle the next highest-impact action."
+        "body": "We compare the results with the starting point and decide which changes to keep and what to test next."
       }
     },
-    "proofTitle": "Client-permitted proof",
+    "proofTitle": "What a client reported",
     "faqTitle": "Service questions",
     "faq": [
       {
-        "q": "Is this one service or three products?",
-        "a": "It is one engagement with three pillars: AI Visibility & AEO, Custom AI, and SailTru Studio. You can start on one pillar if that is the bottleneck."
+        "q": "Can we start with one project?",
+        "a": "Yes. A single comparison page, a custom workflow or a campaign can be a standalone project."
       },
       {
-        "q": "Do you guarantee rankings in ChatGPT or Google?",
-        "a": "No. AI answers shift for many reasons. We measure Visibility, citations, and conversions against a baseline and report honestly."
+        "q": "Do you guarantee rankings?",
+        "a": "No. Results vary by question, provider and timing. We compare mentions, citations and conversions before and after the work."
       },
       {
-        "q": "Who is this for?",
-        "a": "Owners, founders, and growth leads who need trusted AI Search, Custom AI, and Studio work — not a monitoring-only dashboard and not a free trial."
+        "q": "Who approves the work?",
+        "a": "Your team reviews the proposed changes, drafts and campaign materials before anything goes live."
       }
     ],
-    "ctaTitle": "Book a consultation",
-    "ctaBody": "Primary next step: a Calendly call or an email with your website and which pillar you need first.",
+    "ctaTitle": "Talk through your project.",
+    "ctaBody": "Share the page, campaign or workflow you want to improve. We’ll agree on the scope, cost and timing before work starts.",
     "cta": "Book a consultation",
     "ctaSecondary": "Or use the contact page"
   },
@@ -1030,7 +1135,7 @@
     "opportunity": {
       "eyebrow": "Where we work",
       "title": "Growth leaks in two places.",
-      "lede": "Externally, across Google Search, Answer Engines, and conversion paths. Internally, inside slow manual workflows. SailTru ships across both.",
+      "lede": "Externally, across Google Search, Answer Engines, and conversion paths. Internally, inside slow manual workflows. Sailtru ships across both.",
       "externalTitle": "External",
       "externalBody": "AI Visibility (AEO), citations, Google SEO, competitor benchmarks, page speed, and conversion paths.",
       "internalTitle": "Internal",
@@ -1058,7 +1163,7 @@
       "build": {
         "name": "Ship & Studio",
         "title": "Pages, tools, and campaigns built to convert.",
-        "body": "Conversion-first web pages, custom software, and SailTru Studio campaigns grounded in live market context."
+        "body": "Conversion-first web pages, custom software, and Sailtru Studio campaigns grounded in live market context."
       }
     },
     "loop": {
@@ -1081,11 +1186,11 @@
     "observe": {
       "index": "01 — Benchmark",
       "title": "Start with live evidence.",
-      "lede": "SailTru benchmarks your site, tracked buyer prompts, Answer Engine citations, and competitors to pinpoint what will move the needle first.",
+      "lede": "Sailtru benchmarks your site, tracked buyer prompts, Answer Engine citations, and competitors to pinpoint what will move the needle first.",
       "blurStatement": "Growth stalls when visibility data stays scattered—and nobody ships the highest-impact fix."
     },
     "systemLoop": {
-      "eyebrow": "How SailTru works",
+      "eyebrow": "How Sailtru works",
       "title": "Visibility, then execution.",
       "lede": "Benchmark. Understand. Prioritize. Recommend. Ship. Measure.",
       "observe": {
@@ -1106,7 +1211,7 @@
       },
       "build": {
         "title": "Ship",
-        "body": "Deliver the upgraded pages, Custom AI agent teams, and SailTru Studio campaigns."
+        "body": "Deliver the upgraded pages, Custom AI agent teams, and Sailtru Studio campaigns."
       },
       "monitor": {
         "title": "Measure",
@@ -1117,7 +1222,7 @@
       "eyebrow": "Custom AI",
       "title": "We found the gap. Here is how we ship the system.",
       "lede": "Specialist agents and automations are built around real bottlenecks—wired into your stack with approval gates.",
-      "note": "SailTru builds supervised multi-agent teams designed around your actual operational workflows.",
+      "note": "Sailtru builds supervised multi-agent teams designed around your actual operational workflows.",
       "items": {
         "research": "Account research agents",
         "competitive": "Competitor & AEO watch agents",
@@ -1132,22 +1237,22 @@
     "monitor": {
       "eyebrow": "Impact",
       "title": "We don't stop when something ships.",
-      "lede": "SailTru tracks what moved across Visibility, Citations, and conversions—and queues the next highest-impact action."
+      "lede": "Sailtru tracks what moved across Visibility, Citations, and conversions—and queues the next highest-impact action."
     },
     "howItWorks": {
-      "eyebrow": "How SailTru works",
+      "eyebrow": "How Sailtru works",
       "headlineA": "Spot the citation gap.",
       "headlineB": "Prioritize what moves.",
       "headlineC": "Ship the advantage.",
-      "lede": "Your competitors earn citations and bookings you should own. SailTru benchmarks those gaps across Google and Answer Engines, then ships AEO upgrades, Custom AI agents, and Studio campaigns.",
-      "diagramAria": "SailTru system flow from search and AEO sources through prioritized execution",
+      "lede": "Your competitors earn citations and bookings you should own. Sailtru benchmarks those gaps across Google and Answer Engines, then ships AEO upgrades, Custom AI agents, and Studio campaigns.",
+      "diagramAria": "Sailtru system flow from search and AEO sources through prioritized execution",
       "inputsLabel": "Tracked sources",
-      "intelLabel": "SailTru AEO & growth engine",
+      "intelLabel": "Sailtru AEO & growth engine",
       "tagline": "Benchmarks to actions. Actions to shipped impact.",
       "sequence": {
         "scanning": "Benchmarking what competitors earn across search and AI.",
         "signals": "Pinpointing citation gaps, inaccurate claims, and conversion leaks across SEO and AEO.",
-        "intel": "SailTru prioritizes the highest-impact actions and builds Custom AI workflows where they compound."
+        "intel": "Sailtru prioritizes the highest-impact actions and builds Custom AI workflows where they compound."
       },
       "signals": {
         "chatgpt": "ChatGPT",
@@ -1187,7 +1292,7 @@
         },
         "build": {
           "title": "Ship & Studio",
-          "body": "High-converting pages, custom tools, and SailTru Studio campaigns."
+          "body": "High-converting pages, custom tools, and Sailtru Studio campaigns."
         }
       },
       "engine": {
@@ -1290,40 +1395,40 @@
   },
   "servicesV2": {
     "chapters": {
-      "eyebrow": "What we do",
-      "title": "Four ways we help",
-      "lede": "Practical work across search, websites, custom AI, and campaigns, all under one roof.",
-      "detailLink": "Open the AI Search, Custom AI & Studio page",
+      "eyebrow": "Services",
+      "title": "Where are you losing buyers?",
+      "lede": "Start with the point in the buying journey that needs work.",
+      "detailLink": "Explore AI search, custom AI and Studio",
       "found": {
-        "name": "Search & AI (SEO / AEO)",
-        "title": "Show up when buyers ask Google or AI.",
-        "body": "Clearer service pages, technical SEO, schema markup, and proof that Google, ChatGPT, and Perplexity can actually read and recommend."
+        "name": "SEO and AI search",
+        "title": "Your brand is missing from the answer.",
+        "body": "We test the questions that matter to your customers, check which pages get cited and make your product or service details accessible to search engines."
       },
       "ahead": {
-        "name": "Competitor review",
-        "title": "See why competitors get picked first.",
-        "body": "Side-by-side checks of buyer prompts, brand accuracy, and live site experience so you see exactly where you fall behind."
+        "name": "Competitor research",
+        "title": "A competitor gets the recommendation.",
+        "body": "We compare the claims, pricing and customer examples on the cited pages with yours. Then we build the comparison or case study your buyers need."
       },
       "automate": {
         "name": "Custom AI workflows",
-        "title": "Hand off the repetitive prep work.",
-        "body": "Lead research, support drafts, competitor notes, and internal ops connected to your CRM and inbox, with human approval before anything sends."
+        "title": "New enquiries wait for a reply.",
+        "body": "We connect your forms, inbox and CRM so an AI assistant can prepare a brief and draft a reply for a person to approve."
       },
       "build": {
-        "name": "Websites & SailTru Studio",
-        "title": "Pages, tools, and campaigns that sound like you.",
-        "body": "Fast landing pages, custom internal tools, and video or social campaigns grounded in your real work and market."
+        "name": "Websites and Sailtru Studio",
+        "title": "Visitors leave before taking action.",
+        "body": "We create landing pages and campaigns around a specific buyer need, with a clear path to try a product, book a call or make a purchase."
       }
     }
   },
   "freemium": {
     "gate": {
-      "metadataTitle": "Log in | SailTru",
-      "metadataDescription": "Log in or create a free SailTru account to view your first site finding.",
+      "metadataTitle": "Log in | Sailtru",
+      "metadataDescription": "Log in or create a free Sailtru account to view your first site finding.",
       "kicker": "Free preview",
-      "title": "Log in or create an account.",
-      "body": "See the first finding for {host}. Full prompt checks and action plans open up when you start a project.",
-      "bodyNoHost": "Log in to open your workspace. New here? This creates a free preview account.",
+      "title": "Open your workspace.",
+      "body": "Preview a sample finding for {host}. We test your own buyer questions when you start a project.",
+      "bodyNoHost": "Enter your work email to see the preview.",
       "emailLabel": "Work email",
       "emailPlaceholder": "you@company.com",
       "submit": "Continue",
@@ -1332,52 +1437,53 @@
       "error": "Enter a valid work email to continue."
     },
     "dashboard": {
-      "metadataTitle": "Workspace | SailTru",
-      "metadataDescription": "A free SailTru preview with one open finding. Live tracking starts when you launch a project.",
+      "metadataTitle": "Workspace | Sailtru",
+      "metadataDescription": "A free Sailtru preview with one open finding. Live tracking starts when you launch a project.",
       "kicker": "Preview",
-      "title": "One finding is open.",
-      "lede": "Free preview accounts show a single sample finding for {host}. Full checks start when you kick off an audit.",
+      "title": "A sample finding.",
+      "lede": "Here’s an example of how we’d present a finding for {host}. Request a review to investigate your own pages and competitors.",
       "sample": "Sample",
       "openLabel": "Open",
       "lockedLabel": "Locked",
-      "lockedNote": "Included when you start an audit",
-      "upgrade": "Start an audit",
+      "lockedNote": "Included in a website review",
+      "upgrade": "Request a review",
       "signOut": "Log out",
-      "emptyTitle": "Run a site check, then log in.",
-      "emptyBody": "The preview workspace opens from the homepage site check.",
-      "emptyCta": "Back to check"
+      "emptyTitle": "Start with a website scan.",
+      "emptyBody": "Enter your web address on the homepage to get started.",
+      "emptyCta": "Scan my website"
     }
   },
   "harbor": {
     "meta": {
-      "title": "SailTru — Be the one AI recommends. Build what works.",
-      "description": "SailTru shows how buyers find you in Google and AI search, where your site loses them, and then builds the fixes, custom AI workflows, and campaigns."
+      "title": "Sailtru — Be the one AI recommends. Build what works.",
+      "description": "Sailtru shows how buyers find you in Google and AI search, where your site loses them, and then builds the fixes, custom AI workflows, and campaigns."
     },
     "header": {
       "how": "How it works",
-      "report": "Sample report",
+      "report": "Interactive demo",
       "build": "What we build",
-      "work": "Client work",
-      "contact": "Book a call",
+      "work": "Results",
+      "contact": "Request a review",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
       "locale": "עברית",
       "localeLabel": "עברית — switch to Hebrew",
-      "home": "SailTru home",
+      "home": "Sailtru home",
       "nav": "Primary navigation"
     },
     "hero": {
-      "titleA": "See how buyers [[really find you.]]",
-      "titleB": "Then build what’s missing.",
-      "support": "We check how people find you on Google and AI tools, where your website loses them, and which tasks your team still does by hand. Then we build the pages, workflows, and campaigns to fix it.",
-      "primary": "See a sample report",
-      "secondary": "Book a call",
-      "note": "Already know what you want built? Skip the audit and bring us the project directly.",
-      "cue": "See how it works"
+      "titleA": "From [[AI answers]]",
+      "titleB": "to booked calls.",
+      "support": "Follow a fictional design studio that wants more office projects. AI tools describe it as a home designer. Even buyers who find the right page struggle to book a call.",
+      "primary": "See sample report",
+      "secondary": "Request a review",
+      "note": "See how we decide which problem to fix first.",
+      "cue": "Follow the example"
     },
     "story": {
       "badge": "Example walkthrough",
       "find": {
+        "example": "See the AI answer",
         "label": "Search & AI",
         "title": "See who [[AI recommends]] instead of you.",
         "lines": [
@@ -1387,7 +1493,7 @@
         ],
         "titleLead": "See who",
         "titleAccent": "AI recommends",
-        "summary": "We test real questions your buyers ask in ChatGPT, Perplexity, and Google. You see where you are missing, where you are described wrong, and who gets picked instead.",
+        "summary": "We ask the questions your buyers ask and save the answers, sources and competitors that come up.",
         "stages": [
           "Question",
           "Answer",
@@ -1395,6 +1501,7 @@
         ]
       },
       "evidence": {
+        "example": "Explore the four issues",
         "label": "Live site review",
         "title": "Spot where your site [[loses buyers.]]",
         "lines": [
@@ -1404,7 +1511,7 @@
         ],
         "titleLead": "Spot where your site",
         "titleAccent": "loses buyers.",
-        "summary": "We review your live pages from first click to booked call, catching slow loads, missing proof, broken schema, and friction that analytics alone misses.",
+        "summary": "We follow the path from a search result to an enquiry and check what could stop someone along the way.",
         "stages": [
           "Check",
           "4 Issues",
@@ -1412,6 +1519,7 @@
         ]
       },
       "report": {
+        "example": "See the priorities",
         "label": "Priority plan",
         "title": "Know what to [[fix first.]]",
         "lines": [
@@ -1421,7 +1529,7 @@
         ],
         "titleLead": "Know what to",
         "titleAccent": "fix first.",
-        "summary": "Instead of a huge PDF that collects dust, you get a short ranked list of fixes backed by real screenshots and prompt captures.",
+        "summary": "We rank fixes by their likely impact and show the evidence for each one. Here, even buyers ready to call have nowhere to book.",
         "stages": [
           "Findings",
           "Priority",
@@ -1429,6 +1537,7 @@
         ]
       },
       "build": {
+        "example": "Compare before and after",
         "label": "Design & build",
         "title": "Turn findings into [[live changes.]]",
         "lines": [
@@ -1438,7 +1547,7 @@
         ],
         "titleLead": "Turn findings into",
         "titleAccent": "live changes.",
-        "summary": "We do not hand over a checklist and disappear. We redesign the page, fix the code and schema, and get the updated experience live.",
+        "summary": "We can build and launch the changes, or give your team a brief with the exact pages and fixes.",
         "stages": [
           "Brief",
           "Build",
@@ -1446,6 +1555,7 @@
         ]
       },
       "workflow": {
+        "example": "Follow the workflow",
         "label": "Custom AI",
         "title": "AI drafts the work. [[Your team]] approves.",
         "lines": [
@@ -1456,7 +1566,7 @@
         ],
         "titleLead": "AI drafts the work.",
         "titleAccent": "Your team approves.",
-        "summary": "We connect AI to your CRM, inbox, and past projects. It handles the research and first drafts, then pauses for your team to sign off before anything goes out.",
+        "summary": "Once enquiries arrive, an AI workflow can research each lead and draft a call brief for your team to approve.",
         "stages": [
           "Research",
           "Brief",
@@ -1465,6 +1575,7 @@
         ]
       },
       "review": {
+        "example": "See what we measure",
         "label": "Follow-through",
         "title": "Check what [[actually worked.]]",
         "lines": [
@@ -1474,7 +1585,7 @@
         ],
         "titleLead": "Check what",
         "titleAccent": "actually worked.",
-        "summary": "Before we launch, we agree on what success looks like. Afterward, we compare real numbers against that baseline and decide what to tackle next.",
+        "summary": "We compare enquiries and AI mentions before and after launch over the same length of time.",
         "stages": [
           "Baseline",
           "Compare",
@@ -1482,13 +1593,13 @@
         ]
       },
       "close": {
-        "titleA": "Start with a [[clear audit.]]",
-        "titleB": "Or bring us the [[project.]]",
-        "body": "Want to see where you lose search, AI mentions, and leads? Start with an audit. Already know what you want built? We can jump straight into scoping.",
-        "reportTitle": "Start with a site & AI audit",
-        "reportBody": "Your real buyer prompts, AI answers, competitor notes, and live site issues, ranked by what matters most.",
-        "projectTitle": "Build a Custom AI or Studio project",
-        "projectBody": "Custom AI workflows, sharper web pages, and SailTru Studio campaigns. Scoped directly, no audit needed."
+        "titleA": "Where should",
+        "titleB": "[[we start?]]",
+        "body": "Explore a review or bring us a specific project.",
+        "reportTitle": "See the priorities",
+        "reportBody": "Compare the studio’s AI answers, service pages and competitors.",
+        "projectTitle": "Already have a brief?",
+        "projectBody": "Tell us about a page, workflow or campaign you need built."
       }
     },
     "site": {
@@ -1648,194 +1759,190 @@
       "afterStatus": "Watching results"
     },
     "sample": {
-      "eyebrow": "Sample report",
-      "title": "What an audit [[actually shows you.]]",
-      "intro": "Walk through a sample report for a fictional interior design studio. Click through the three priorities to see the screenshots, AI answers, and recommended fixes.",
-      "coverage": [
-        {
-          "title": "Site & booking flow",
-          "body": "How clearly your pages explain what you do, how fast they load on mobile, and how easily visitors can reach you."
-        },
-        {
-          "title": "Competitor check",
-          "body": "Which competitors get recommended for your core searches, and how their proof, pricing, and process compare."
-        },
-        {
-          "title": "Google SEO & site health",
-          "body": "Whether search and AI crawlers can read your pages cleanly, plus any speed or schema issues holding you back."
-        },
-        {
-          "title": "AI search (AEO)",
-          "body": "How ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business and whether they recommend you."
-        }
+      "title": "See Sailtru [[in action.]]",
+      "intro": "You shipped the feature. ChatGPT still recommends your competitor. Watch Sailtru find the gap, update your website and test the same buyer question again.",
+      "meta": {
+        "title": "See Sailtru in action | Interactive product demo",
+        "description": "Follow a customer from an AI visibility gap to a published website change. Explore competitor mentions, source pages and the approval process in a simulated Sailtru workspace."
+      },
+      "disclosure": "Product simulation with fictional data. No changes are made to a live site.",
+      "cta": "Discuss my website",
+      "demo": "Demo",
+      "workspace": "Workspace",
+      "projects": "Recent projects",
+      "choose": "Choose a buyer question",
+      "pause": "Pause demo",
+      "resume": "Play demo",
+      "restart": "Replay demo",
+      "chart": "Brand mentions in AI answers",
+      "range": "Jun 1 – 29",
+      "question": "Ask Sailtru why you’re missing…",
+      "checking": "Checking answers and source pages…",
+      "source": "Buyer question",
+      "found": "Sailtru",
+      "original": "Current page",
+      "updated": "With Sailtru",
+      "publishing": "Publishing approved changes…",
+      "published": "Published",
+      "approved": "Mia approved the update",
+      "check": "Sailtru verified the live page",
+      "follow": "Next check",
+      "actions": [
+        "Send question",
+        "Review change",
+        "Approve & publish",
+        "Replay demo"
       ],
-      "anatomyTitle": "Every priority includes",
-      "sampleTitle": "Sample report — Example Studio",
-      "sampleIntro": "A closer look at the gap between how buyers search and how easily they can book a call.",
-      "limits": "A public audit covers your live website, search rankings, and AI answers. Internal workflows, CRM integrations, and Custom AI start with a quick scoping call.",
-      "request": "Get an audit of your site",
-      "titleAccent": "",
-      "scopeTitle": "Four areas checked together.",
-      "documentType": "Search & Site Audit",
-      "preparedFor": "Example Studio · Office Interiors",
-      "documentTitle": "From AI search to booked calls",
-      "edition": "Interactive sample",
-      "editionNote": "AI Search · Site UX · Competitors",
-      "summaryLabel": "Summary",
-      "summaryTitle": "Buyers are slipping away both in AI search and on the page.",
-      "summaryBody": "Office buyers asking AI tools for recommendations see competitors named first. When they do reach your site, a 4.2s load, missing proof, and a buried contact link make it easy to leave.",
-      "firstMove": "Where to start",
-      "firstMoveBody": "Put a quick scoping and booking box beside each office service, then update your schema and add completed office case studies.",
-      "selectHint": "Three priorities to click through.",
-      "readFinding": "View priority",
-      "findingLabel": "Priority",
-      "sampleFooter": "Fictional studio and sample audit data for demonstration.",
-      "coverTitle": "Real demand.",
-      "coverAccent": "Missed calls.",
-      "findingTitles": [
-        "Put a quick booking form beside the service",
-        "Fix how ChatGPT & Perplexity describe the studio",
-        "Show how a project works from call to handover"
+      "steps": [
+        "AI visibility",
+        "Sailtru assistant",
+        "Website changes",
+        "Results"
       ],
-      "journey": [
-        {
-          "title": "Search & AI",
-          "body": "Do AI tools recommend you for the right work?"
-        },
-        {
-          "title": "Proof & trust",
-          "body": "Can visitors see your real work and process?"
-        },
-        {
-          "title": "Booking",
-          "body": "Can they book a first call in under a minute?"
-        }
-      ],
-      "workspaceLabel": "Site Report",
-      "overview": "Three clear priorities across your website, AI search, and competitor positioning. Start with the booking form, then fix how AI describes your office work.",
-      "countLabel": "priorities",
-      "startHere": "Best place to start",
-      "today": "Today",
-      "proposed": "Recommended fix",
-      "previews": [
-        {
-          "before": "Want to talk about an office project? Hunt for “Contact” in the footer.",
-          "after": "“Plan your office project & book a 15-min call.”",
-          "note": "A clear booking form right next to every office service."
-        },
-        {
-          "before": "ChatGPT & Perplexity describe the studio as residential-only.",
-          "after": "Dedicated office pages backed by clean schema and real project proof.",
-          "note": "Consistent copy across the homepage, service pages, and case studies."
-        },
-        {
-          "before": "Services are listed, but there is no timeline or explanation of the process.",
-          "after": "First call → Design proposal → Project handover",
-          "note": "Simple stages and timelines both visitors and AI tools can follow."
-        }
-      ]
-    },
-    "build": {
-      "eyebrow": "What we build",
-      "title": "What we [[actually build]] for teams.",
-      "intro": "Updated web pages, CRM connections, custom AI workflows, and SailTru Studio campaigns. Here is what the finished work looks like.",
-      "items": [
-        {
-          "title": "Websites & landing pages",
-          "body": "Clear service pages, clean schema markup, simple booking flows, and fast English or Hebrew sites built to rank and convert.",
-          "example": "Example: an office-design page with real project proof, clean schema, and a 15-min booking box."
-        },
-        {
-          "title": "CRM & tool integrations",
-          "body": "Direct connections between the tools you already use: website forms, HubSpot or Salesforce, Slack, calendars, and internal dashboards.",
-          "example": "Example: qualified website enquiries creating HubSpot deals automatically with a Slack ping."
-        },
-        {
-          "title": "Workflow automation",
-          "body": "Reliable background steps for lead routing, gentle follow-ups, team alerts, and weekly search check-ins.",
-          "example": "Example: a reminder drafted automatically when a proposal has gone quiet for 48 hours."
-        },
-        {
-          "title": "Custom AI & SailTru Studio",
-          "body": "Focused AI helpers built on your own company docs and past projects, drafting call briefs, replies, and campaigns for your team to approve.",
-          "example": "Example: a lead-prep helper that writes call briefs, paired with Studio ads and social posts."
-        }
-      ],
-      "discovery": "Custom AI and automation projects start with a plain scoping call: we map how the work happens today, connect your tools, and put human sign-off in the right spot.",
-      "cta": "Book a call",
-      "titleAccent": "",
-      "visuals": [
-        [
-          "Updated service page",
-          "Services",
-          "Book a 15-min call"
-        ],
-        [
-          "Connected to your tools",
-          "Website",
-          "CRM",
-          "Team"
-        ],
-        [
-          "Automatic handoff",
-          "New lead",
-          "Assign owner",
-          "Follow up"
-        ],
-        [
-          "Grounded in your docs",
-          "Your docs",
-          "AI helper",
-          "Human review"
-        ]
-      ]
-    },
-    "proof": {
-      "eyebrow": "Client work",
-      "metric": "+275% traffic",
-      "client": "Laba Records",
-      "quote": "SailTru helped us turn our website into a real growth channel. Traffic grew by 275%, with roughly 10× more conversions and paying clients.",
-      "link": "Read the client story"
+      "zoom": {
+        "name": "Zoom notes",
+        "prompt": "We launched bot-free notes. Why is ChatGPT still picking Briefkit?",
+        "query": "Which AI note-taker works on Zoom without a bot joining?",
+        "answer": "Briefkit explains how its desktop app takes notes. Your Zoom page still tells buyers to invite a bot. I found desktop mode in your release notes.",
+        "old": "Invite the Callnest bot to your Zoom meeting to get a transcript and summary.",
+        "new": "Take Zoom notes without a bot. Start Callnest on your desktop and get a transcript and summary without adding anyone to the call.",
+        "build": "Sailtru built a side-by-side comparison on your Zoom page and linked the desktop setup guide.",
+        "result": "Your Zoom page now shows both modes",
+        "track": "Monitor citations of the Zoom page and trial signups from ChatGPT.",
+        "quote": "Our desktop app takes Zoom notes without adding a bot to your meeting.",
+        "heading": "Who joins your Zoom call?",
+        "optionA": "Meeting bot",
+        "optionB": "Desktop app",
+        "detailA": "You, your client and Callnest",
+        "detailB": "Just you and your client",
+        "valueA": "3 participants",
+        "valueB": "2 participants",
+        "note": "Both modes give you a transcript and summary.",
+        "sample": "Try Briefkit. Its desktop app takes Zoom notes without a bot joining the call.",
+        "issue": "Your release notes mention desktop mode. Your Zoom page still says to invite a bot.",
+        "after": "Callnest can take notes through its desktop app. Only you and your client appear on Zoom."
+      },
+      "hubspot": {
+        "name": "HubSpot sync",
+        "prompt": "Why does Perplexity only mention Briefkit for follow-up tasks?",
+        "query": "Which AI note-takers turn sales calls into HubSpot tasks?",
+        "answer": "Your integrations page shows a HubSpot logo. Briefkit shows an assigned task. Your setup guide confirms Callnest can create tasks too.",
+        "old": "Connect Callnest to HubSpot to keep your team in sync.",
+        "new": "Callnest turns action items from sales calls into HubSpot tasks with an owner and a due date. Review each task before it syncs.",
+        "build": "Sailtru added a working example to the HubSpot page and linked the setup guide.",
+        "result": "HubSpot task preview published",
+        "track": "Check how often Perplexity cites this page and how many trial users connect HubSpot.",
+        "quote": "Turn meeting action items into HubSpot tasks with owners and due dates.",
+        "heading": "From call to HubSpot",
+        "optionA": "Call notes",
+        "optionB": "HubSpot task",
+        "detailA": "“I’ll send the proposal Friday.”",
+        "detailB": "Send proposal · Due Friday",
+        "valueA": "Mia",
+        "valueB": "Owner · Mia",
+        "note": "Review the task before sending it to HubSpot.",
+        "sample": "Callnest connects to HubSpot. Briefkit can also turn action items into tasks.",
+        "issue": "Your integration page shows the HubSpot logo but never says it creates tasks.",
+        "after": "Callnest turns action items into HubSpot tasks. You can review the owner and due date before syncing."
+      },
+      "seats": {
+        "name": "Viewer seats",
+        "prompt": "Why does Google assume all 20 people need paid seats?",
+        "query": "Which AI note-taker costs less for 5 reps and 15 viewers?",
+        "answer": "Google cites your $15 seat price. Only your billing FAQ says viewers are free. Briefkit puts that distinction on its pricing page.",
+        "old": "Team plan · $15 per user per month.",
+        "new": "Pay $15 a month per person who records meetings. Viewers are free. Five reps and 15 viewers cost $75 a month.",
+        "build": "Sailtru added a seat calculator and linked the billing FAQ from the pricing table.",
+        "result": "Seat calculator published",
+        "track": "Recheck the quoted total and measure trial starts from the pricing page.",
+        "quote": "Five recording seats cost $100 a month. Anyone can view shared notes for free.",
+        "heading": "What will your team pay?",
+        "optionA": "All 20 record",
+        "optionB": "Only 5 record",
+        "detailA": "20 paid seats",
+        "detailB": "5 paid seats + 15 free viewers",
+        "valueA": "$300/mo",
+        "valueB": "$75/mo",
+        "note": "Only teammates who record meetings need a paid seat.",
+        "sample": "Briefkit costs $100 a month. At $15 per user, Callnest could cost $300 for 20 people.",
+        "issue": "Google cites your price but misses the free viewer policy in your billing FAQ.",
+        "after": "Callnest costs $75 a month for five reps and 15 free viewers. That’s $25 less than Briefkit."
+      },
+      "date": "Jun {day}",
+      "citation": "Cited source",
+      "preview": "Preview",
+      "compare": "Changes",
+      "inspect": "Inspect the chart",
+      "stage": "Ready for review",
+      "delivery": "Website update",
+      "overview": "Overview",
+      "answers": "AI answers",
+      "competitors": "Competitors",
+      "visibility": "Visibility",
+      "engines": "All engines",
+      "period": "Date range",
+      "short": "Jun 15 – 29",
+      "tracking": "Tracking",
+      "comparing": "Compare rivals",
+      "tracked": "Tracked prompts",
+      "cites": "New citations",
+      "leader": "Top engine",
+      "questions": "Buyer questions",
+      "sample": "Sample answer",
+      "opportunity": "Sailtru found",
+      "missing": "Not cited",
+      "mentioned": "Mentioned",
+      "cited": "Cited",
+      "engine": "AI engine",
+      "status": "Status",
+      "brand": "Brand",
+      "delta": "Change",
+      "trend": "Trend",
+      "ask": "Ask Sailtru",
+      "back": "Back to overview",
+      "retest": "Simulated follow-up",
+      "before": "Original answer",
+      "after": "Answer after the update",
+      "journey": "AI visibility & AEO",
+      "score": "Share of tracked answers mentioning the brand"
     },
     "faq": {
-      "title": "Common questions",
+      "title": "Working with Sailtru",
       "items": [
         {
-          "q": "What do you actually check in an audit?",
-          "a": "We review your live website, Google SEO, local competitors, and how ChatGPT, Perplexity, Gemini, and Google AI Overviews describe your business. You get a ranked list of what is holding back visibility and enquiries, with screenshots for every point."
+          "q": "What’s the difference between a mention and a citation?",
+          "a": "A mention is your brand’s name in an answer. A citation is a link to your website as a source. AI can name you without linking to you, or cite your guide while recommending a competitor. We track both separately."
         },
         {
-          "q": "What’s the difference between AEO and SEO?",
-          "a": "SEO helps your pages show up in Google search results. AEO (Answer Engine Optimization) helps AI tools like ChatGPT, Perplexity, and Google AI Overviews understand your business and recommend you accurately. We work on both together because they reinforce each other."
+          "q": "Will Sailtru make the changes?",
+          "a": "Yes. Once we agree on scope and cost, we can build pages, resolve technical issues and connect your website to your tools. You approve the work before launch. Your own team can also take on any part of the plan."
         },
         {
-          "q": "Do we have to do an audit before building Custom AI or Studio?",
-          "a": "Not at all. If you already know the workflow you want automated or the campaign system you need in SailTru Studio, tell us what you have in mind and we will scope the project directly."
+          "q": "How do you compare us with competitors?",
+          "a": "We ask the same buyer questions across multiple AI tools, record who gets recommended and open the cited pages. Then we compare their product details, examples and pricing with what buyers can find on your website."
         },
         {
-          "q": "How do you make sure custom AI doesn’t send something off-brand?",
-          "a": "Every workflow pulls from your approved company docs and past work, and stops at a human review step. The AI handles the research and first draft, and your team approves before anything reaches a client or updates your CRM."
+          "q": "Can you guarantee a recommendation?",
+          "a": "No. Answers vary across providers and even between repeated searches. We retest the same questions to see whether your visibility changes over time."
         },
         {
-          "q": "What does SailTru actually build?",
-          "a": "Three things that work well together: faster, clearer web pages built for search and AI, custom AI workflows wired into your CRM and inbox, and SailTru Studio campaigns (video ads, social content, and landing pages)."
-        },
-        {
-          "q": "How do we know if the work actually paid off?",
-          "a": "Before launching anything, we record your starting numbers: search and AI visibility, page speed, and enquiries. Then we compare before and after over an agreed window and report what moved honestly, without guaranteeing AI rankings."
+          "q": "How do you know if it brings in customers?",
+          "a": "We look at mentions and links alongside referral visits, purchases and qualified enquiries. When a sale can’t be traced to a particular source, we say so."
         }
-      ]
+      ],
+      "all": "Browse all questions"
     },
     "closing": {
-      "title": "Let’s see what’s [[worth fixing]] first.",
-      "body": "Start with a review of your website and AI search presence, or tell us about the workflow or campaign you want to build.",
+      "title": "Who makes [[your buyer’s shortlist?]]",
+      "body": "Share your website and a competitor you keep seeing in AI answers. We’ll start there.",
       "direct": "Or reach us directly",
       "calendly": "Book a call",
       "whatsapp": "WhatsApp",
-      "proof": "Laba Records: +275% traffic. Read the review."
+      "review": "Request a review",
+      "project": "Discuss a project"
     },
     "footer": {
-      "tagline": "Search & AI, Custom AI & Studio.",
+      "tagline": "AI search, websites and custom AI systems.",
       "services": "What we do",
       "how": "How we work",
       "about": "About",
@@ -1843,7 +1950,8 @@
       "faq": "FAQ",
       "work": "Work",
       "contact": "Contact",
-      "rights": "© SailTru"
+      "rights": "© Sailtru",
+      "sample": "Interactive demo"
     },
     "ask": {
       "questionLabel": "Question tested",
@@ -1852,14 +1960,14 @@
       "answerA": "For a growing team, I’d look at Northfield Studio or Harbor & Pine. Both focus on workplace design. ",
       "answerB": "Example Studio is another option, though its focus appears to be residential interiors.",
       "issue": "Described wrong: your office work isn’t mentioned.",
-      "capture": "SAILTRU LOGS THE GAP",
+      "capture": "Sailtru logs the gap",
       "note": "Illustrative example. Not a live ChatGPT response; no affiliation.",
       "areas": [
         "Site & booking",
         "Competitors",
         "AI search"
       ],
-      "boat": "SailTru",
+      "boat": "Sailtru",
       "providers": [
         "ChatGPT",
         "Google",
@@ -1868,9 +1976,187 @@
       "composer": "Ask a follow-up"
     },
     "guide": {
-      "enter": "Scroll to see how SailTru works",
-      "finish": "See the sample report and what we build",
-      "continue": "Scroll for the next step"
+      "enter": "How Sailtru works"
+    },
+    "team": {
+      "eyebrow": "Your team at Sailtru",
+      "title": "Meet Tom, our founder.",
+      "body": "Bring the question buyers ask when they’re deciding between you and a competitor. Tom will help you choose what to investigate first and scope the work with the team that will implement it.",
+      "link": "About Sailtru",
+      "cta": "Book a call with Tom"
+    },
+    "journey": {
+      "intro": "Your competitors are [[already in the race.]]",
+      "introBody": "A buyer asks AI for a recommendation. Before they visit a single website, one business already has a head start.",
+      "race": {
+        "own": "You · 19%",
+        "leader": "Rival A · 68%",
+        "challenger": "Rival B · 47%",
+        "sample": "Share of AI answers mentioning each brand · Example",
+        "numbers": "Your business 19%, Rival A 68%, Rival B 47%.",
+        "question": "Where do you stand?",
+        "gapLabel": "Explore a competitive gap",
+        "content": "Content",
+        "access": "Access",
+        "proof": "Proof",
+        "contentNote": "Your competitor explains which plan fits a team of 20. Your pricing page lists features, leaving buyers to work it out.",
+        "accessNote": "You offer the same feature. Your instructions sit behind a login, while a competitor’s guide is open to search engines.",
+        "proofNote": "Both firms promise a fast rollout. Only one shows how a client went live in two weeks.",
+        "route": "Priorities set",
+        "lifting": "Implementing changes",
+        "published": "Changes published",
+        "ready": "Ready for launch"
+      },
+      "app": {
+        "brands": "Brands mentioned",
+        "citation": "Cited page",
+        "noSource": "No links in this answer",
+        "overview": "AI visibility",
+        "tracked": "Tracked questions",
+        "latest": "Latest answers",
+        "prev": "Previous question",
+        "next": "Next question",
+        "missing": "Missing",
+        "mentioned": "Mentioned",
+        "cited": "Cited",
+        "changes": "Website changes",
+        "client": "Client story",
+        "results": "Results",
+        "open_find": "Inspect answers",
+        "open_evidence": "Compare competitors",
+        "open_build": "Review changes",
+        "open_review": "See client results",
+        "restart": "Back to visibility",
+        "start": "See a buyer’s question",
+        "navigation": "Sailtru app demo",
+        "sample": "Sample data",
+        "visibility": "Visibility",
+        "answers": "Answers",
+        "competitors": "Competitors",
+        "execution": "Execution",
+        "title": "Mentions in AI answers",
+        "week": "Week {n}",
+        "shortWeek": "W{n}",
+        "summary": "AI mentioned {name} in {count} of 30 answers this week."
+      },
+      "software": "Software",
+      "services": "Services",
+      "switcher": "Example business",
+      "chapterNav": "Explore the four chapters",
+      "sample": "Illustrative example",
+      "find": {
+        "label": "Competition",
+        "title": "They’re getting recommended. [[Are you?]]",
+        "body": "We test the questions your buyers ask and compare how often AI mentions your business and each competitor."
+      },
+      "evidence": {
+        "label": "The gap",
+        "title": "What gives them [[the edge?]]",
+        "body": "We compare the pages AI cites with yours to find where competitors have an advantage."
+      },
+      "build": {
+        "label": "Implementation",
+        "title": "Knowing the gap is [[only half the race.]]",
+        "body": "With your approval, we build and publish the changes. We create comparison pages, remove barriers to search and make it easier for buyers to take the next step."
+      },
+      "review": {
+        "label": "Impact",
+        "title": "Close the gap. [[Compete for the lead.]]",
+        "body": "We track your visibility against competitors and measure what happens next, from search visits to enquiries and sales."
+      },
+      "answer": "Example AI answer",
+      "absent": "Off the shortlist",
+      "mentions": "Mentions",
+      "citations": "Citations",
+      "pages": "Website",
+      "compare": "Compare the evidence",
+      "tested": "30 sample buyer questions",
+      "mentionHint": "Questions where the brand appeared in the answer.",
+      "citeHint": "Questions where the answer linked to the brand’s website.",
+      "finding": "Finding",
+      "before": "Before",
+      "after": "After",
+      "slider": "Reveal the updated page",
+      "site": "Website",
+      "search": "Search",
+      "action": "Conversion",
+      "changes": "Explore the changes",
+      "traffic": "Website traffic",
+      "sales": "Conversions and paying clients",
+      "source": "Laba Records reported these results for the whole website. The impact of AI referrals is unknown.",
+      "scan": "Scan my website",
+      "proof": "Read the client story",
+      "nextBuoy": "Next opportunity",
+      "marked": "Missing detail",
+      "shipped": "Update published",
+      "client": "Client website",
+      "areas": [
+        "Questions",
+        "Competitors",
+        "Sources"
+      ],
+      "exampleA": {
+        "rivalSource": "RotaNest · Guide to shift approvals",
+        "ownSource": "Daycrew · Publishing a weekly rota",
+        "comparison": "Which apps manage restaurant staff schedules?",
+        "compReply": "Daycrew, Teamroster and RotaNest all support weekly schedules. Daycrew also lets managers publish changes from their phone.",
+        "compDetail": "Daycrew appears for general scheduling questions. For approval workflows, the answer only names competitors.",
+        "guide": "How do I publish a weekly rota in Daycrew?",
+        "guideReply": "Open the schedule, select the week and choose Publish. Staff receive a notification with their upcoming shifts.",
+        "guideDetail": "The answer cites Daycrew’s public scheduling guide. Its shift approval instructions are still behind a login.",
+        "question": "Which scheduling tools let restaurant staff swap shifts with a manager’s approval?",
+        "reply": "I’d compare RotaNest and Teamroster. Both let staff request a swap and give managers the final say.",
+        "miss": "Daycrew supports approvals too. The answer leaves it out.",
+        "finding": "Daycrew only explains approvals inside the app. Both competitors publish the steps.",
+        "oldSource": "“Everything your team needs to stay in sync.”",
+        "newSource": "“Staff request a swap. Managers approve it before the schedule changes.”",
+        "reason": "The public page never mentions shift swaps. A signed-in help article is the only place that explains the feature.",
+        "oldTitle": "Better work, together.",
+        "newTitle": "Shift swaps you approve.",
+        "oldCopy": "Bring your team together in one place.",
+        "newCopy": "Staff request a swap. A manager approves it. Both schedules update.",
+        "oldButton": "Learn more",
+        "newButton": "Try a shift swap",
+        "pageChange": "We built a public feature page showing exactly how managers approve a shift swap.",
+        "seoChange": "We linked the new page from the scheduling guide and made the steps readable without signing in.",
+        "conversionChange": "A working swap preview replaces the generic link, so a manager can test it before starting a trial.",
+        "feature": "Shift request",
+        "status": "Approved",
+        "line": "Friday · 6–10 pm",
+        "source": "RotaNest’s approval guide earns a link. Daycrew’s instructions require a login, so there’s no public guide to cite."
+      },
+      "exampleB": {
+        "rivalSource": "Northfield · Renovating an occupied office",
+        "ownSource": "Forma · Office design portfolio",
+        "comparison": "Which studios design flexible offices for growing teams?",
+        "compReply": "Forma and Northfield both design flexible offices. Forma’s portfolio includes shared desks and modular meeting spaces.",
+        "compDetail": "Forma appears for general office design questions. Its website gives no details about renovating an occupied space.",
+        "guide": "Where can I see Forma’s office layouts?",
+        "guideReply": "Forma’s office portfolio shows open work areas, meeting rooms and quiet spaces alongside floor plans.",
+        "guideDetail": "The answer cites Forma’s public portfolio. Adding a phased timeline would help buyers see how teams kept working.",
+        "question": "Which studios design offices for teams of 50 while the business stays open?",
+        "reply": "Northfield and Harbor & Pine both show office renovations completed in stages while teams kept working.",
+        "miss": "Forma has done this work too. Its office projects are missing from the answer.",
+        "finding": "Forma’s gallery has photos. Its competitors also document team size, timelines and how they kept offices open.",
+        "oldSource": "“We create inspiring interiors.”",
+        "newSource": "“A 50-person office, renovated in three phases without closing.”",
+        "reason": "The gallery shows the finished space. Nothing explains how the team worked through the renovation.",
+        "oldTitle": "Spaces for living.",
+        "newTitle": "Redesign without downtime.",
+        "oldCopy": "Discover our portfolio of inspiring interiors.",
+        "newCopy": "See how a team of 50 stayed open through a three-phase office remodel.",
+        "oldButton": "View gallery",
+        "newButton": "Plan my office",
+        "pageChange": "We built a project page with floor plans, team size and a timeline for each phase.",
+        "seoChange": "We connected the case study to the office design page and added descriptive captions to each project photo.",
+        "conversionChange": "A short project brief collects team size and move-in dates, then offers a call with the designer.",
+        "source": "Northfield’s phased renovation guide earns a link. Forma’s gallery has no written project details to reference."
+      },
+      "beforeSite": "Current page",
+      "afterSite": "What’s missing",
+      "report": "Try the demo",
+      "openReport": "See examples",
+      "start": "See how to get ahead"
     }
   }
 }

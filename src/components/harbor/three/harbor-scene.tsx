@@ -5,7 +5,7 @@ import { useGLTF } from "@react-three/drei/core/Gltf";
 import { Component, memo, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { HarborTheme } from "../harbor-theme";
-import { CameraRig3D, CobaltArrival, STEP_BEATS, STEP_IDS, StoryCues, sceneAt, sceneForStep, storyFromLinear } from "../story-model";
+import { CameraRig3D, CobaltArrival, StoryCues, sceneAt, storyFromLinear } from "../story-model";
 import { HarborDirector, type HarborModels } from "./harbor-director";
 import type { HarborAnchor, HarborFrame, HarborFrameInput, HarborFrameResult, HarborStage } from "./stage-types";
 import { ToonKit } from "./toon";
@@ -67,7 +67,7 @@ export type HarborSceneProps = {
   layout: "stage" | "vignette";
   mirror: boolean;
   /**
-   * A transparent canvas laid over the cobalt hero (stage only): SailTru's boat is
+   * A transparent canvas laid over the cobalt hero (stage only): Sailtru's boat is
    * drawn there too during the cobalt entrance, from the same camera, so it sails
    * in across the cobalt and is exactly the boat in the harbor once the cobalt opens.
    */
@@ -151,6 +151,7 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
     frame.focus = m.focus;
     frame.s = s;
     frame.u = m.u;
+    frame.dive = input.dive;
     frame.arrival = input.arrival === undefined ? undefined : m.arrival;
     frame.ambient = input.ambient;
     frame.freeWidth = input.freeWidth;
@@ -209,6 +210,12 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
 
     const stage: HarborStage = {
       frame(input: HarborFrameInput) {
+        // When the portal moves to a differently shaped shot, size the camera
+        // before the first paint instead of waiting for the canvas observer.
+        if (layout === "vignette" && input.snap) {
+          const host = gl.domElement.parentElement;
+          if (host) get().setSize(host.clientWidth, host.clientHeight);
+        }
         const s = get();
         const { width, height } = s.size;
         if (width < 2 || height < 2) return resultRef.current;
@@ -246,16 +253,16 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
         const s = get();
         const { gl, camera } = s;
         const keep = { w: s.size.width, h: s.size.height, dpr: gl.getPixelRatio() };
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const dpr = keep.dpr;
+        const u = StoryCues.vignette(step);
         try {
-          gl.setPixelRatio(dpr);
           gl.setSize(width, height, false);
           ToonKit.setResolution(width, height, dpr);
           director.update(
             {
               s: step,
-              u: StoryCues.settled(step, STEP_BEATS[STEP_IDS[step]] - 1),
-              scene: sceneForStep(step),
+              u,
+              scene: sceneAt(step, u),
               ambient: 2.4,
               pointer: { x: 0, y: 0 },
               focus: { x: width / 2, y: height * 0.56 },
@@ -268,19 +275,37 @@ function World({ layout, mirror, boatCanvas, onStage, onReady, onError }: Harbor
             false
           );
           gl.render(s.scene, camera);
-          const url = gl.domElement.toDataURL("image/webp", 0.86);
+          // Snapshot before restoring the live camera, but let the browser
+          // encode the WebP asynchronously while the visitor scrolls.
+          const image = new Promise<Blob | null>((resolve) => {
+            gl.domElement.toBlob(resolve, "image/webp", 0.86);
+          });
           const points = anchors.map((a) => director.project(a, camera, width, height));
-          return { url, points };
+          return { image, points };
         } catch {
           return null;
         } finally {
-          gl.setPixelRatio(keep.dpr);
           gl.setSize(keep.w, keep.h, false);
         }
       }
     };
-    onStage(stage);
+    // Keep the fallback visible while the GPU prepares its programs. Otherwise
+    // the first frame blocks the hero and the boat compiles mid-entrance.
+    let active = true;
+    // Skip the throwaway Strict Mode mount. Three polls shader programs
+    // asynchronously and cannot poll an overlay renderer after disposal.
+    queueMicrotask(() => {
+      if (!active) return;
+      const boatRenderer = boatRendererRef.current;
+      const programs = [gl.compileAsync(scene, state.camera)];
+      if (boatRenderer) programs.push(director.prepareBoat(boatRenderer, state.camera));
+      void Promise.allSettled(programs).then(() => {
+        // Rendering can still compile on demand if precompilation failed.
+        if (active && !gl.getContext().isContextLost()) onStage(stage);
+      });
+    });
     return () => {
+      active = false;
       onStage(null);
       gl.domElement.removeEventListener("webglcontextlost", lost);
       scene.remove(director.root);

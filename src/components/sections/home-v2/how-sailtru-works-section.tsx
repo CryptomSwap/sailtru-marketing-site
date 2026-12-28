@@ -192,7 +192,7 @@ export function SignalChips({
   );
 }
 
-/** SailTru intelligence layer panel (Identify / Understand / Implement) — reused by the hero's scan sequence. Render inside a `.hsw__diagram` ancestor. */
+/** Sailtru intelligence layer panel (Identify / Understand / Implement) — reused by the hero's scan sequence. Render inside a `.hsw__diagram` ancestor. */
 export function IntelPanel({ className = "", stagger = false }: { className?: string; stagger?: boolean }) {
   const t = useTranslations("homeV2.howItWorks");
 
@@ -203,7 +203,7 @@ export function IntelPanel({ className = "", stagger = false }: { className?: st
         <div className="hsw-intel__head">
           <Image
             src="/images/sailtru-lockup.png"
-            alt="SailTru"
+            alt="Sailtru"
             width={640}
             height={240}
             className="hsw-intel__logo"

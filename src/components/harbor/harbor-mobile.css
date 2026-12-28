@@ -1,0 +1,127 @@
+@media (max-width: 959px) {
+  .harbor--below-hero .hs-enter-guide {
+    display: inline-flex;
+    bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+  .harbor--below-hero .hh__nav {
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .harbor--below-hero .hs-step {
+    padding-block: clamp(2rem, 5vw, 3rem);
+    scroll-margin-top: var(--header-h);
+  }
+  .harbor--below-hero .hs-step__pin {
+    max-width: 40rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .harbor--below-hero .hs-step--opening {
+    padding-top: 0;
+  }
+  .harbor--below-hero .hs-step--opening .hs-step__demo { margin: 0 0 1.75rem; }
+  .harbor--below-hero .hs-vignette.hs-vignette--opening {
+    width: 100%;
+    aspect-ratio: 1.55;
+    max-height: none;
+  }
+  .harbor--below-hero .hs-hero__support { margin-block: 1rem 1.35rem; }
+  .harbor--below-hero .hs-step--opening .hs-cue { min-height: 44px; margin-top: 0.5rem; }
+  .harbor--below-hero .hs-hero__note { margin-top: 1rem; }
+  .harbor--below-hero .hs-actions .hs-btn {
+    padding-inline: 0.55rem;
+    font-size: clamp(0.84rem, 3.6vw, 1rem);
+    min-height: 48px;
+  }
+  .harbor--below-hero .hs-step--opening .hs-btn { flex: 1 1 9rem; }
+
+  /* Keep the same chapter and demo in the DOM at every width. The illustration
+     is decorative, so moving it first doesn't change the reading order. */
+  .harbor--below-hero .hs-step:not(.hs-step--opening) .hs-step__demo { display: contents; }
+  .harbor--below-hero .hs-vignette:not(.hs-vignette--opening) {
+    order: -1;
+    margin-bottom: 1.6rem;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  [dir="rtl"] .harbor--below-hero .hs-vignette:not(.hs-vignette--opening) {
+    box-shadow: -4px 4px 0 var(--ink);
+  }
+  .harbor--below-hero .hs-narr--message .hs-step__title {
+    font-size: clamp(1.9rem, 8.5vw, 2.65rem);
+    margin-bottom: 0.85rem;
+  }
+  .harbor--below-hero .hs-narr__summary { font-size: 1rem; line-height: 1.55; margin-bottom: 1rem; }
+  .harbor--below-hero .hs-ctx--still.hs-ctx--label {
+    width: max-content;
+    max-width: 65%;
+    white-space: normal;
+    text-wrap: balance;
+    padding: 0.3rem 0.5rem;
+    line-height: 1.35;
+  }
+  /* The fallback buoy sits near the edge. Keep the leader over its anchor. */
+  .harbor--below-hero .hs-vignette--evidence:not(.is-3d) .hs-ctx--still {
+    --stem-x: 90%;
+    transform: translate(-90%, calc(-100% - var(--stem)));
+  }
+  [dir="rtl"] .harbor--below-hero .hs-vignette--evidence:not(.is-3d) .hs-ctx--still {
+    --stem-x: 10%;
+    transform: translate(90%, calc(-100% - var(--stem)));
+  }
+  .harbor--below-hero .hs-ctx--still.hs-ctx--lead {
+    top: max(48px, var(--y));
+  }
+  .harbor--below-hero .hb-sample .hb-head { margin-bottom: 1.6rem; }
+  /* In the stacked report, each full priority title is just below its selector. */
+  .harbor--below-hero .rw-opportunities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    scroll-margin-top: var(--header-h);
+  }
+  .harbor--below-hero .rw-rail__label { grid-column: 1 / -1; }
+  .harbor--below-hero .rw-opportunities button {
+    justify-content: center;
+    align-items: center;
+    padding: 0.85rem 0.2rem;
+    text-align: center;
+  }
+  .harbor--below-hero .rw-opportunities button + button { border-inline-start: 1px solid #0f172a18; }
+  .harbor--below-hero .rw-opportunity-meta { flex-direction: column; }
+  .harbor--below-hero .rw-area-tag { font-size: clamp(0.75rem, 3.3vw, 0.9rem); color: #475569; }
+  .harbor--below-hero .rw-opportunities .is-active .rw-area-tag { color: var(--cobalt-deep); }
+  .harbor--below-hero .rw-opportunities :is(strong, .rw-start-tag) { display: none; }
+  .harbor--below-hero .rw-active-bar { width: 100%; height: 3px; }
+  .harbor--below-hero .rw-detail { padding-block: 1.25rem; }
+  .harbor--below-hero .rw-rail__overview { font-size: 0.875rem; }
+  .harbor--below-hero .hb-close__direct a { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
+@media (max-width: 640px) {
+  .harbor--below-hero .hs-step--opening .hs-step__demo { margin-inline: calc(-1 * var(--gutter)); }
+  .harbor--below-hero .hs-vignette--opening { border: none; border-radius: 0; }
+  .harbor--below-hero .hb-close__direct { gap: 0 1rem; }
+  .harbor--below-hero .hb-close__sep { display: none; }
+  .harbor--below-hero .hb-close__direct a:first-of-type { width: 100%; justify-content: center; }
+  .harbor--below-hero .hb-footer__inner { display: grid; gap: 0.8rem; }
+  .harbor--below-hero .hb-footer__mark { width: 2rem; height: 2rem; flex: none; scale: 2; }
+  .harbor--below-hero .hb-footer ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    border-block: 1px solid #ffffff30;
+    padding-block: 0.6rem;
+    font-size: 0.92rem;
+  }
+  .harbor--below-hero .hb-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* A closing preview above the selected service must release its height before
+   we align the new heading beneath the sticky header. */
+@media (max-width: 980px) {
+  .harbor--below-hero .hb-build__row { scroll-margin-top: var(--header-h); }
+  .harbor--below-hero .hb-build__row:not(.is-active) :is(.hb-build__mobile-stage, .hb-build__row-body-clip) {
+    display: none;
+  }
+}

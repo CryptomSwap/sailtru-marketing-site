@@ -9,6 +9,7 @@ import "@/components/sections/site-page/site-page.css";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ intent?: string | string[] }>;
 };
 
 export function generateStaticParams() {
@@ -26,10 +27,11 @@ export async function generateMetadata({ params }: PageProps) {
   });
 }
 
-export default async function ContactPage({ params }: PageProps) {
+export default async function ContactPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const intent = (await searchParams).intent === "project" ? "project" : "review";
   const tNap = await getTranslations({ locale, namespace: "nap" });
   const url = absoluteUrl(locale, "/contact");
 
@@ -46,7 +48,7 @@ export default async function ContactPage({ params }: PageProps) {
           ])
         ])}
       />
-      <ContactPageSection />
+      <ContactPageSection key={intent} initialIntent={intent} />
     </main>
   );
 }

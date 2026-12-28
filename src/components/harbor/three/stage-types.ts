@@ -16,12 +16,10 @@ export type HarborAnchor =
   | "crate"
   | "workshop"
   | "boat"
-  /** Where SailTru's boat is sailing on the cobalt entrance, just beyond the opening stop (the cobalt opens around it). */
+  /** Where Sailtru's boat is sailing on the cobalt entrance, just beyond the opening stop (the cobalt opens around it). */
   | "landfall"
-  /** Mastheads of the provider boats (ChatGPT, Google, Perplexity). */
-  | "provider0"
-  | "provider1"
-  | "provider2"
+  | "rival0"
+  | "rival1"
   /** The client's harbor (Example Studio's town). */
   | "client"
   /** The buoy at the end of the onward route (the next decision). */
@@ -33,6 +31,8 @@ export type ScreenPoint = { x: number; y: number };
 export type HarborFrame = {
   /** Cobalt entrance (CobaltArrival), 0..1 before the story's opening step; absent without the cobalt hero. */
   arrival?: number;
+  /** Immersion after the last camera stop, from surface approach to open water. */
+  dive?: number;
   /** Eased story position (camera, boat). */
   s: number;
   /** Linear story position (route drawing, crane). */
@@ -56,6 +56,8 @@ export type HarborFrame = {
 export type HarborFrameInput = {
   /** Cobalt entrance target (CobaltArrival), read from the scroll like uTarget; absent without the cobalt hero. */
   arrival?: number;
+  /** Immersion after the last camera stop, from surface approach to open water. */
+  dive?: number;
   /** Linear story position read from the (Lenis-smoothed) scroll. */
   uTarget: number;
   /** Pointer, -1..1 on both axes. */
@@ -85,7 +87,7 @@ export interface HarborStage {
   project(anchor: HarborAnchor): ScreenPoint | null;
   /**
    * Render a still of one story step at a given CSS size (phone vignettes) and
-   * return it as an image URL, with the positions of the requested anchors in that image.
+   * return the pending image and the positions of its anchors.
    */
-  still(step: number, width: number, height: number, anchors: HarborAnchor[]): { url: string; points: (ScreenPoint | null)[] } | null;
+  still(step: number, width: number, height: number, anchors: HarborAnchor[]): { image: Promise<Blob | null>; points: (ScreenPoint | null)[] } | null;
 }

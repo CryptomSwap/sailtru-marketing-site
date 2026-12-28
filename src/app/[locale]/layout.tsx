@@ -1,9 +1,10 @@
+import { BUSINESS_NAME } from "@/lib/business";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { heebo, newsreader, plexMono, plusJakartaSans } from "@/lib/fonts";
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
+import { DiagnosticScanProvider } from "@/components/diagnostics/diagnostic-scan-context";
 import { MotionProvider } from "@/components/ui/motion-primitives";
 import { GoogleTag } from "@/components/seo/google-tag";
 import { GoogleTagRouteViews } from "@/components/seo/google-tag-route-views";
@@ -12,7 +13,6 @@ import { MetaPixelRouteViews } from "@/components/seo/meta-pixel-route-views";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { ConversionEvents } from "@/components/seo/conversion-events";
 import { routing, type Locale } from "@/i18n/routing";
-import "../globals.css";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     openGraph: {
       title: t("title"),
       description: t("description"),
-      siteName: "SailTru",
+      siteName: BUSINESS_NAME,
       locale: locale === "he" ? "he_IL" : "en_US",
       type: "website"
     },
@@ -71,30 +71,21 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const isRtl = locale === "he";
 
   return (
-    <html
-      lang={locale}
-      dir={isRtl ? "rtl" : "ltr"}
-      className={`${plusJakartaSans.variable} ${heebo.variable} ${newsreader.variable} ${plexMono.variable}`}
-    >
-      <head>
-        <GoogleTag />
-        <MetaPixel />
-      </head>
-      <body className={`font-sans antialiased ${isRtl ? "locale-he" : "locale-en"}`}>
-        <OrganizationJsonLd />
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <MotionProvider>
-            {children}
-            <ConversionEvents />
-            <GoogleTagRouteViews />
-            <MetaPixelRouteViews />
-            <FloatingContactStack />
-          </MotionProvider>
-        </NextIntlClientProvider>
-      </body>
-    </html>
+    <>
+      <GoogleTag />
+      <MetaPixel />
+      <OrganizationJsonLd />
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <MotionProvider>
+          <DiagnosticScanProvider>{children}</DiagnosticScanProvider>
+          <ConversionEvents />
+          <GoogleTagRouteViews />
+          <MetaPixelRouteViews />
+          <FloatingContactStack />
+        </MotionProvider>
+      </NextIntlClientProvider>
+    </>
   );
 }

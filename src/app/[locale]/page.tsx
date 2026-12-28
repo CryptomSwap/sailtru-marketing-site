@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CompanyHero } from "@/components/sections/home-v2/company-hero";
-import { HomeScanSurface } from "@/components/sections/home-v2/home-scan-surface";
 import { HarborHome } from "@/components/harbor/harbor-home";
 import { JsonLd } from "@/components/seo/json-ld";
 import { routing } from "@/i18n/routing";
@@ -46,7 +45,7 @@ export default async function HomePage({ params }: PageProps) {
           faqPageNode(url, items)
         ])}
       />
-      <HarborHome skipLabel={t("skipToContent")} scene3d hero={<HomeScanSurface><CompanyHero /></HomeScanSurface>} />
+      <HarborHome skipLabel={t("skipToContent")} scene3d hero={<CompanyHero />} />
     </>
   );
 }

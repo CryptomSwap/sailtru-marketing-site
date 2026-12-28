@@ -26,12 +26,27 @@ export function ServicesProcessSection() {
         </Reveal>
 
         <Reveal className="sp-process" delay={0.08} y={20} duration={0.76}>
-          <div className="sp-process__rail" role="tablist" aria-label={t("railLabel")}>
+          <div className="sp-process__rail" role="tablist" aria-orientation="vertical" aria-label={t("railLabel")}>
             {steps.map((step, index) => (
               <button
                 key={step.label}
                 type="button"
                 role="tab"
+                id={`service-step-${index}`}
+                aria-controls="service-example"
+                tabIndex={index === activeIndex ? 0 : -1}
+                onKeyDown={(event) => {
+                  const next = {
+                    ArrowDown: (index + 1) % steps.length,
+                    ArrowUp: (index + steps.length - 1) % steps.length,
+                    Home: 0,
+                    End: steps.length - 1
+                  }[event.key];
+                  if (next === undefined) return;
+                  event.preventDefault();
+                  setActiveIndex(next);
+                  document.getElementById(`service-step-${next}`)?.focus();
+                }}
                 aria-selected={activeIndex === index}
                 className={`sp-process__tab ${activeIndex === index ? "sp-process__tab--active" : ""}`}
                 onClick={() => setActiveIndex(index)}
@@ -50,7 +65,7 @@ export function ServicesProcessSection() {
             ))}
           </div>
 
-          <div className="sp-process__panel" role="tabpanel">
+          <div className="sp-process__panel" role="tabpanel" id="service-example" tabIndex={0} aria-labelledby={`service-step-${activeIndex}`}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeIndex}
