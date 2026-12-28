@@ -45,6 +45,17 @@ import {
 import type { Harbor3DState, HarborAnchor, HarborFrameInput, HarborStage, ScreenPoint } from "./three/stage-types";
 import { WebGLSupport } from "./three/webgl-support";
 import { SmoothScroll } from "./smooth-scroll";
+import { PlatformNetwork } from "./platform-network";
+
+// Keep the water entry at its original speed. The rest of the scroll
+// builds the network while the camera stays submerged.
+const NETWORK_TRAVEL = 1.75;
+function updateDive(network: HTMLDivElement | null, progress: number) {
+  if (!network) return progress;
+  const depth = progress * NETWORK_TRAVEL;
+  network.style.setProperty("--depth", depth.toFixed(4));
+  return Math.min(1, depth);
+}
 
 /** The 3D harbor loads on demand, after the page is interactive; the SVG harbor is server-rendered first. */
 const HarborScene3D = dynamic(() => import("./three/harbor-scene"), { ssr: false, loading: () => null });
@@ -206,6 +217,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
   const overlayRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const markRefs = useRef<(HTMLElement | null)[]>([]);
   const deckRef = useRef<HTMLDivElement>(null);
+  const networkRef = useRef<HTMLDivElement>(null);
   /** The transparent canvas over the cobalt hero that Sailtru's boat sails in on. */
   const [boatCanvas, setBoatCanvas] = useState<HTMLCanvasElement | null>(null);
   const jumpRef = useRef<(index: number, smooth: boolean) => boolean>(() => false);
@@ -347,6 +359,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     const descent = root.querySelector<HTMLElement>(".hs-descent");
     let diveStart = 0;
     let diveSpan = 0;
+    let diveProgress = 0;
     let dive = 0;
     let cinematic = false;
     let uTarget = 0;
@@ -464,8 +477,9 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     // The last camera stop is unchanged. The extra track starts only once
     // that shot is composed. Use the same scroll sample for the lens and UI.
     function paintDive(value: number) {
-      if (value === dive) return;
-      dive = value;
+      if (value === diveProgress) return;
+      diveProgress = value;
+      dive = updateDive(networkRef.current, value);
       const fade = clamp(dive / .25, 0, 1);
       const remaining = 1 - fade * fade * (3 - 2 * fade);
       stage!.style.setProperty("--above-water", String(remaining));
@@ -836,7 +850,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
     function clearSectionAtTop() {
       if (!hero || window.scrollY > 0 || !location.hash) return;
       const section = document.getElementById(location.hash.slice(1));
-      if (location.hash === "#product" || section?.matches(".hs-step, .hb-sec")) {
+      if (location.hash === "#product" || section?.matches(".hs-step, .hb-sec, .platform-track")) {
         history.replaceState(history.state, "", location.pathname + location.search);
       }
     }
@@ -1106,6 +1120,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
             dive = clamp(-run.top / travel);
           }
         }
+        dive = updateDive(networkRef.current, dive);
         if (nearest !== live) {
           live.removeAttribute("data-delivered");
           for (const tag of tags) {
@@ -1284,7 +1299,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
       data-gap-active={gap}
       onPointerOver={inspect}
       onClick={inspect}
-      style={{ "--hs-steps": STEP_IDS.length } as CSSProperties}
+      style={{ "--hs-steps": STEP_IDS.length, "--network-travel": NETWORK_TRAVEL } as CSSProperties}
     >
       {/* Stream the first viewport before any of the harbor illustration. */}
       {hero ? (
@@ -1407,6 +1422,7 @@ export function HarborStory({ belowHero = false, scene3d = false, hero }: { belo
         ))}
         <div className="hs-descent" />
       </div>
+      {hero ? <PlatformNetwork sceneRef={networkRef} /> : null}
     </section>
   );
 }

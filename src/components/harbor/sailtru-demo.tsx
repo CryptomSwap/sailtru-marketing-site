@@ -1,198 +1,248 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { DemoPointer, useWalkthrough } from "./demo-playback";
+import { projectsInOrder, useWalkthrough } from "./demo-playback";
+import { ProjectPreview } from "./demo-preview";
 import { Link } from "@/i18n/navigation";
 import { AccentText } from "@/components/ui/accent-text";
 import { SiteBrandLockup } from "@/components/brand/site-brand-lockup";
 import { BrandMark, PauseIcon, PlayIcon } from "@/components/sections/home-v2/workspace-icons";
-import { product, projects, rival, Visibility, type Project } from "./demo-visibility";
+import { product, projects, Visibility, type Project } from "./demo-visibility";
 
-const nav = [
-  "M3 19V5M3 19H21M7 13L11 9L15 12L21 5",
-  "M4 4H20V17H10L4 21Z M8 9H16 M8 13H13",
-  "M5 3H15L19 7V21H5ZM14 3V8H19M9 12H15M9 16H13",
-  "M3 11a9 9 0 1 1 2 7M3 5V11H9M12 7V12L16 14"
-];
-const check = "M4 12L10 18L20 6";
-function Icon({ path }: { path: string }) {
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+const paths = {
+  assistant: "M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3Z",
+  analysis: "M3 4v16h18M7 15l4-5 4 2 6-8M16 4h5v5",
+  seats: "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 7h8M8 12h.2m3.8 0h.2m3.8 0h.2M8 17h.2m3.8 0h.2m3.8 0h.2",
+  zoom: "M3 4h18v16H3zM3 9h18M7 6.5h.1M10 6.5h.1",
+  hubspot: "M3 3h7v7H3zM14 14h7v7h-7zM10 6.5h5a2.5 2.5 0 0 1 2.5 2.5v5M15 11.5l2.5 2.5 2.5-2.5",
+  close: "M6 6l12 12M6 18L18 6",
+  replay: "M3 11a9 9 0 1 1 2 7M3 5v6h6",
+  arrow: "M5 12h14m-6-6 6 6-6 6",
+  check: "M4 12l5 5L20 6",
+  next: "M5 5l11 7-11 7ZM19 5v14",
+  tools: "M8 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm-7 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 6h8M6.5 8.6l4 6.8m3 0 4-6.8",
+  chevron: "m6 9 6 6 6-6",
+};
+
+function Icon({ name }: { name: keyof typeof paths }) {
+  return <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
-    <path d={path} />
+    <path d={paths[name]} />
   </svg>;
 }
 
 type Walk = ReturnType<typeof useWalkthrough>;
 
-function PagePreview({ project, walk }: { project: Project; walk: Walk }) {
+function WorkTimer({ walk }: { walk: Walk }) {
   const t = useTranslations("harbor.sample");
-  const [chosen, setChosen] = useState<"A" | "B" | null>(null);
-  const selected = chosen ?? (walk.cue === "preview" || walk.cue === "choose" ? "A" : "B");
-  return <div className="sd-preview sd-enter">
-    <strong dir="ltr"><i>{product.name[0]}</i> {product.name}</strong>
-    <h4>{t(`${project}.heading`)}</h4>
-    <p>{t(`${project}.note`)}</p>
-    <div className="sd-options" role="group" aria-label={t(`${project}.heading`)}>
-      {(["A", "B"] as const).map(option => <button key={option} type="button"
-        data-aim={option === "B" ? "option" : "initial"} aria-pressed={selected === option}
-        onClick={() => { walk.jump("verify"); setChosen(option); }}>
-        {t(`${project}.option${option}`)}
-      </button>)}
-    </div>
-    <output className="sd-outcome" data-aim="page">
-      {project === "zoom" && <span className="sd-participants" aria-hidden="true">
-        <i>MC</i><i>JD</i>
-        {selected === "A" && <i><Icon path="M5 10V14M9 6V18M13 3V21M17 7V17M21 10V14" /></i>}
-      </span>}
-      <span>{t(`${project}.detail${selected}`)}</span>
-      <b key={selected} className="sd-enter">{t(`${project}.value${selected}`)}</b>
-    </output>
+  return <small className="sd-timer" data-done={walk.done}>
+    {walk.done ? <span className="sd-finished" role="status">
+      {t("worked", { seconds: walk.seconds })}
+    </span> : <>
+      <span className="sd-wave" aria-hidden><i /><i /><i /><i /><i /></span>
+      <span className="sd-working">{t("working")}</span>
+      <span role="timer" className="sd-seconds" key={walk.seconds}>
+        {t("seconds", { seconds: walk.seconds })}
+      </span>
+    </>}
+  </small>;
+}
+
+function Execution({ walk }: { walk: Walk }) {
+  const t = useTranslations("harbor.sample");
+  const { project, step, done } = walk;
+  const [expanded, setExpanded] = useState(false);
+  const actions = ["read", "compare", "buildTool"] as const;
+  const current = step < 1 ? 0 : step < 3 ? 1 : 2;
+  if (!done) return <div className="sd-processing" role="status">
+    <i aria-hidden />
+    <span key={current} className="sd-enter">{t(`${project}.${actions[current]}`)}</span>
+  </div>;
+
+  return <div className="sd-execution">
+    <button type="button" aria-expanded={expanded} onClick={() => {
+      walk.pause();
+      setExpanded(!expanded);
+    }}>
+      <Icon name="check" />{t("executed")}
+      <strong><Icon name="tools" />{t(`${project}.agent`)}</strong>
+      <Icon name="chevron" />
+    </button>
+    {expanded && <ol className="sd-enter">
+      {actions.map((action, i) => <li key={action}><Icon name="check" />{t(`${project}.completed.${i}`)}</li>)}
+    </ol>}
   </div>;
 }
 
-function Screen({ project, walk }: { project: Project; walk: Walk }) {
+function Response({ text, stream }: { text: string; stream: boolean }) {
+  if (!stream) return <p>{text}</p>;
+  const words = text.split(" ");
+  return <p>{words.map((word, i) => (
+    <span key={i} className="sd-word" style={{ animationDelay: (i * 980 / words.length) + "ms" }}>
+      {word}{" "}
+    </span>
+  ))}</p>;
+}
+
+function FollowUp({ project, investigate, pause }: {
+  project: Project; investigate: () => void; pause: () => void;
+}) {
   const t = useTranslations("harbor.sample");
-  const {screen, cue, jump} = walk;
-  const evidence = cue === "evidence" || cue === "review";
-  const preview = screen === 2 && cue !== "changes" && cue !== "openPreview";
-  const path = <bdi dir="ltr">{product.domain}{projects[project].path}</bdi>;
-  if (screen === 1) return <>
-    <p className="sd-chat">{t(`${project}.prompt`)}</p>
-    <div className="sd-agent" data-aim="agent"><span className="sd-sail" />{t("found")}</div>
-    {cue === "search" ? <p className="sd-loading">{t("checking")}</p> : <div className="sd-enter">
-      <p data-aim="answer">{t(`${project}.answer`)}</p>
-      <div className="sd-source">
-        <span className="sd-line"><strong>{t("source")} · {projects[project].engine}</strong><BrandMark name={projects[project].logo} size={18} /></span>
-        <p>{t(`${project}.query`)}</p>
-        <button type="button" data-aim="source" aria-expanded={evidence} onClick={() => jump(evidence ? "answer" : "evidence")}>
-          <Icon path="M10 14L14 10M8 11L5 14A4 4 0 0 0 11 20L14 17M10 7L13 4A4 4 0 0 1 19 10L16 13"/>
-          {t("citation")} <bdi dir="ltr">{rival.domain}{projects[project].path}</bdi><Icon path="M6 9L12 15L18 9"/>
+  const [panel, setPanel] = useState<"choices" | "priority" | "measure" | null>(null);
+  return <div className="sd-ask" onKeyDown={e => { if (e.key === "Escape") setPanel(null); }}
+    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setPanel(null); }}>
+    <button type="button" aria-expanded={!!panel}
+      onClick={() => { pause(); setPanel(panel ? null : "choices"); }}>
+      {t("ask")}<Icon name={panel ? "close" : "arrow"} />
+    </button>
+    {panel && <div className="sd-prompts sd-enter">
+      {panel === "choices" ? <>
+        <button type="button" onClick={() => setPanel("priority")}>{t("priority")}</button>
+        <button type="button" onClick={() => setPanel("measure")}>{t("measure")}</button>
+        <button type="button" onClick={() => { setPanel(null); investigate(); }}>
+          <Icon name="analysis" />{t("evidence")} ↗
         </button>
-        {evidence && <blockquote className="sd-enter" data-aim="quote">“{t(`${project}.quote`)}”</blockquote>}
-      </div>
-    </div>}
-  </>;
-  if (screen === 2) return <>
-    <div className="sd-file"><Icon path={nav[2]} />{path}
-      <div role="group" aria-label={t("delivery")}>
-        <button type="button" aria-pressed={!preview} onClick={() => jump("changes")}>{t("compare")}</button>
-        <button type="button" data-aim="preview" aria-pressed={preview} onClick={() => jump("verify")}>{t("preview")}</button>
-      </div>
-    </div>
-    {preview ? <PagePreview project={project} walk={walk} /> :
-      <div className="sd-diff sd-enter">
-        <div><strong>− &nbsp;{t("original")}</strong><p>{t(`${project}.old`)}</p></div>
-        <div data-aim="revision"><strong>+ &nbsp;{t("updated")}</strong><p>{t(`${project}.new`)}</p></div>
+      </> : <div role="status">
+        <b>{t(panel)}</b>
+        <p>{t(`${project}.${panel === "measure" ? "track" : "reason"}`)}</p>
       </div>}
-    <p className="sd-build"><Icon path={check} />{t(`${project}.build`)}</p>
-  </>;
-  return <div className="sd-history">
-    <div className="sd-success" data-aim="result"><Icon path={check} />{t("published")}</div>
-    <h4 className="sd-result">{t(`${project}.result`)}</h4>
-    <div className="sd-retest">
-      <strong><BrandMark name={projects[project].logo} size={16} />{t("retest")}</strong>
-      <p>{t(`${project}.query`)}</p>
-      <small>{t("before")}</small><p>{t(`${project}.sample`)}</p>
-      <small>{t("after")}</small><p>{t(`${project}.after`)}</p>
-      <bdi dir="ltr">[1] {product.domain}{projects[project].path}</bdi>
-    </div>
-    <div className="sd-source"><strong>{t("follow")}</strong><p>{t(`${project}.track`)}</p></div>
+    </div>}
   </div>;
 }
 
-// Keep typing local to the composer so the chart stays still while Mia types.
-function Message({ prompt, walk }: { prompt: string; walk: Walk }) {
+function Conversation({ walk, investigate }: { walk: Walk; investigate: () => void }) {
   const t = useTranslations("harbor.sample");
-  const [length, setLength] = useState(0);
-  const { cue, running, reduced } = walk;
-  useEffect(() => {
-    if (cue !== "type" || !running || length >= prompt.length) return;
-    const delay = (prompt[length] === " " ? 88 : 28 + length * 17 % 32) * 52 / prompt.length;
-    const id = window.setTimeout(() => setLength(length + 1), delay);
-    return () => clearTimeout(id);
-  }, [length, cue, running, prompt]);
-  const typed = reduced || cue === "send" ? prompt : cue === "type" ? prompt.slice(0,length) : "";
-  return <button type="button" className="sd-message" data-aim="input" onClick={() => walk.goTo(1)}>
-    <span className="sr-only">{t("ask")} · {prompt}</span>
-    <span aria-hidden="true" data-empty={!typed}>{typed || t("question")}</span>
-  </button>;
+  const { project, step, pause, showResult } = walk;
+  const item = projects[project];
+  const [closed, setClosed] = useState(false);
+  const [approved, setApproved] = useState(false);
+  const preview = walk.previewReady && !closed;
+  function showPreview() {
+    showResult(project);
+    setClosed(false);
+  }
+
+  return <div className="sd-stage" data-open={preview}>
+    <div className="sd-conversation">
+      <div className="sd-thread">
+        <p className="sd-prompt">{t(`${project}.prompt`)}</p>
+        <div className="sd-agent">
+          <span className="sd-sail" />Sailtru
+          <WorkTimer walk={walk} />
+        </div>
+        {step >= 1 && <Response text={t(`${project}.insight`)} stream={step === 1} />}
+        {step >= 2 && <div className="sd-facts sd-enter">
+          <div>{project === "hubspot" ? <span>Callnest</span> :
+            <><BrandMark name={item.logo} size={15} /><span>{item.engine}</span></>}
+            <b>{t(`${project}.first`)}</b></div>
+          <div><BrandMark name="hubspot" size={15} /><span>HubSpot</span>
+            <b>{t(`${project}.second`)}</b></div>
+        </div>}
+        {step >= 3 && <Response text={t(`${project}.build`)} stream={step === 3} />}
+        <Execution walk={walk} />
+        {walk.done && <button type="button" className="sd-file sd-enter" aria-expanded={preview}
+          onClick={() => { if (preview) { pause(); setClosed(true); } else showPreview(); }}>
+          <Icon name={project} />
+          <span>{t(`${project}.file`)}<small>{t(approved ? "approved" : "stage")}</small></span>
+          {t(preview ? "hide" : "open")}
+        </button>}
+      </div>
+      <div className="sd-follow">
+        <FollowUp project={project} pause={pause} investigate={investigate} />
+        {!walk.done && <button type="button" onClick={showPreview}>{t("open")} <Icon name="arrow" /></button>}
+      </div>
+    </div>
+    <div className="sd-output" hidden={!preview} onPointerDown={pause} onFocus={pause}
+      onKeyDown={e => { if (e.key === "Escape") setClosed(true); }}>
+      <div className="sd-file-head">
+        <Icon name={project} /><strong>{t(`${project}.file`)}</strong>
+        <button type="button" aria-label={t("hide")} onClick={() => setClosed(true)}>
+          <span>{t("findings")}</span><Icon name="close" />
+        </button>
+      </div>
+      {preview && <div className="sd-mobile-receipt">
+        <WorkTimer walk={walk} />
+        <span><Icon name="check" />{t("executed")} · {t(`${project}.agent`)}</span>
+      </div>}
+      <div className="sd-art"><ProjectPreview project={project} /></div>
+      <div className="sd-review">
+        {approved ? <p role="status"><b>✓ {t("approved")}</b> {t(`${project}.track`)}</p> : <>
+          <small>{t("stage")}</small>
+          <button type="button" onClick={() => setApproved(true)}><Icon name="check" />{t("approve")}</button>
+        </>}
+      </div>
+    </div>
+  </div>;
 }
 
 function Workspace() {
   const t = useTranslations("harbor.sample");
   const walk = useWalkthrough();
-  const [project, setProject] = useState<Project>("zoom");
-  const { ref, screen, cue, running, playing, ended, reduced, toggle, replay, goTo } = walk;
-  const sending = cue === "search";
-  const publishing = cue === "publish";
-  const action = <button type="button" className="sd-action" data-aim="action"
-    aria-label={publishing ? t("publishing") : t(`actions.${screen}`)}
-    onClick={() => ended ? replay() : goTo(screen+1)} disabled={sending || publishing}>
-    {publishing ? <span className="sd-loading">{t("publishing")}</span> : <>
-      {screen === 0 ? <span>{t("ask")}</span> : t(`actions.${screen}`)}
-      <Icon path={screen === 0 ? "M12 20V4M5 11L12 4L19 11" : ended ? nav[3] : screen === 2 ? check : "M4 12H20M13 5L20 12L13 19"} />
-    </>}
-  </button>;
-  return (
-    <div id="sample-report" className="sd-app" ref={ref} data-running={running} data-cue={cue} data-screen={screen}
-      onKeyDown={e => { if (e.key === "Escape" && screen) goTo(0); }}>
-      <div className="sd-browser">
-        <span className="sd-lights" aria-hidden="true"><i/><i/><i/></span>
-        <SiteBrandLockup />
-        <span className="sd-address" dir="ltr">app.sailtru.com/{["visibility","assistant","changes","activity"][screen]}</span>
-        <small>{t("demo")}</small>
-        {!reduced && <button type="button" className="sd-player" onClick={toggle}
-          aria-label={t(ended ? "restart" : playing ? "pause" : "resume")}>
-          {ended ? <Icon path={nav[3]} /> : playing ? <PauseIcon /> : <PlayIcon />}
-        </button>}
+  const { ref, project, running, paused, reduced, pause } = walk;
+  const [analysis, setAnalysis] = useState(false);
+  const [detail, setDetail] = useState(false);
+  function switchProject(id: Project) {
+    setAnalysis(false);
+    walk.play(id);
+  }
+  function inspect(showAnswers: boolean) {
+    pause();
+    setDetail(showAnswers);
+    setAnalysis(true);
+  }
+
+  return <div id="sample-report" className="sd-app" ref={ref}
+    data-running={running} data-analysis={analysis} data-project={project}>
+    <div className="sd-sidebar">
+      <div className="sd-brand"><SiteBrandLockup /><small>{t("demo")}</small></div>
+      <div className="sd-views" role="group" aria-label={t("workspace")}>
+        <button type="button" aria-pressed={!analysis} onClick={() => setAnalysis(false)}>
+          <Icon name="assistant" />{t("assistant")}
+        </button>
+        <button type="button" aria-pressed={analysis} onClick={() => inspect(false)}>
+          <Icon name="analysis" />{t("analysis")}
+        </button>
       </div>
-      <div className="sd-rail" role="group" aria-label={t("workspace")}>
-        <span className="sd-sail"/>
-        {nav.map((path, i) => <button type="button" key={path} onClick={() => goTo(i)} aria-pressed={screen===i}
-          title={t(`steps.${i}`)} aria-label={t(`steps.${i}`)}><Icon path={path}/></button>)}
-        <span className="sd-avatar" title="Mia Chen">MC</span>
+      <div className="sd-recents" role="group" aria-label={t("projects")}>
+        <small>{t("projects")}</small>
+        {projectsInOrder.map(id => <button type="button" key={id} onClick={() => switchProject(id)}
+          aria-pressed={!analysis && project === id} data-conversion="sample" data-detail={id}>
+          <Icon name={id} />{t(`${id}.name`)}
+        </button>)}
       </div>
-      <div className="sd-top">
-        <strong dir="ltr"><i>{product.name[0]}</i> {product.name}</strong>
-        <span>/</span>
-        <span>{t("journey")}</span>
-        <small><i/>{t("tracking")}</small>
-      </div>
-      <div className="sd-window">
-        <div className="sd-home" inert={screen !== 0}>
-          <Visibility key={walk.session} project={project} compact={screen !== 0} inspect={cue === "inspect"}
-            pause={()=>goTo(0)} choose={id=>{setProject(id);goTo(0);}} />
-          {screen === 0 && <div className="sd-command sd-input">
-            <span className="sd-sail" />
-            <Message prompt={t(`${project}.prompt`)} key={walk.run} walk={walk} />
-            {action}
-          </div>}
-        </div>
-        {screen !== 0 && <>
-          <section className="sd-drawer" aria-label={t(`steps.${screen}`)}>
-            <header>
-              <span className="sd-sail"/><h3 aria-live="polite">{t(`steps.${screen}`)}</h3>
-              <button type="button" aria-label={t("back")} onClick={()=>goTo(0)}><Icon path="M6 6L18 18M6 18L18 6"/></button>
-            </header>
-            <div key={project+screen} className="sd-content sd-enter">
-              <Screen project={project} walk={walk} />
-            </div>
-            <div className="sd-command">
-              <span>{screen === 2 ? t("stage") : t(`${project}.name`)}</span>
-              {action}
-            </div>
-          </section>
-        </>}
-      </div>
-      {!reduced && <>
-        <div className="sd-progress" aria-hidden="true" style={{ "--played": walk.progress * 100 + "%" } as CSSProperties}><i key={walk.run + cue} style={{
-          width: walk.interval * 100 + "%", animationDuration: walk.ms + "ms"
-        }} /></div>
-        <DemoPointer root={ref} state={walk.pointer} />
-      </>}
+      <div className="sd-company"><i>C</i><bdi dir="ltr">{product.name}</bdi></div>
     </div>
-  );
+    <div className="sd-main" hidden={analysis}>
+      <div className="sd-toolbar">
+        <strong>{t(`${project}.name`)}</strong>
+        <select aria-label={t("projects")} value={project} onChange={e => switchProject(e.target.value as Project)}>
+          {projectsInOrder.map(id => <option key={id} value={id}>{t(`${id}.name`)}</option>)}
+        </select>
+        {!reduced && <>
+          <button type="button" aria-label={t("restart")} title={t("restart")} onClick={walk.replay}>
+            <Icon name="replay" />
+          </button>
+          <button type="button" aria-label={t(paused ? "resume" : "pause")} title={t(paused ? "resume" : "pause")} onClick={walk.toggle}>
+            {paused ? <PlayIcon /> : <PauseIcon />}
+          </button>
+        </>}
+        <button type="button" aria-label={t("next")} title={t("next")}
+          onClick={() => switchProject(projectsInOrder[(projectsInOrder.indexOf(project) + 1) % projectsInOrder.length])}>
+          <Icon name="next" />
+        </button>
+        {!reduced && <div className="sd-progress" aria-hidden>
+          <i style={{width: walk.elapsed * 100 + "%"}} />
+          <i key={`${project}-${walk.elapsed}-${walk.session}`} style={{width: walk.interval * 100 + "%", animationDuration: walk.ms + "ms"}} />
+        </div>}
+      </div>
+      <Conversation key={project + walk.session} walk={walk} investigate={() => inspect(true)} />
+    </div>
+    {analysis && <Visibility initial={project} detail={detail} open={id => {
+      setAnalysis(false);
+      walk.showResult(id);
+    }} />}
+  </div>;
 }
 
 export function SampleReportSection({ standalone = false }: { standalone?: boolean }) {
