@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { attribute, ATTRIBUTION, CONSENT, readAttribution, WINDOW_DAYS } from "@/lib/campaign";
@@ -51,11 +51,31 @@ function subscribe(update: () => void) {
 const choice = () => cookie(CONSENT) || "ask";
 let viewed = "";
 
+function CookieIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="currentColor">
+      <path d="M15.5 3a13 13 0 1 0 13.4 13.5 6 6 0 0 1-6.6-5.7A7 7 0 0 1 15.5 3Z"
+        fill="var(--cookie-mint)" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="10" cy="12" r="1.8" /><circle cx="17" cy="16" r="1.5" />
+      <circle cx="10.5" cy="21" r="1.5" /><circle cx="20.5" cy="22" r="1.9" />
+      <circle cx="22" cy="4" r="1.6" /><circle cx="28" cy="9.5" r="1.9" />
+    </svg>
+  );
+}
+
 export function Measurement() {
   const he = useLocale() === "he";
   const path = usePathname();
   const consent = useSyncExternalStore(subscribe, choice, () => "loading");
-  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState<"auto" | "open" | "closed">("auto");
+  const toggle = useRef<HTMLButtonElement>(null);
+  const notice = useRef<HTMLElement>(null);
+  const expanded = panel === "open" || (panel === "auto" && consent === "ask");
+  useEffect(() => {
+    // Don't steal focus on arrival. Keep it on the controls after an explicit action.
+    if (panel === "open") notice.current?.focus({ preventScroll: true });
+    if (panel === "closed") toggle.current?.focus({ preventScroll: true });
+  }, [panel]);
   const enabled = consent === "yes";
   useEffect(() => {
     if (!enabled) return;
@@ -81,7 +101,7 @@ export function Measurement() {
         return;
       }
     }
-    setOpen(false);
+    setPanel("closed");
     window.dispatchEvent(new Event("st-consent"));
   }
 
@@ -89,14 +109,44 @@ export function Measurement() {
   const settings = he ? "הגדרות עוגיות" : "Cookie settings";
   return <>
     {enabled && <><GoogleTag /><MetaPixel /><MetaPixelRouteViews /></>}
-    {open || consent === "ask" ? (
-      <aside className="st-consent" aria-label={settings}>
-        <p>{he
-          ? "אפשר להשתמש בעוגיות של Google Analytics ו־Meta למדידת פרסום ושימוש באתר? נשמור את מקור הביקור ל־30 יום ונקשר אותו לחשבון בעת ההרשמה. הסריקה זמינה גם ללא אישור."
-          : "May we use Google Analytics and Meta cookies to measure ads and site activity? We remember your traffic source for 30 days and link it to your account at signup. You can scan without accepting."}</p>
-        <button onClick={() => decide(false)}>{he ? "דחייה" : "Decline"}</button>
-        <button onClick={() => decide(true)}>{he ? "אישור" : "Accept"}</button>
+    {expanded ? (
+      <aside className="st-consent" ref={notice} tabIndex={-1} aria-label={settings}
+        aria-describedby="st-consent-description" data-lenis-prevent
+        onKeyDown={event => { if (event.key === "Escape") setPanel("closed"); }}>
+        <div className="st-consent__heading">
+          <CookieIcon />
+          <h2>{he ? "עוגיות לבחירתך" : "Optional cookies"}</h2>
+          <button type="button" className="st-consent__close" onClick={() => setPanel("closed")}
+            aria-label={he ? "סגירה ללא שינוי" : "Close without changes"}>
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none"
+              stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <path d="m5 5 10 10M15 5 5 15" />
+            </svg>
+          </button>
+        </div>
+        <details>
+          <summary>
+            <span id="st-consent-description">{he
+              ? "אנחנו משתמשים בעוגיות לניתוח התנועה באתר ולמדידת ביצועי מודעות."
+              : "We use cookies to analyze traffic and measure ad performance."}</span>{" "}
+            <span className="st-consent__more">{he ? "פרטים" : "Details"}</span>
+            <span className="st-consent__less">{he ? "פחות פרטים" : "Show less"}</span>
+          </summary>
+          <p>{he
+            ? "אנחנו משתמשים ב־Google Analytics וב־Meta. נשמור את מקור הביקור ל־30 יום ונקשר אותו לחשבון בעת ההרשמה."
+            : "We use Google Analytics and Meta. We keep your traffic source for 30 days and link it to your account at signup."}</p>
+        </details>
+        <div className="st-consent__actions">
+          <button type="button" onClick={() => decide(false)}>{he ? "דחייה" : "Decline"}</button>
+          <button type="button" className="st-consent__accept" onClick={() => decide(true)}>{he ? "אישור" : "Accept"}</button>
+        </div>
       </aside>
-    ) : <button className="st-cookie-settings" onClick={() => setOpen(true)}>{settings}</button>}
+    ) : (
+      <button type="button" className="st-cookie-settings" ref={toggle}
+        aria-label={settings} onClick={() => setPanel("open")}>
+        <CookieIcon />
+        <span>{settings}</span>
+      </button>
+    )}
   </>;
 }
