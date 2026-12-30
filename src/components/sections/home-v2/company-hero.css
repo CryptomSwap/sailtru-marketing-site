@@ -262,7 +262,7 @@ form.company-scan[data-state="invalid"] {
 }
 .scan-clear:hover { color: white; background: #ffffff14; }
 
-.scan-submit, .scan-result__next a {
+.scan-submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -284,9 +284,7 @@ form.company-scan[data-state="invalid"] {
 }
 .company-scan[data-state="ready"] .scan-submit { background: var(--mint); }
 :dir(rtl) .scan-submit svg { scale: -1 1; }
-.scan-result .scan-result__next a { color: white; border-radius: 3rem; }
-.scan-result a span { font-size: 1.35em; line-height: 1; }
-:dir(rtl) :is(.scan-result a, .company-report) span,
+:dir(rtl) .company-report span,
 :dir(rtl) .company-proof i { transform: scaleX(-1); }
 
 @media (hover: hover) {
@@ -358,46 +356,6 @@ form.company-scan[data-state="invalid"] {
 
 .company-stage :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .company-stage .company-scan button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
-.scan-result :is(button, a):focus-visible { outline-color: var(--cobalt); outline-offset: 2px; }
-
-html:has(.scan-result[open]) { overflow: hidden; }
-
-.scan-result {
-  margin: auto;
-  max-height: 90dvh;
-  width: min(92vw, 37rem);
-  background: var(--card);
-  border: 1.5px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-  color: var(--ink);
-  border-radius: 14px;
-  text-align: start;
-  overscroll-behavior: contain;
-  overflow-wrap: anywhere;
-}
-
-.scan-result::backdrop { background: #061645a8; }
-.scan-result__inner { padding: 1rem clamp(1.15rem, 4vw, 2rem) 1.6rem; }
-.scan-result__header, .scan-result dt, .scan-result__next { display: flex; align-items: center; gap: 0.55rem; }
-.scan-result__header { justify-content: space-between; margin-bottom: 1.25rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.65rem; }
-.scan-result__header p { font-size: 0.84rem; font-weight: 600; }
-.scan-result__header bdi { display: inline-block; color: var(--cobalt-deep); margin-inline: 0.45rem; }
-.scan-result button { min-height: 44px; min-width: 44px; cursor: pointer; }
-.scan-result__header button { font-size: 1.65rem; margin-inline-end: -0.65rem; }
-.scan-result h2 { font: 500 clamp(1.8rem, 5vw, 2.5rem)/1.12 var(--display); letter-spacing: -0.03em; }
-.scan-result h2 + p, .scan-result dd { color: var(--ink-2); font-size: 0.93rem; line-height: 1.5; margin-top: 0.35rem; }
-.scan-result progress { width: 100%; margin-top: 0.8rem; accent-color: var(--cobalt); }
-.scan-result dl { margin-block: 0.75rem 1.1rem; }
-.scan-result dl > div { border-bottom: 1px solid var(--rule); padding-block: 0.75rem; }
-.scan-result dt { font-weight: 650; font-size: 0.97rem; }
-.scan-result dt span, .scan-result small { color: var(--cobalt-deep); }
-.scan-result small { margin-inline-start: auto; font-size: 0.78rem; }
-.scan-result [data-found=false] :is(dt span, small) { color: #984417; }
-.scan-result__next { flex-wrap: wrap; gap: 0.75rem 1.1rem; margin-top: 1.05rem; font-size: 0.94rem; }
-.scan-result__next p { width: 100%; font-weight: 500; line-height: 1.5; }
-.scan-result__next a { min-height: 48px; background: var(--cobalt); padding-inline: 1.2rem; font-size: 0.94rem; }
-.scan-result__next a:hover { background: var(--cobalt-deep); }
-.scan-result__next button { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .company-copy > *, .company-scan, .scan-detail, .company-proof {
@@ -501,23 +459,6 @@ html:has(.scan-result[open]) { overflow: hidden; }
   .scan-clear { min-width: 44px; min-height: 44px; }
   .company-scan input { height: 44px; }
   .company-proof { min-height: 48px; }
-  .scan-result__inner { padding-block: 0 0.85rem; }
-  .scan-result__header {
-    position: sticky;
-    top: 0;
-    background: var(--card);
-    margin-bottom: 0.9rem;
-    padding-block: 0.4rem;
-  }
-  .scan-result__header bdi {
-    display: block;
-    margin: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .scan-result__header p { min-width: 0; }
-  .scan-result small { white-space: nowrap; }
 }
 
 @media (max-width: 590px) {
@@ -554,9 +495,6 @@ html:has(.scan-result[open]) { overflow: hidden; }
   .company-proof strong { font-size: 1.75rem; }
   .company-proof b { font-size: 0.84rem; }
   .company-proof span { padding-inline-start: 0.65rem; }
-  .scan-result dl > div { padding-block: 0.6rem; }
-  .scan-result__next { flex-direction: column; gap: 0.35rem; align-items: stretch; }
-  .scan-result__next p { margin-bottom: 0.5rem; }
 }
 @media (max-width: 389px) {
   .scan-submit svg { display: none; }

@@ -6,10 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { FloatingContactStack } from "@/components/ui/floating-contact-stack";
 import { DiagnosticScanProvider } from "@/components/diagnostics/diagnostic-scan-context";
 import { MotionProvider } from "@/components/ui/motion-primitives";
-import { GoogleTag } from "@/components/seo/google-tag";
-import { GoogleTagRouteViews } from "@/components/seo/google-tag-route-views";
-import { MetaPixel } from "@/components/seo/meta-pixel";
-import { MetaPixelRouteViews } from "@/components/seo/meta-pixel-route-views";
+import { Measurement } from "@/components/seo/measurement";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { ConversionEvents } from "@/components/seo/conversion-events";
 import { routing, type Locale } from "@/i18n/routing";
@@ -74,15 +71,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
 
   return (
     <>
-      <GoogleTag />
-      <MetaPixel />
       <OrganizationJsonLd />
       <NextIntlClientProvider locale={locale} messages={messages}>
         <MotionProvider>
           <DiagnosticScanProvider>{children}</DiagnosticScanProvider>
           <ConversionEvents />
-          <GoogleTagRouteViews />
-          <MetaPixelRouteViews />
+          <Measurement />
           <FloatingContactStack />
         </MotionProvider>
       </NextIntlClientProvider>

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { scanHostname } from "../src/lib/homepage-scan.ts";
-import { readHomepageSignals } from "../src/lib/homepage-html.ts";
+import { scanHostname, summarizeScan, homepageChecks } from "../src/lib/homepage-scan.ts";
+import { sealReport, openReport, REPORT_LIFETIME } from "../src/lib/scan-snapshot.ts";
+import { readHomepage, readHomepageSignals } from "../src/lib/homepage-html.ts";
 import { publicAddress } from "../src/lib/fetch-homepage.ts";
 
 test("the scan keeps the domain only", () => {
@@ -43,4 +44,48 @@ test("skips templates, script content, SVG titles, and empty tags", () => {
     <svg><title>Icon</title></svg><script>const x = "<h1>Decoy</h1>";</script>
     <h1>   </h1><meta name="description" content=""><script type="application/ld+json">{}</script>`;
   assert.deepEqual(readHomepageSignals(html), { title: "", description: "", heading: "", schema: "" });
+});
+
+test("the preview exposes only one prioritized issue, never the rest of the evidence", () => {
+  const scan = readHomepage(`<html lang="en"><title>Example</title>
+    <meta name="robots" content="follow, NOINDEX"><link rel="canonical" href="https://example.com/?a=1">
+    <img src="a"><img src="b" alt=""><img alt="text"><template><img></template></html>`);
+  const page = { ...scan, host: "example.com" };
+  assert.equal(page.canonical, "https://example.com/");
+  assert.equal(page.images, 3);
+  assert.equal(page.missingAlt, 1);
+  assert.deepEqual(summarizeScan(page), {
+    host: page.host, total: 8, issues: 5, first: { key: "index", issue: true, evidence: "noindex" }
+  });
+  assert.equal(homepageChecks(page).length, 8);
+  assert.equal(readHomepage("<html></html>", true).noindex, true);
+});
+
+test("an intact homepage has a useful preview and no fabricated fixes", () => {
+  const page = { host: "example.com", ...readHomepage(`<html lang="he">
+    <title>Example</title><meta name="description" content="Example description"><h1>Welcome</h1>
+    <link rel="canonical" href="/"><script type="application/ld+json">{"@type":"WebSite"}</script></html>`) };
+  assert.equal(summarizeScan(page).issues, 0);
+  assert.equal(summarizeScan(page).first.evidence, "Example");
+});
+
+test("the encrypted snapshot restores this scan only and rejects invalid or unrelated tokens", async () => {
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const scan = { ...readHomepage("<title>Report test</title>"), host: "example.com", id: crypto.randomUUID() };
+  const token = await sealReport(scan, key);
+  assert.deepEqual(await openReport(token, key), scan);
+  assert.equal(await openReport(token, new Uint8Array(32)), null);
+  assert.equal(await openReport("not-a-report", key), null);
+  const long = "\u0001".repeat(120);
+  const large = await sealReport({ ...scan, signals: { title: long, description: long, schema: long, heading: long }, canonical: long }, key);
+  assert.ok(large.length <= 3800);
+});
+
+test("a report expires one hour after the scan", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  const key = crypto.getRandomValues(new Uint8Array(32));
+  const scan = { ...readHomepage("<title>Example</title>"), host: "example.com", id: crypto.randomUUID() };
+  const token = await sealReport(scan, key);
+  t.mock.timers.tick(REPORT_LIFETIME * 1000);
+  assert.equal(await openReport(token, key), null);
 });

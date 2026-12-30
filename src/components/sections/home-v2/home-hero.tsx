@@ -155,6 +155,7 @@ export function HomeHero() {
                 )}
                 <a
                   href={CALENDLY_URL}
+                  data-conversion="calendly"
                   className="field-hero-mobile__build"
                   target="_blank"
                   rel="noopener noreferrer"

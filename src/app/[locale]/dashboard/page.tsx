@@ -1,9 +1,11 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
-import { redirect } from "@/i18n/navigation";
-import { Link } from "@/i18n/navigation";
-import { PageHero } from "@/components/sections/site-page/page-hero";
-import { FREEMIUM_COOKIE, readFreemiumSession } from "@/lib/freemium-session";
+import { redirect, Link } from "@/i18n/navigation";
+import { SiteHeader } from "@/components/layout/site-header";
+import { ScanSummary } from "@/components/sections/home-v2/scan-login-gate";
+import { ReportActions } from "@/components/sections/home-v2/report-actions";
+import { ACCESS_COOKIE, REPORT_COOKIE, readReport, verifiedEmail } from "@/lib/freemium-session";
+import { homepageChecks, summarizeScan } from "@/lib/homepage-scan";
 import { routing, type Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
@@ -11,13 +13,6 @@ import "@/components/sections/home-v2/dashboard.css";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-};
-
-type DiagnosticCard = {
-  id: string;
-  eyebrow: string;
-  title: string;
-  body: string;
 };
 
 export function generateStaticParams() {
@@ -40,83 +35,66 @@ export default async function DashboardPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const session = await readFreemiumSession();
+  const report = await readReport();
+  const email = report && await verifiedEmail();
+  if (!report || !email) return redirect({ href: "/login", locale: locale as Locale });
+
   const t = await getTranslations("freemium.dashboard");
+  const scan = await getTranslations("companyHero.scan");
+  const preview = { ...summarizeScan(report), id: report.id, access: "session" as const };
+  const checks = homepageChecks(report);
 
   async function signOut() {
     "use server";
     const jar = await cookies();
-    jar.delete(FREEMIUM_COOKIE);
+    jar.delete(ACCESS_COOKIE);
+    jar.delete(REPORT_COOKIE);
     redirect({ href: "/", locale: locale as Locale });
   }
 
-  if (!session) {
-    return (
-      <main id="main-content" className="site-page relative z-10 w-full min-w-0">
-        <PageHero kicker={t("kicker")} title={t("emptyTitle")} body={t("emptyBody")} />
-        <div className="sp-below">
-          <section className="sp-section">
-            <div className="sp-shell sp-shell--narrow">
-              <Link href="/#hero" className="sp-btn">
-                {t("emptyCta")}
-              </Link>
-            </div>
-          </section>
-        </div>
-      </main>
-    );
-  }
-
-  const diagnostics = await getTranslations("diagnostics");
-  const cards = diagnostics.raw("cards") as DiagnosticCard[];
-  const [open, ...locked] = cards;
-
   return (
-    <main id="main-content" className="site-page relative z-10 w-full min-w-0 pb-14">
-      <PageHero kicker={t("kicker")} title={t("title")} body={t("lede", { host: session.host })} />
-      <div className="sp-below">
-        <section className="sp-section">
-          <div className="sp-shell sp-shell--narrow">
-            <p className="dash-host">{session.host}</p>
-            <p className="dash-mail">{session.email}</p>
-
-            {open ? (
-              <article className="dash-card dash-card--open">
-                <div className="dash-card__row">
-                  <p className="dash-card__eyebrow">{open.eyebrow}</p>
-                  <span className="dash-pill">{t("sample")}</span>
-                </div>
-                <h2 className="dash-card__title">{open.title}</h2>
-                <p className="dash-card__body">{open.body}</p>
-                <p className="dash-card__state">{t("openLabel")}</p>
-              </article>
-            ) : null}
-
-            <ul className="dash-locked">
-              {locked.map((card) => (
-                <li key={card.id} className="dash-card dash-card--locked">
+    <main id="main-content" className="site-page report-page">
+      <div className="sp-hero scan-auth-page">
+        <div className="sp-hero__inner"><SiteHeader /></div>
+      </div>
+      <div className="report-shell">
+        <div className="report-account">
+          <bdi>{email}</bdi>
+          <form action={signOut}><button type="submit">{t("signOut")}</button></form>
+        </div>
+        <p className="report-kicker">{t("title")}</p>
+        <h1><bdi dir="ltr">{report.host}</bdi></h1>
+        <ScanSummary preview={preview} />
+        <p className="report-scope">{scan("scope")}</p>
+        {([true, false] as const).map(issue => {
+          const group = checks.filter(check => check.issue === issue);
+          if (!group.length) return null;
+          return (
+            <section className="report-group" key={String(issue)}>
+              <h2>{t(issue ? "priorities" : "found")}</h2>
+              {group.map(({ key, evidence }, index) => (
+                <article key={key} data-issue={issue}>
+                  <span aria-hidden>{issue ? String(index + 1).padStart(2, "0") : "✓"}</span>
                   <div>
-                    <p className="dash-card__eyebrow">{card.eyebrow}</p>
-                    <h3 className="dash-card__title">{card.title}</h3>
-                    <p className="dash-card__note">{t("lockedNote")}</p>
+                    <h3>{scan(`fields.${key}`)}</h3>
+                    <p className="report-evidence">
+                      {issue && <span>{scan(`problems.${key}`)} </span>}
+                      {key === "images" ? (report.images ? scan("imageCount", { count: report.images - report.missingAlt, total: report.images }) : scan("noImages"))
+                        : evidence ? <bdi>{evidence}</bdi> : !issue && scan("indexClear")}
+                    </p>
+                    {(key !== "images" || report.images > 0) && <p>{scan(`${issue ? "tips" : "review"}.${key}`)}</p>}
                   </div>
-                  <span className="dash-pill dash-pill--locked">{t("lockedLabel")}</span>
-                </li>
+                </article>
               ))}
-            </ul>
-
-            <div className="sp-close__actions sp-close__actions--after">
-              <Link href="/contact" className="sp-btn">
-                {t("upgrade")}
-              </Link>
-              <form action={signOut}>
-                <button className="sp-link dash-signout" type="submit">
-                  {t("signOut")}
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
+            </section>
+          );
+        })}
+        <div className="report-end">
+          <h2>{scan("next")}</h2>
+          <ReportActions host={report.host} />
+          <p className="report-scope">{t("retention")}</p>
+          <Link href="/#hero">{scan("again")}</Link>
+        </div>
       </div>
     </main>
   );

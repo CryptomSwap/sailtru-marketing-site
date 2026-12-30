@@ -79,6 +79,7 @@ export function FloatingContactStack() {
         >
           <a
             href={item.href}
+            data-conversion={item.id === "whatsapp" ? "whatsapp" : undefined}
             target="_blank"
             rel="noopener noreferrer"
             className={`floating-contact__btn ${item.className}`}

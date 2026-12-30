@@ -12,13 +12,11 @@ declare global {
 /** Extra PageViews for App Router client navigations. First view is sent from the head snippet. */
 export function MetaPixelRouteViews() {
   const pathname = usePathname();
-  const skipInitial = useRef(true);
+  const previous = useRef(pathname);
 
   useEffect(() => {
-    if (skipInitial.current) {
-      skipInitial.current = false;
-      return;
-    }
+    if (previous.current === pathname) return;
+    previous.current = pathname;
     window.fbq?.("track", "PageView");
   }, [pathname]);
 

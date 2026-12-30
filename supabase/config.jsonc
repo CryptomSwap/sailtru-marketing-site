@@ -1,0 +1,35 @@
+{
+  "project_id": "sailtru",
+  "auth": {
+    "site_url": "https://sailtru.com",
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "rate_limit": { "email_sent": 10 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "max_frequency": "60s",
+      "otp_length": 6,
+      "otp_expiry": 600,
+      "smtp": {
+        "enabled": true,
+        "host": "smtp.resend.com",
+        "port": 465,
+        "user": "resend",
+        "pass": "env(RESEND_SMTP_KEY)",
+        "admin_email": "signin@auth.sailtru.com",
+        "sender_name": "Sailtru"
+      },
+      "template": {
+        "confirmation": {
+          "subject": "Your Sailtru sign-in code",
+          "content_path": "./supabase/templates/sign-in.html"
+        },
+        "magic_link": {
+          "subject": "Your Sailtru sign-in code",
+          "content_path": "./supabase/templates/sign-in.html"
+        }
+      }
+    }
+  }
+}

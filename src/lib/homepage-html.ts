@@ -1,5 +1,5 @@
 import { Parser } from "htmlparser2";
-import type { HomepageSignals } from "./homepage-scan";
+import type { HomepageSignals, HomepageResult } from "./homepage-scan";
 
 /** Report a declared type, never infer a business category or validate the whole schema. */
 function declaredType(text: string): string {
@@ -19,7 +19,8 @@ function declaredType(text: string): string {
 }
 
 /** Inspect only the HTML sent by the site. Do not execute scripts or render markup. */
-export function readHomepageSignals(html: string): HomepageSignals {
+export function readHomepage(html: string, noindex = false): Omit<HomepageResult, "host"> {
+  let canonical = "", language = "", images = 0, missingAlt = 0;
   const signals: HomepageSignals = { title: "", description: "", heading: "", schema: "" };
   let inTitle = false, inHeading = false, inSchema = false;
   let hidden = 0;
@@ -36,6 +37,17 @@ export function readHomepageSignals(html: string): HomepageSignals {
         return;
       }
       if (hidden) return;
+      if (name === "html") language = clean(attributes.lang || "").slice(0, 30);
+      if (name === "link" && attributes.rel?.toLowerCase().split(/\s+/).includes("canonical") && !canonical) {
+        canonical = clean(attributes.href || "").split(/[?#]/)[0].slice(0, 120);
+      }
+      if (name === "meta" && attributes.name?.toLowerCase() === "robots") {
+        noindex ||= /(?:^|[\s,])(noindex|none)(?:$|[\s,])/i.test(attributes.content || "");
+      }
+      if (name === "img") {
+        images++;
+        if (attributes.alt === undefined) missingAlt++;
+      }
       if (inHeading && name === "br") signals.heading += " ";
       if (name === "title") inTitle = !signals.title;
       if (name === "h1") inHeading = !signals.heading;
@@ -71,5 +83,9 @@ export function readHomepageSignals(html: string): HomepageSignals {
   for (const key of Object.keys(signals) as (keyof HomepageSignals)[]) {
     if (signals[key].length > 120) signals[key] = signals[key].slice(0, 117) + "…";
   }
-  return signals;
+  return { signals, canonical, language, noindex, images, missingAlt };
+}
+
+export function readHomepageSignals(html: string): HomepageSignals {
+  return readHomepage(html).signals;
 }

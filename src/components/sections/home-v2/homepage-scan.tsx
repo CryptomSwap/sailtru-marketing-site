@@ -5,16 +5,17 @@ import { useTranslations } from "next-intl";
 import { RotatingBrandSlot } from "@/components/ui/rotating-brand-slot";
 import "@/components/ui/rotating-brand-slot.css";
 import { Link } from "@/i18n/navigation";
-import { homepageFields, scanHostname, type HomepageResult } from "@/lib/homepage-scan";
+import { ScanLoginGate } from "./scan-login-gate";
+import { measure } from "@/lib/measurement";
+import { scanHostname, type ScanPreview } from "@/lib/homepage-scan";
 import { useDiagnosticScanContext } from "@/components/diagnostics/diagnostic-scan-context";
 
 type ScanState =
   | { phase: "loading" | "unavailable" | "limited" }
-  | { phase: "ready"; result: HomepageResult };
+  | { phase: "ready"; result: ScanPreview };
 
 function trackScan(step: "start" | "complete" | "unavailable" | "limited") {
-  window.dataLayer ??= [];
-  window.dataLayer.push({ event: "homepage_scan_" + step });
+  measure("homepage_scan_" + step);
 }
 
 /** Move only the reflected light. Pointer updates never re-render the form. */
@@ -110,30 +111,6 @@ function ScanMark() {
   );
 }
 
-function Findings({ result }: { result: HomepageResult }) {
-  const t = useTranslations("companyHero.scan");
-  const { signals } = result;
-  const count = homepageFields.filter((key) => signals[key]).length;
-  return (
-    <>
-      <h2>{t("summary", { count, total: homepageFields.length })}</h2>
-      <p className="scan-result__scope">{t("scope")}</p>
-      <dl>
-        {homepageFields.map((key) => (
-          <div key={key} data-found={Boolean(signals[key])}>
-            <dt>
-              <span aria-hidden>{signals[key] ? "✓" : "–"}</span>
-              {t(`fields.${key}`)}
-              <small>{t(signals[key] ? "found" : "missing")}</small>
-            </dt>
-            <dd dir={signals[key] ? "auto" : undefined}>{signals[key] || t(`tips.${key}`)}</dd>
-          </div>
-        ))}
-      </dl>
-    </>
-  );
-}
-
 export function HomepageScan({ closing = false }: { closing?: boolean } = {}) {
   const field = closing ? "harbor-url-input" : "hero-url-input";
   const prefix = closing ? "harbor-scan" : "scan";
@@ -175,6 +152,7 @@ export function HomepageScan({ closing = false }: { closing?: boolean } = {}) {
     setStatus("ready");
     setState({ phase: "loading" });
     dialog.current?.showModal();
+    dialog.current?.scrollTo(0, 0);
     trackScan("start");
     try {
       const response = await fetch("/api/homepage-scan", {
@@ -183,13 +161,14 @@ export function HomepageScan({ closing = false }: { closing?: boolean } = {}) {
         body: JSON.stringify({ host: domain }),
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)])
       });
+      if (controller.signal.aborted) return;
       if (response.status === 429) {
         setState({ phase: "limited" });
         trackScan("limited");
         return;
       }
       if (!response.ok) throw new Error("Unavailable");
-      const result: HomepageResult = await response.json();
+      const result: ScanPreview = await response.json();
       if (controller.signal.aborted) return;
       setState({ phase: "ready", result });
       trackScan("complete");
@@ -267,7 +246,7 @@ export function HomepageScan({ closing = false }: { closing?: boolean } = {}) {
         className="scan-result"
         aria-labelledby={`${prefix}-heading`}
         data-lenis-prevent=""
-        onClose={() => request.current?.abort()}
+        onClose={() => { request.current?.abort(); setState({ phase: "loading" }); }}
         onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}
       >
         <div className="scan-result__inner">
@@ -275,28 +254,26 @@ export function HomepageScan({ closing = false }: { closing?: boolean } = {}) {
             <p id={`${prefix}-heading`}>{t("report")} <bdi dir="ltr">{state.phase === "ready" ? state.result.host : host}</bdi></p>
             <button type="button" aria-label={t("close")} onClick={() => dialog.current?.close()}>×</button>
           </div>
-          <div aria-live="polite" aria-atomic="true">
-            {state.phase === "ready" ? <Findings result={state.result} /> : (
-              <>
-                <h2>{t(state.phase)}</h2>
-                {state.phase === "loading" ? <progress aria-label={t("loading")} /> : <p>{t("retry")}</p>}
-              </>
-            )}
-          </div>
+          {state.phase === "ready" ? (
+            <>
+              <span role="status" className="sr-only">{t("issues", { count: state.result.issues })}</span>
+              <ScanLoginGate key={state.result.id} preview={state.result} />
+            </>
+          ) : (
+            <div className="scan-feedback" data-loading={state.phase === "loading"} role="status">
+              <ScanMark />
+              <h2>{t(state.phase)}</h2>
+              {state.phase === "unavailable" && <p>{t("retry")}</p>}
+            </div>
+          )}
           {state.phase !== "loading" && (
-            <div className="scan-result__next">
-              {state.phase === "ready" && <p>{t("next")}</p>}
-              <Link
-                href="/contact"
-                data-conversion="review"
-                data-detail="scan"
-                onClick={() => scan?.runScan(host)}
-              >
-                {copy("cta")} <span aria-hidden>→</span>
-              </Link>
+            <div className="scan-gate__links">
               <button type="button" onClick={() => { dialog.current?.close(); input.current?.select(); }}>
                 {t("again")}
               </button>
+              <Link href="/contact" data-conversion="review" data-detail="scan" onClick={() => scan?.runScan(host)}>
+                {copy("cta")} <span aria-hidden>→</span>
+              </Link>
             </div>
           )}
         </div>
