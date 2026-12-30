@@ -74,9 +74,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <OrganizationJsonLd />
       <NextIntlClientProvider locale={locale} messages={messages}>
         <MotionProvider>
-          <DiagnosticScanProvider>{children}</DiagnosticScanProvider>
-          <ConversionEvents />
-          <Measurement />
+          <Measurement>
+            <DiagnosticScanProvider>{children}</DiagnosticScanProvider>
+            <ConversionEvents />
+          </Measurement>
           <FloatingContactStack />
         </MotionProvider>
       </NextIntlClientProvider>

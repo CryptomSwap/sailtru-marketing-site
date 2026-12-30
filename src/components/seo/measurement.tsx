@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 import { attribute, ATTRIBUTION, CONSENT, readAttribution, WINDOW_DAYS } from "@/lib/campaign";
@@ -63,18 +63,34 @@ function CookieIcon() {
   );
 }
 
-export function Measurement() {
+const CookieSettingsContext = createContext<((trigger: HTMLButtonElement) => void) | null>(null);
+
+export function CookieSettings() {
+  const open = useContext(CookieSettingsContext);
+  const he = useLocale() === "he";
+  if (!open) return null;
+  return (
+    <button type="button" className="st-cookie-link" onClick={event => open(event.currentTarget)}>
+      {he ? "הגדרות עוגיות" : "Cookie settings"}
+    </button>
+  );
+}
+
+export function Measurement({ children }: { children: ReactNode }) {
   const he = useLocale() === "he";
   const path = usePathname();
   const consent = useSyncExternalStore(subscribe, choice, () => "loading");
   const [panel, setPanel] = useState<"auto" | "open" | "closed">("auto");
-  const toggle = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
   const notice = useRef<HTMLElement>(null);
   const expanded = panel === "open" || (panel === "auto" && consent === "ask");
   useEffect(() => {
     // Don't steal focus on arrival. Keep it on the controls after an explicit action.
     if (panel === "open") notice.current?.focus({ preventScroll: true });
-    if (panel === "closed") toggle.current?.focus({ preventScroll: true });
+    if (panel === "closed") {
+      trigger.current?.focus({ preventScroll: true });
+      trigger.current = null;
+    }
   }, [panel]);
   const enabled = consent === "yes";
   useEffect(() => {
@@ -105,11 +121,17 @@ export function Measurement() {
     window.dispatchEvent(new Event("st-consent"));
   }
 
-  if (consent === "loading") return null;
+  function openSettings(button: HTMLButtonElement) {
+    trigger.current = button;
+    if (expanded) notice.current?.focus({ preventScroll: true });
+    else setPanel("open");
+  }
+
   const settings = he ? "הגדרות עוגיות" : "Cookie settings";
   return <>
+    <CookieSettingsContext.Provider value={openSettings}>{children}</CookieSettingsContext.Provider>
     {enabled && <><GoogleTag /><MetaPixel /><MetaPixelRouteViews /></>}
-    {expanded ? (
+    {expanded && (
       <aside className="st-consent" ref={notice} tabIndex={-1} aria-label={settings}
         aria-describedby="st-consent-description" data-lenis-prevent
         onKeyDown={event => { if (event.key === "Escape") setPanel("closed"); }}>
@@ -141,12 +163,6 @@ export function Measurement() {
           <button type="button" className="st-consent__accept" onClick={() => decide(true)}>{he ? "אישור" : "Accept"}</button>
         </div>
       </aside>
-    ) : (
-      <button type="button" className="st-cookie-settings" ref={toggle}
-        aria-label={settings} onClick={() => setPanel("open")}>
-        <CookieIcon />
-        <span>{settings}</span>
-      </button>
     )}
   </>;
 }
