@@ -1,16 +1,15 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ScanLoginGate } from "@/components/sections/home-v2/scan-login-gate";
-import { parseScanHost } from "@/lib/freemium-session";
-import { routing } from "@/i18n/routing";
+import { Link, redirect } from "@/i18n/navigation";
+import { summarizeScan } from "@/lib/homepage-scan";
+import { readReport, verifiedEmail } from "@/lib/freemium-session";
+import { routing, type Locale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import "@/components/sections/site-page/site-page.css";
-import "@/components/sections/home-v2/scan-login-gate.css";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ host?: string }>;
 };
 
 export function generateStaticParams() {
@@ -29,12 +28,13 @@ export async function generateMetadata({ params }: PageProps) {
   });
 }
 
-export default async function LoginPage({ params, searchParams }: PageProps) {
+export default async function LoginPage({ params }: PageProps) {
   const { locale } = await params;
-  const { host } = await searchParams;
   setRequestLocale(locale);
 
-  const cleanHost = parseScanHost(host ?? "");
+  const report = await readReport();
+  if (report && await verifiedEmail()) return redirect({ href: "/dashboard", locale: locale as Locale });
+  const t = await getTranslations("freemium.dashboard");
 
   return (
     <main id="main-content" className="site-page relative z-10 w-full min-w-0">
@@ -43,7 +43,20 @@ export default async function LoginPage({ params, searchParams }: PageProps) {
         <div className="sp-hero__grain" aria-hidden />
         <div className="sp-hero__inner">
           <SiteHeader />
-          <ScanLoginGate host={cleanHost} />
+          <section className="scan-panel">
+            {report ? (
+              <>
+                <h1 dir="ltr">{report.host}</h1>
+                <ScanLoginGate preview={{ ...summarizeScan(report), access: "email", id: report.id }} />
+              </>
+            ) : (
+              <>
+                <h1>{t("emptyTitle")}</h1>
+                <p>{t("emptyBody")}</p>
+              </>
+            )}
+            <Link href="/#hero">{t("emptyCta")} →</Link>
+          </section>
         </div>
       </section>
     </main>

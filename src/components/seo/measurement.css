@@ -1,0 +1,27 @@
+.st-consent, .st-cookie-settings {
+  position: fixed;
+  z-index: 500;
+  inset-inline-start: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  background: #fffaf0;
+  color: #17202f;
+  border: 1.5px solid currentColor;
+  font: 500 13px/1.55 var(--font-sans);
+}
+.st-consent {
+  width: min(405px, calc(100vw - 32px));
+  padding: 16px;
+  box-shadow: 6px 4px 0 #17202f;
+}
+.st-consent p { margin: 0 0 12px; }
+.st-consent button, .st-cookie-settings { cursor: pointer; }
+.st-consent button {
+  width: calc(50% - 4px);
+  min-height: 40px;
+  font-weight: 700;
+  border: 1.5px solid #17202f;
+}
+.st-consent button + button { margin-inline-start: 8px; }
+.st-consent button:hover, .st-cookie-settings:hover { background: #2049de; color: white; }
+.st-cookie-settings { padding: 5px 9px; font-size: 11px; }
+@media print { .st-consent, .st-cookie-settings { display: none; } }

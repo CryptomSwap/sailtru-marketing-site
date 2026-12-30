@@ -3,7 +3,7 @@ import { get } from "node:https";
 import type { IncomingMessage } from "node:http";
 import ipaddr from "ipaddr.js";
 import { scanHostname } from "./homepage-scan.ts";
-import { readHomepageSignals } from "./homepage-html.ts";
+import { readHomepage } from "./homepage-html.ts";
 
 export function publicAddress(address: string) {
   const ip = ipaddr.parse(address);
@@ -59,7 +59,8 @@ export async function fetchHomepage(host: string, signal: AbortSignal) {
         chunks.push(chunk);
       }
       if (!bytes || !response.complete) throw new Error("Incomplete page");
-      return { host: url.hostname, signals: readHomepageSignals(Buffer.concat(chunks).toString("utf8")) };
+      const noindex = /(?:^|,\s*)(noindex|none)(?:$|\s*,)/i.test(String(response.headers["x-robots-tag"] || ""));
+      return { host: url.hostname, ...readHomepage(Buffer.concat(chunks).toString("utf8"), noindex) };
     } finally {
       response.destroy();
     }

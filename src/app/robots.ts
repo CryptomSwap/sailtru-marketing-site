@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/login", "/dashboard", "/preview"]
+        disallow: ["/login", "/dashboard", "/preview", "/campaigns"]
       },
       ...AI_AGENTS.map((userAgent) => ({
         userAgent,

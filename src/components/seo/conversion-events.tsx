@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { measure } from "@/lib/measurement";
 
 const EVENT_MAP: Record<string, string> = {
   email: "email_click",
@@ -26,10 +27,7 @@ export function ConversionEvents() {
       const kind = el.dataset.conversion ?? "";
       const eventName = EVENT_MAP[kind];
       if (!eventName) return;
-      // GTM consumes one event per action. Never include form contents or outbound URLs.
-      window.dataLayer = window.dataLayer ?? [];
-      window.dataLayer.push({
-        event: eventName,
+      measure(eventName, {
         conversion_kind: kind,
         ...(el.dataset.detail ? { selection: el.dataset.detail } : {})
       });

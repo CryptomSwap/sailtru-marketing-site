@@ -1,5 +1,9 @@
 import { fetchHomepage } from "@/lib/fetch-homepage";
-import { scanHostname } from "@/lib/homepage-scan";
+import { recordCampaign } from "@/lib/campaign-server";
+import { cookies } from "next/headers";
+import { REPORT_COOKIE, cookieOptions, reportConfig, verifiedEmail } from "@/lib/freemium-session";
+import { REPORT_LIFETIME, sealReport } from "@/lib/scan-snapshot";
+import { scanHostname, summarizeScan, type ScanPreview } from "@/lib/homepage-scan";
 
 export const runtime = "nodejs";
 
@@ -36,7 +40,16 @@ export async function POST(request: Request) {
   try {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(10_000)]);
     const result = await fetchHomepage(host, signal);
-    return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+    const config = reportConfig();
+    const id = crypto.randomUUID();
+    let access: ScanPreview["access"] = "unavailable";
+    if (config && request.headers.get("origin") === config.origin) {
+      const token = await sealReport({ ...result, id }, config.key);
+      (await cookies()).set(REPORT_COOKIE, token, { ...cookieOptions, maxAge: REPORT_LIFETIME });
+      access = (await verifiedEmail()) ? "session" : "email";
+    }
+    if (request.headers.get("origin") === process.env.SITE_URL) await recordCampaign("scan", id);
+    return Response.json({ ...summarizeScan(result), id, access }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     return new Response(null, { status: 502 });
   } finally {

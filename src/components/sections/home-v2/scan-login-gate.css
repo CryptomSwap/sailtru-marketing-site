@@ -1,156 +1,145 @@
-.scan-auth-page .sp-hero__inner {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-}
-
-.scan-gate {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: clamp(1.5rem, 5vh, 3.5rem) 0 clamp(3rem, 8vh, 5rem);
-}
-
-.scan-gate__panel {
-  width: min(68rem, 100%);
-  padding: clamp(3rem, 6vw, 4.5rem);
+html:has(.scan-result[open]) { overflow: hidden; }
+.scan-result, .scan-panel {
+  --pad: clamp(1.15rem, 4vw, 2rem);
+  margin: auto;
+  width: min(94vw, 35rem);
+  padding: 0;
+  background: #fff;
+  color: #101e40;
   border-radius: 1.35rem;
-  border: 1px solid rgba(190, 230, 255, 0.38);
-  background:
-    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(126, 231, 255, 0.12), transparent 55%),
-    #0b1738;
-  color: #f4f8ff;
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.18) inset,
-    0 32px 80px rgba(4, 10, 30, 0.5);
+  text-align: start;
+  overflow-wrap: anywhere;
+  font: 500 1rem/1.5 var(--font-sans);
+  letter-spacing: normal;
+  color-scheme: light;
 }
-
-.scan-gate__kicker {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(186, 230, 255, 0.9);
+.scan-result {
+  max-height: 93dvh;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
-
-.scan-gate__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 6.2vw, 4.75rem);
-  font-weight: 400;
-  letter-spacing: -0.038em;
-  line-height: 1.04;
-}
-
-.scan-gate__body {
-  margin: 1rem 0 0;
-  max-width: 46rem;
-  font-size: 1.4rem;
-  line-height: 1.5;
-  color: rgba(220, 236, 255, 0.82);
-}
-
-.scan-gate__form {
-  margin-top: 1.65rem;
-}
-
-.scan-gate__label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.scan-gate__input {
-  width: 100%;
-  min-height: 3.75rem;
-  font-size: 1.12rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.7rem;
-  border: 1px solid rgba(190, 230, 255, 0.28);
-  background: rgba(4, 12, 36, 0.45);
-  color: #fff;
-  font: inherit;
-  font-size: 0.95rem;
-}
-
-.scan-gate__input:focus {
-  outline: 2px solid rgba(126, 231, 255, 0.7);
-  outline-offset: 2px;
-}
-
-.scan-gate__error {
-  margin: 0.55rem 0 0;
-  font-size: 0.85rem;
-  color: #ffd0d0;
-}
-
-.scan-gate__actions {
+.scan-result::backdrop { background: #041139b5; backdrop-filter: blur(7px); }
+.scan-result__inner, .scan-panel { padding: 0 var(--pad) .55rem; }
+.scan-panel { margin: 8vh auto; width: min(100%,35rem); padding-block: 1.5rem; }
+.scan-panel h1 { font-weight: 700; font-size: 1.4rem; margin-bottom: 1rem; }
+.scan-panel > a { display: inline-block; margin-top: 1rem; color: #2544bf; }
+.scan-result__header, .scan-gate__links {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 0.95rem;
+  justify-content: space-between;
+  gap: .7rem;
+  font-size: .83rem;
+  font-weight: 600;
 }
-
-.scan-gate__submit {
+.scan-result__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  min-height: 4rem;
+}
+.scan-result__header p { min-width: 0; }
+.scan-result__header bdi { margin-inline-start: .5rem; color: #3850b7; }
+.scan-result__header button {
+  flex: none;
+  margin-inline-end: -.65rem;
+  width: 44px;
+  height: 44px;
+  font: 400 1.55rem/1 var(--font-sans);
+  color: #425074;
+  border-radius: 50%;
+}
+.scan-result .scan-result__header button:focus-visible { outline-offset: -5px; border-radius: 50%; }
+.scan-result__header button:hover { background: #f2f5ff; }
+.scan-summary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: .95rem;
+  background: linear-gradient(118deg,#11287c,#2b4bdb 65%,#4573ff);
+  color: white;
+  padding: 1.25rem 1.4rem;
+}
+.scan-summary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse 50% 112% at 104% 135%,transparent 0 10px,#a8ecff50 10.5px 11px,transparent 11.5px 13px);
+  mask-image: linear-gradient(100deg, transparent 45%, black);
+}
+.scan-summary:dir(rtl)::before, .scan-primary:dir(rtl) span, .scan-gate__links:dir(rtl) span { transform: scaleX(-1); }
+.scan-summary p { font-size: .78rem; font-weight: 600; color: #dbe6ff; }
+.scan-summary h2 {
+  font: 600 clamp(1.55rem,5.8vw,2.1rem)/1.2 var(--font-sans);
+  letter-spacing: -.035em;
+  margin-top: .25rem;
+}
+.scan-summary__bar { display: flex; gap: 5px; margin-top: 1.1rem; }
+.scan-summary__bar i { height: 5px; flex: 1; border-radius: 2px; background: #9af8da; }
+.scan-summary__bar [data-issue=true] { background: #ffcd88; }
+.scan-insight { padding-block: 1.25rem; border-bottom: 1px solid #dbe2ef; }
+.scan-insight h3, .scan-gate h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.022em; }
+.scan-insight blockquote { margin-block: .4rem; color: #2340b7; font-weight: 600; }
+.scan-insight p, .scan-gate p, .scan-feedback p, .scan-panel > p {
+  font-size: .9rem;
+  line-height: 1.55;
+  color: #485676;
+  margin-top: .3rem;
+}
+.scan-gate { padding-block: 1.15rem .75rem; }
+.scan-gate__row { display: flex; gap: .5rem; margin-top: .9rem; }
+.scan-gate input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding-inline: .85rem;
+  min-height: 48px;
+  border: 1px solid #acb8d2;
+  border-radius: .7rem;
+  font-size: 1rem;
+}
+.scan-gate input::placeholder { color: #626f89; }
+.scan-gate input[inputmode=numeric] { font: 500 1.2rem var(--font-mono); letter-spacing: .25em; text-align: center; }
+.scan-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.6rem;
-  padding: 1rem 1.75rem;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
-  color: #07122f;
-  font: inherit;
-  font-size: 1.08rem;
+  gap: .7rem;
+  min-height: 48px;
+  background: #2546d0;
+  color: white;
+  font-size: .91rem;
   font-weight: 600;
-  cursor: pointer;
+  border-radius: .7rem;
+  padding-inline: 1rem;
 }
-
-.scan-gate__submit:disabled {
-  opacity: 0.7;
-  cursor: progress;
+.scan-primary:hover { background: #1433b4; }
+.scan-primary span { font-size: 1.2rem; }
+.scan-gate small { display: block; color: #576586; font-size: .75rem; margin-top: .7rem; }
+.scan-gate p[role=alert] { color: #a43622; }
+.scan-gate__links { color: #435474; flex-wrap: wrap; }
+.scan-gate__links :is(a,button) { display: inline-flex; min-height: 44px; align-items: center; gap: .35rem; }
+.scan-gate__links a { color: #2442bd; }
+.scan-gate__links :is(button:enabled,a):hover { text-decoration: underline; }
+.scan-gate button:disabled { cursor: default; opacity: .65; }
+:is(.scan-panel, .scan-result) button:enabled { cursor: pointer; }
+:is(.scan-panel, .scan-result) :is(button, input, a):focus-visible { outline: 2px solid #3154de; outline-offset: 2px; }
+.scan-feedback { text-align: center; padding-block: 2rem 3rem; }
+.scan-feedback .scan-mark { display: block; margin: 0 auto 1rem; color: #2a49cb; width: 46px; height: 46px; }
+.scan-feedback h2 { font-size: 1.3rem; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .scan-feedback[data-loading=true] .scan-mark__beam { animation: scan-pass 1.25s ease-in-out infinite; }
+  .scan-summary__bar { animation: scan-reveal .45s ease-out; }
+  @keyframes scan-reveal { from { opacity: 0; transform: translateY(5px); } }
 }
-
-.scan-gate__note {
-  margin: 0.85rem 0 0;
-  font-size: 0.95rem;
-  color: rgba(220, 236, 255, 0.72);
-}
-
-[dir="rtl"] .scan-gate__title {
-  font-family: var(--font-sans), "Heebo", system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.028em;
-}
-
-@media (max-width: 719px) {
-  .scan-gate {
-    padding: 1.25rem 0 2.5rem;
-    align-items: start;
-  }
-
-  .scan-gate__panel {
-    padding: 1.35rem 1.1rem 1.6rem;
-    border-radius: 1rem;
-  }
-
-  .scan-gate__title {
-    font-size: clamp(1.85rem, 9vw, 2.6rem);
-  }
-
-  .scan-gate__body {
-    font-size: 1.02rem;
-  }
-
-  .scan-gate__input,
-  .scan-gate__submit {
-    width: 100%;
-    font-size: 16px;
-  }
+@media (max-width: 520px) {
+  .scan-gate__row { flex-direction: column; }
+  .scan-result__header { min-height: 3.35rem; }
+  .scan-insight { padding-block: .9rem; }
+  .scan-summary { padding: 1rem; }
+  .scan-gate { padding-block: .9rem .55rem; }
+  .scan-gate__links { font-size: .78rem; gap: .25rem; }
+  .scan-gate input { flex: auto; }
 }

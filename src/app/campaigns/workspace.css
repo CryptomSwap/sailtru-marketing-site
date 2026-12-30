@@ -1,0 +1,74 @@
+.campaigns {
+  --blue: #2048da;
+  width: min(1100px, 92%);
+  margin: auto;
+  padding: 24px 0 80px;
+  color: #172138;
+  font: 500 14px/1.5 var(--font-sans);
+}
+.campaigns header, .cmp-head, .cmp-actions, .cmp-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.campaigns header {
+  border-bottom: 1.5px solid;
+  padding-bottom: 16px;
+  font: 500 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.campaigns strong { font: 700 25px var(--font-sans); color: var(--blue); text-transform: none; letter-spacing: -.05em; }
+.campaigns h1, .campaigns h2 { font: 500 clamp(42px, 5vw, 64px)/1 var(--font-display); letter-spacing: -.04em; }
+.campaigns h1 { margin: 36px 0 22px; }
+.campaigns h2 { font-size: 32px; }
+.campaigns p { color: #49556b; margin-top: 14px; }
+.campaigns section {
+  padding: clamp(18px, 3vw, 32px);
+  background: #fffdf7;
+  border: 1.5px solid;
+  box-shadow: 6px 5px 0 #172138;
+  min-width: 0;
+}
+.campaigns > section + section { margin-top: 26px; }
+.cmp-grid, .cmp-fields { display: grid; grid-template-columns: 1.25fr 1fr; gap: 26px; }
+.cmp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.cmp-fields label:nth-child(3) { grid-column: 1 / -1; }
+.campaigns label { display: block; font-weight: 700; }
+.cmp-fields label, .campaigns label + label { margin-top: 16px; }
+.campaigns small { margin-left: 5px; font-weight: 500; color: #566075; }
+.campaigns :is(input, select, textarea, button) {
+  padding: 10px 12px;
+  border: 1px solid #758197;
+  background: #fff;
+  border-radius: 4px;
+  font: 500 14px/1.5 var(--font-mono);
+  max-width: 100%;
+}
+.campaigns label :is(input, select), .campaigns textarea { width: 100%; margin-top: 6px; }
+.campaigns :focus-visible { outline: 3px solid #7692ff; outline-offset: 2px; }
+.campaigns button { cursor: pointer; font: 700 14px var(--font-sans); }
+.campaigns button:disabled { opacity: .6; cursor: default; }
+.campaigns .cmp-text { color: var(--blue); text-decoration: underline; background: transparent; border: none; }
+.campaigns .cmp-primary, .campaigns button:enabled:hover { background: var(--blue); color: white; border-color: var(--blue); }
+.cmp-output { display: flex; align-items: center; flex-direction: column; gap: 10px; }
+.cmp-qr { min-height: 184px; display: grid; place-items: center; }
+.cmp-output textarea { resize: vertical; font-size: 13px; overflow-wrap: anywhere; }
+.cmp-actions { width: 100%; margin-top: auto; }
+.cmp-actions button { flex: 1; min-height: 46px; }
+.campaigns [role=status] { min-height: 28px; margin: 14px 0 0; color: var(--blue); }
+.cmp-link { padding-top: 16px; }
+.cmp-link code { flex: 1 1 55%; overflow-wrap: anywhere; font-size: 13px; }
+.cmp-table { overflow-x: auto; margin-top: 20px; }
+.campaigns table { width: 100%; text-align: left; }
+.campaigns :is(td, th) { padding: 12px 8px; border-top: 1px solid #c6c9cf; white-space: nowrap; }
+@media (max-width: 740px) {
+  .cmp-grid { grid-template-columns: 1fr; }
+  .cmp-link code { flex-basis: 100%; }
+  .campaigns label :is(input, select) { font-size: 16px; }
+}
+@media (max-width: 430px) {
+  .cmp-fields { grid-template-columns: 1fr; }
+}
