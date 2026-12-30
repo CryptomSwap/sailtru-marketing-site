@@ -1,4 +1,4 @@
-.st-consent, .st-cookie-settings {
+.st-consent {
   --cookie-blue: #2348d6;
   --cookie-mint: #aeffea;
   --cookie-ink: #0d1b47;
@@ -15,9 +15,6 @@
   font-family: var(--font-sans);
   border: 1px solid #0d1b471a;
   box-shadow: 0 8px 32px #06174b24, 0 2px 5px #06174b12;
-}
-
-.st-consent {
   width: min(400px, 100% - 2 * var(--cookie-edge) - env(safe-area-inset-left) - env(safe-area-inset-right));
   max-height: calc(100dvh - 2 * var(--cookie-edge) - env(safe-area-inset-bottom));
   overflow: auto;
@@ -54,7 +51,7 @@
 .st-consent details:not([open]) .st-consent__less,
 .st-consent details[open] .st-consent__more { display: none; }
 .st-consent details p { margin: 8px 0 0; }
-.st-consent button, .st-cookie-settings {
+.st-consent button {
   cursor: pointer;
   transition: background-color .16s, color .16s, border-color .16s;
 }
@@ -94,31 +91,28 @@
   background: #1635b4;
   color: white;
 }
-.st-consent:focus-visible, .st-consent :is(button, summary):focus-visible, .st-cookie-settings:focus-visible {
+.st-consent:focus-visible, .st-consent :is(button, summary):focus-visible {
   outline: 3px solid var(--cookie-blue);
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--cookie-paper);
 }
 
-.st-cookie-settings {
+.st-cookie-link {
+  min-height: 44px;
+  font: 500 0.875rem/1.4 var(--font-sans);
+  cursor: pointer;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.st-cookie-link:hover { text-decoration-thickness: 2px; }
+.st-cookie-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hb-footer__rights, .sp-nap__rights {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 9px;
-  border-radius: 24px;
-}
-.st-cookie-settings svg { width: 24px; height: 24px; }
-.st-cookie-settings span {
-  display: none;
-  padding-inline: 8px 5px;
-  color: var(--cookie-ink);
-  font: 700 13px/1.4 var(--font-sans);
-}
-.st-cookie-settings:focus-visible span { display: block; }
-@media (hover: hover) {
-  .st-cookie-settings:hover span { display: block; }
+  flex-wrap: wrap;
+  column-gap: 1rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .st-consent { animation: st-consent-in .25s ease-out; }
@@ -140,4 +134,4 @@
 @media (max-width: 520px) {
   .st-consent ~ .floating-contact { visibility: hidden; }
 }
-@media print { .st-consent, .st-cookie-settings { display: none; } }
+@media print { .st-consent, .st-cookie-link { display: none; } }

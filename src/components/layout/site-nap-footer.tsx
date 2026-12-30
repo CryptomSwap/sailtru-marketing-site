@@ -1,6 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
+import { CookieSettings } from "@/components/seo/measurement";
 import { useTranslations } from "next-intl";
 import {
   BUSINESS_NAME,
@@ -58,7 +59,7 @@ export function SiteNapFooter() {
             Instagram
           </a>
         </address>
-        <p className="sp-nap__rights">{t("rights")}</p>
+        <p className="sp-nap__rights">{t("rights")} <CookieSettings /></p>
       </div>
     </footer>
   );

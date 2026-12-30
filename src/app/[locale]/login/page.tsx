@@ -1,5 +1,6 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CookieSettings } from "@/components/seo/measurement";
 import { ScanLoginGate } from "@/components/sections/home-v2/scan-login-gate";
 import { Link, redirect } from "@/i18n/navigation";
 import { summarizeScan } from "@/lib/homepage-scan";
@@ -56,6 +57,7 @@ export default async function LoginPage({ params }: PageProps) {
               </>
             )}
             <Link href="/#hero">{t("emptyCta")} →</Link>
+            <footer><CookieSettings /></footer>
           </section>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CookieSettings } from "@/components/seo/measurement";
 import { AccentText } from "@/components/ui/accent-text";
 import { WHATSAPP_URL, CALENDLY_URL, EMAIL as CONTACT_EMAIL } from "@/lib/business";
 import {
@@ -183,7 +184,7 @@ export function HarborFooter() {
             </li>
           </ul>
         </nav>
-        <p className="hb-footer__rights">{t("rights")}</p>
+        <p className="hb-footer__rights">{t("rights")} <CookieSettings /></p>
       </Reveal>
     </footer>
   );

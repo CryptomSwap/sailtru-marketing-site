@@ -2,6 +2,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { redirect, Link } from "@/i18n/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
+import { CookieSettings } from "@/components/seo/measurement";
 import { ScanSummary } from "@/components/sections/home-v2/scan-login-gate";
 import { ReportActions } from "@/components/sections/home-v2/report-actions";
 import { ACCESS_COOKIE, REPORT_COOKIE, readReport, verifiedEmail } from "@/lib/freemium-session";
@@ -94,6 +95,7 @@ export default async function DashboardPage({ params }: PageProps) {
           <ReportActions host={report.host} />
           <p className="report-scope">{t("retention")}</p>
           <Link href="/#hero">{scan("again")}</Link>
+          <footer><CookieSettings /></footer>
         </div>
       </div>
     </main>
